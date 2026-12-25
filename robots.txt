@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tanvirsumu6.github.io/tanvir-studio/sitemap.xml
