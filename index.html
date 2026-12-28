@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Promoexa — Product Promo Video Service for Small Business</title>
 <meta name="description" content="Promoexa makes affordable product promo videos and Facebook Reels ads for small businesses in Bangladesh, Dubai UAE and worldwide, in Bangla, English and Arabic. Online delivery by Md Tanvir Hossain.">
@@ -20,10 +20,10 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tanvirsumu6.github.io/tanvir-studio/og-image.svg">
-<meta name="theme-color" content="#3a1c5e">
+<meta name="theme-color" content="#071426">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"ProfessionalService","@id":"https://tanvirsumu6.github.io/tanvir-studio/#business","name":"Promoexa","url":"https://tanvirsumu6.github.io/tanvir-studio/","description":"Product promo video and social media ad video service for small businesses in Bangladesh, the UAE and worldwide.","founder":{"@type":"Person","name":"Md Tanvir Hossain","jobTitle":"Freelance Video Editor"},"areaServed":["Bangladesh","United Arab Emirates","United States","United Kingdom","Italy","Europe"],"availableLanguage":["bn","en","ar"],"knowsLanguage":["bn","en","ar"]},
+{"@type":"ProfessionalService","@id":"https://tanvirsumu6.github.io/tanvir-studio/#business","name":"Promoexa","url":"https://tanvirsumu6.github.io/tanvir-studio/","description":"Product promo video and social media ad video service for small businesses in Bangladesh, the UAE and worldwide.","founder":{"@type":"Person","name":"Md Tanvir Hossain","jobTitle":"Freelance Video Editor"},"areaServed":["Bangladesh","United Arab Emirates","United States","United Kingdom","Italy","Europe"],"availableLanguage":["bn","en","ar"],"telephone":"+971525815948","priceRange":"৳225-৳1,999","image":"https://tanvirsumu6.github.io/tanvir-studio/og-image.svg","logo":"https://tanvirsumu6.github.io/tanvir-studio/favicon.svg","sameAs":["https://www.facebook.com/kolponarjhuli","https://www.youtube.com/@KolponarJhuli","https://www.youtube.com/@StickmanMoneyBD","https://www.youtube.com/@PippasSunnySongs"],"knowsLanguage":["bn","en","ar"]},
 {"@type":"Service","name":"Product Promo Video for Small Business","serviceType":"Product promotional video editing","provider":{"@id":"https://tanvirsumu6.github.io/tanvir-studio/#business"},"areaServed":["Bangladesh","United Arab Emirates","Worldwide"],"description":"Short product promo videos and vertical Reels ads with hook, captions, price and call to action, made from product photos or clips."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Can you make a product video from photos only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send clear product photos or short clips and Promoexa builds a promotional Reel with a hook, captions, price and offer."}},
@@ -1209,6 +1209,101 @@
   @media (max-width:560px){.contact-float{right:12px;bottom:12px;gap:8px}.msg-float{right:12px;bottom:12px;padding:12px 16px;font-size:15px}.btn-messenger{margin-left:0;margin-top:10px}}
 .chan h3 a{color:inherit;text-decoration:none}.chan h3 a:hover{text-decoration:underline}
 @media(max-width:640px){body{padding-bottom:170px}.contact-float{gap:6px}.msg-float{padding:10px 14px;font-size:14px}}
+
+  /* ---------- Dark editing-studio background (timeline / playhead / waveform) ---------- */
+  :root{color-scheme:dark}
+  body{
+    background:
+      radial-gradient(900px 520px at 92% -4%,rgba(23,230,200,.16),transparent 60%),
+      radial-gradient(820px 520px at -6% 8%,rgba(124,92,246,.15),transparent 62%),
+      radial-gradient(760px 560px at 86% 58%,rgba(255,122,26,.07),transparent 64%),
+      linear-gradient(168deg,#071426 0%,#040d1d 46%,#02070f 100%);
+    background-attachment:scroll;
+  }
+  body::before{
+    background:
+      linear-gradient(rgba(94,234,212,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(94,234,212,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.35) 60%,rgba(0,0,0,.6));
+            mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.35) 60%,rgba(0,0,0,.6));
+  }
+  .hero{
+    color:#fff;
+    background:
+      radial-gradient(940px 540px at 90% 4%,rgba(23,230,200,.24),transparent 60%),
+      radial-gradient(800px 520px at 0% -4%,rgba(124,92,246,.26),transparent 62%),
+      radial-gradient(680px 440px at 56% 118%,rgba(255,184,30,.14),transparent 64%),
+      linear-gradient(162deg,#08182f 0%,#04101f 54%,#02070f 100%);
+    box-shadow:0 30px 72px rgba(0,0,0,.55);
+  }
+  /* editing timeline: ruler ticks, coloured clips, audio waveform */
+  .hero::before{
+    content:"";position:absolute;left:0;right:0;top:auto;bottom:0;height:148px;pointer-events:none;opacity:.62;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 1px,transparent 1px 72px),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 12px),
+      linear-gradient(90deg,rgba(23,230,200,.60) 0 17%,transparent 17% 18.2%,rgba(167,139,250,.60) 18.2% 39%,transparent 39% 40.2%,rgba(255,184,30,.58) 40.2% 61%,transparent 61% 62.2%,rgba(255,46,126,.52) 62.2% 83%,transparent 83% 84.2%,rgba(62,224,111,.55) 84.2% 100%),
+      repeating-linear-gradient(90deg,rgba(62,224,111,.85) 0 3px,transparent 3px 7px),
+      repeating-linear-gradient(90deg,rgba(23,230,200,.55) 0 2px,transparent 2px 11px),
+      repeating-linear-gradient(180deg,transparent 0 33px,rgba(255,255,255,.13) 33px 34px),
+      linear-gradient(180deg,transparent,rgba(2,10,22,.72) 34%,rgba(2,10,22,.92));
+    background-size:100% 16px,100% 10px,100% 27px,100% 36px,100% 22px,100% 100%,100% 100%;
+    background-position:0 0,0 0,0 24px,0 62px,0 69px,0 0,0 0;
+    background-repeat:no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);
+            mask-image:linear-gradient(180deg,transparent,#000 26%);
+  }
+  /* moving playhead */
+  .hero::after{
+    content:"";position:absolute;left:0;right:auto;top:0;bottom:0;width:2px;height:auto;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(255,46,126,.85) 18%,rgba(255,184,30,.9) 82%,transparent);
+    border-bottom:0;box-shadow:0 0 14px rgba(255,46,126,.65);opacity:.55;
+    animation:promoexaPlayhead 11s linear infinite alternate;will-change:transform;
+  }
+  @keyframes promoexaPlayhead{from{transform:translateX(3vw)}to{transform:translateX(97vw)}}
+  .brand .b-name{color:#fff}
+  .brand small{color:#a9bdd1}
+  .navlinks a{background:rgba(255,255,255,.07);border-color:rgba(148,220,255,.24);color:#eef6ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .navlinks a:hover{background:rgba(23,230,200,.16);border-color:rgba(23,230,200,.5)}
+  .lang-toggle{background:rgba(255,255,255,.07);border-color:rgba(148,220,255,.28)}
+  .lang-toggle button{color:#eef6ff}
+  .lang-toggle button[aria-pressed="true"]{background:var(--teal);color:#02231d}
+  .who{background:rgba(255,255,255,.07);border-color:rgba(148,220,255,.28);color:#eef6ff}
+  .kicker{color:#17e6c8}
+  h1{color:#fff;text-shadow:0 10px 34px rgba(0,0,0,.55)}
+  h1 .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:#17e6c8;-webkit-text-fill-color:#17e6c8;text-shadow:0 0 34px rgba(23,230,200,.45)}
+  .hero-bn{color:#fff}
+  .hero-bn .hl2{color:#ffb81e}
+  .hero-copy p.lead{color:#c6d6e6}
+  .btn-ghost{background:rgba(255,255,255,.07);color:#eef6ff;border-color:rgba(148,220,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .btn-ghost:hover{background:rgba(23,230,200,.14)}
+  .hero-caption span{background:rgba(7,21,40,.72);border-color:rgba(148,220,255,.24);color:#eef6ff}
+  .stats{background:rgba(255,255,255,.08);border-top-color:rgba(148,220,255,.18)}
+  .stat{background:rgba(4,16,31,.66)}
+  .stat span{color:#a9bdd1}
+  .stat:nth-child(1) b{color:#fff}.stat:nth-child(2) b{color:#17e6c8}
+  .stat:nth-child(3) b{color:#a78bfa}.stat:nth-child(4) b{color:#ffb81e}
+  .sec-head h2{color:#fff}
+  .sec-head h2 .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:#17e6c8;-webkit-text-fill-color:#17e6c8}
+  .sec-head p{color:#a9bdd1}
+  .sec-head .tag{color:#17e6c8}
+  .note{color:#a9bdd1}
+  footer{
+    color:#b9cbdd;border-top:1px solid rgba(94,234,212,.20);
+    background:
+      radial-gradient(820px 420px at 6% 0%,rgba(124,92,246,.20),transparent 62%),
+      radial-gradient(860px 440px at 96% 6%,rgba(23,230,200,.16),transparent 62%),
+      linear-gradient(162deg,#071426,#02070f 72%);
+  }
+  footer h3{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff}
+  footer a{color:#dbe9f5}
+  footer a:hover{color:#17e6c8}
+  @media (max-width:640px){
+    .hero::before{height:108px;opacity:.5}
+    .hero::after{animation-duration:14s;opacity:.42}
+  }
+/* promoexaCssFix */.promoexa-chat{max-height:calc(100dvh - 200px);overflow:auto}.promoexa-chat input,.promoexa-chat textarea{font-size:16px}.channels{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}body{overflow-x:hidden}.slider-dot{min-width:28px;min-height:28px}
 </style>
 </head>
 <body>
@@ -1284,7 +1379,7 @@
         <p class="lead">আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপসহ সারা বিশ্বের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।</p>
         <div class="cta-row">
           <a class="btn btn-amber" href="#services">পণ্যের ভিডিওর দাম দেখুন</a>
-          <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ +971525815948">💬 হোয়াটসঅ্যাপ <span class="contact-number">+971525815948</span></a>
+          <a class="btn btn-whatsapp" id="heroWaBtn" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ +971525815948">💬 হোয়াটসঅ্যাপ <span class="contact-number">+971525815948</span></a>
           <a class="btn btn-ghost" href="#order">বার্তা তৈরি করুন</a>
         </div>
         <span class="hero-pill"><span data-region-price="bd">🇧🇩 ৳ টাকা · বিকাশ / নগদ</span><span data-region-price="uae">🇦🇪 AED · আমিরাত</span><span data-region-price="usd">🇺🇸🌍 USD $ · আমেরিকা ও সারা বিশ্ব</span><span data-region-price="gbp">🇬🇧 GBP £ · যুক্তরাজ্য</span><span data-region-price="eur">🇮🇹🇪🇺 EUR € · ইতালি ও ইউরোপ</span></span>
@@ -1295,10 +1390,10 @@
         </div>
         <div class="hero-caption">
           <span data-region-price="bd">🇧🇩 ৳২২৫ থেকে</span>
-          <span data-region-price="uae">🇦🇪 AED ৪৯ থেকে</span>
-          <span data-region-price="usd">🇺🇸 $১৫ থেকে</span>
-          <span data-region-price="gbp">🇬🇧 £১২ থেকে</span>
-          <span data-region-price="eur">🇪🇺 €১৪ থেকে</span>
+          <span data-region-price="uae">🇦🇪 AED ১০ থেকে</span>
+          <span data-region-price="usd">🇺🇸 $১০ থেকে</span>
+          <span data-region-price="gbp">🇬🇧 £৮ থেকে</span>
+          <span data-region-price="eur">🇪🇺 €৯ থেকে</span>
           <span>আগে নমুনা দেখুন</span>
         </div>
       </div>
@@ -1762,7 +1857,7 @@
         <div class="p-tag">আপনার তৈরি বার্তা</div>
         <pre id="msgPreview"></pre>
         <button class="btn btn-amber" id="copyBtn" type="button">বার্তা কপি করুন</button>
-        <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ +971525815948">💬 হোয়াটসঅ্যাপ <span class="contact-number">+971525815948</span></a>
+        <a class="btn btn-whatsapp" id="orderWaBtn" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ +971525815948">💬 হোয়াটসঅ্যাপ <span class="contact-number">+971525815948</span></a>
         <a class="btn btn-messenger" id="messengerBtn" href="https://m.me/100076205833135" target="_blank" rel="noopener">মেসেঞ্জারে বার্তা পাঠান</a>
         <p class="copied" id="copyMsg"></p>
       </div>
@@ -2111,6 +2206,10 @@
     "১":"1","২":"2","৩":"3","৪":"4",
     "বার্তা পাঠান":"Send a message",
     "নিচের ফর্মে আপনার দরকারটা লিখুন, তৈরি বার্তা কপি করে পাঠিয়ে দিন।":"Write what you need in the form below, copy the ready-made message and send it.",
+    "🇦🇪 AED ১০ থেকে":"🇦🇪 from AED 10",
+    "🇺🇸 $১০ থেকে":"🇺🇸 from $10",
+    "🇬🇧 £৮ থেকে":"🇬🇧 from £8",
+    "🇪🇺 €৯ থেকে":"🇪🇺 from €9",
     "আগে নমুনা দেখুন":"See a sample first",
     "প্রথম কাজে ছোট নমুনা বা খসড়া আগে দেখবেন — পছন্দ না হলে এগোবো না।":"On your first job you see a small demo or draft first — if you don't like it, we stop there.",
     "নিশ্চিত করুন":"Confirm",
@@ -2169,7 +2268,7 @@
 
     "দাম ও অফার":"Prices & offers",
     "🇧🇩 ৳২২৫ থেকে":"🇧🇩 From BDT 225",
-    "🇦🇪 AED ৪৯ থেকে":"🇦🇪 From AED 49",
+    "🇦🇪 AED ১০ থেকে":"🇦🇪 From AED 49",
     "আগে নমুনা দেখুন":"See the sample first",
     "স্ক্রল থামানো রিল — ঝকঝকে থ্রি-ডি ভাসমান ফোনে রিল চলছে, পাশে হৃদয়, প্লে বোতাম আর ভিউয়ের গ্রাফ":"Stop the Scroll — a reel playing on a glossy 3D floating phone, with a heart, play button and views graph beside it",
     "ছোট ব্যবসা · সবচেয়ে বেশি নেওয়া হয়":"Small business · Most ordered",
@@ -2348,9 +2447,9 @@
     "🌍 বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইতালি · ইউরোপ · সারা বিশ্বে অনলাইন অর্ডার":"🌍 Bangladesh · UAE · USA · UK · Italy · Europe · Worldwide online orders",
     "ছোট ব্যবসার পণ্যের ভিডিও — দেশে হোক বা বিদেশে,":"Small-business product videos — at home or abroad,",
     "আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপসহ সারা বিশ্বের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।":"I'm Md Tanvir Hossain (Tonmoy), working from Dubai. I make product promotional videos for small businesses in Bangladesh, the UAE, the USA, the UK, Italy, Europe and worldwide — send your product photos or video and get a reel with hook, captions and offer that makes customers stop, understand and order.",
-    "🇺🇸 $১৫ থেকে":"🇺🇸 From $15",
-    "🇬🇧 £১২ থেকে":"🇬🇧 From £12",
-    "🇪🇺 €১৪ থেকে":"🇪🇺 From €14",
+    "🇺🇸 $১০ থেকে":"🇺🇸 From $15",
+    "🇬🇧 £৮ থেকে":"🇬🇧 From £12",
+    "🇪🇺 €৯ থেকে":"🇪🇺 From €14",
     "বিশ্বজুড়ে":"Worldwide",
     "সারা বিশ্ব, একই স্টুডিও":"Worldwide, one studio",
     "বাংলাদেশের ছোট ব্যবসা, আমিরাতে প্রবাসী ভাইয়ের দোকান, কিংবা আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ বিশ্বের যেকোনো দেশের ব্যবসা — পণ্যের ছবি/ভিডিও অনলাইনে পাঠান, তৈরি প্রচারমূলক ভিডিও অনলাইনেই বুঝে নিন। দাম আর পেমেন্ট আপনার দেশ অনুযায়ী।":"Whether it's a small business in Bangladesh, an expat brother's shop in the UAE, or a business in the USA, UK, Italy, Europe or anywhere in the world — send product photos/video online and receive the finished promotional video online. Price and payment follow your country.",
@@ -2511,7 +2610,7 @@
     "🇦🇪 AED · আমিরাত":"🇦🇪 درهم · الإمارات",
     "স্ক্রল থামানো রিল — ঝকঝকে থ্রি-ডি ভাসমান ফোনে রিল চলছে, পাশে হৃদয়, প্লে বোতাম আর ভিউয়ের গ্রাফ":"أوقف التمرير — ريلز يعمل على هاتف ثلاثي الأبعاد لامع، وبجانبه قلب وزر تشغيل ورسم للمشاهدات",
     "🇧🇩 ৳২২৫ থেকে":"🇧🇩 ابتداءً من تاكا 225",
-    "🇦🇪 AED ৪৯ থেকে":"🇦🇪 ابتداءً من ٤٩ درهمًا",
+    "🇦🇪 AED ১০ থেকে":"🇦🇪 ابتداءً من ٤٩ درهمًا",
     "আগে নমুনা দেখুন":"شاهد العيّنة أولاً",
     "২ দেশ":"دولتان",
     "বাংলাদেশ + আমিরাত ক্রেতা":"عملاء بنغلاديش + الإمارات",
@@ -2827,9 +2926,9 @@
     "🌍 বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইতালি · ইউরোপ · সারা বিশ্বে অনলাইন অর্ডার":"🌍 بنغلاديش · الإمارات · أمريكا · بريطانيا · إيطاليا · أوروبا · طلب أونلاين حول العالم",
     "ছোট ব্যবসার পণ্যের ভিডিও — দেশে হোক বা বিদেশে,":"فيديو منتجات للأعمال الصغيرة — في بلدك أو في الخارج،",
     "আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপসহ সারা বিশ্বের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।":"أنا محمد تنوير حسين (تونموي)، أعمل من دبي. أصنع فيديوهات ترويجية للمنتجات للأعمال الصغيرة في بنغلاديش والإمارات وأمريكا وبريطانيا وإيطاليا وأوروبا وحول العالم — أرسل صورة منتجك أو فيديو، وسأعدّ ريلًا بهوك ونصوص وعرض يجعل العميل يتوقف ويفهم ويطلب.",
-    "🇺🇸 $১৫ থেকে":"🇺🇸 من $15",
-    "🇬🇧 £১২ থেকে":"🇬🇧 من £12",
-    "🇪🇺 €১৪ থেকে":"🇪🇺 من €14",
+    "🇺🇸 $১০ থেকে":"🇺🇸 من $15",
+    "🇬🇧 £৮ থেকে":"🇬🇧 من £12",
+    "🇪🇺 €৯ থেকে":"🇪🇺 من €14",
     "বিশ্বজুড়ে":"حول العالم",
     "বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইউরোপ":"بنغلاديش · الإمارات · أمريكا · بريطانيا · أوروبا",
     "🇺🇸 আমেরিকা":"🇺🇸 أمريكا",
@@ -3339,6 +3438,7 @@
     }
     if (name) lines.push("— " + name);
     preview.textContent = lines.join("\n");
+    var waBtn=document.getElementById("orderWaBtn"); if(waBtn) waBtn.href="https://wa.me/971525815948?text="+encodeURIComponent(preview.textContent);
     copyMsg.textContent = "";
   }
 
@@ -3480,9 +3580,9 @@
     send.disabled=true;status.className="chat-status";status.textContent="";
     var data={name:document.getElementById("pcName").value.trim(),
       contact:document.getElementById("pcContact").value.trim(),
-      email:document.getElementById("pcContact").value.trim(),
+      email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById("pcContact").value.trim())?document.getElementById("pcContact").value.trim():"",
       message:document.getElementById("pcMessage").value.trim(),
-      _subject:"Promoexa website message / order enquiry",_template:"table",_captcha:"false"};
+      _honey:(document.querySelector("[name=_honey]")||{}).value||"",_subject:"Promoexa website message / order enquiry",_template:"table",_captcha:"false"};
     fetch("https://formsubmit.co/ajax/md-muse-7831@muse.ai",{method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
     .then(function(r){return r.json();}).then(function(d){
@@ -3491,7 +3591,7 @@
     }).catch(function(){
       status.className="chat-status err";
       status.innerHTML=t.err+'<a href="https://wa.me/971525815948" target="_blank" rel="noopener">+971525815948</a>';
-    }).finally(function(){send.disabled=false;});
+    }).finally(function(){if(_timer)clearTimeout(_timer);send.disabled=false;});
   });
 })();
 </script>
@@ -3510,5 +3610,40 @@
 })();
 </script>
 <script>try{var f=document.querySelector("footer .fine");if(f)f.textContent=f.textContent.replace(/© \d{4}/,"© "+new Date().getFullYear());}catch(e){}</script>
+<script>
+/* promoexaFixes: slider badge %, hero WA prefill, countdown digits */
+(function(){
+  var BN="০১২৩৪৫৬৭৮৯";
+  function lang(){return document.documentElement.lang||"bn";}
+  function num(t){return parseFloat(String(t).replace(/[০-৯]/g,function(d){return BN.indexOf(d);}).replace(/[^0-9.]/g,""));}
+  function badges(){
+    document.querySelectorAll(".slide").forEach(function(slide){
+      var badge=slide.querySelector(".s-off b"); if(!badge)return;
+      var vis=null;
+      slide.querySelectorAll("[data-region-price]").forEach(function(el){
+        if(getComputedStyle(el).display!=="none")vis=el;
+      });
+      if(!vis)return;
+      var now=vis.querySelector(".sp-now"),old=vis.querySelector(".sp-old");
+      if(!now||!old)return;
+      var n=num(now.textContent),o=num(old.textContent);
+      if(o>0&&n>0){var pct=Math.round((o-n)/o*100);badge.textContent=(lang()==="bn"?String(pct).replace(/[0-9]/g,function(d){return BN[d];}):pct)+"%";}
+    });
+  }
+  function heroWa(){
+    var b=document.getElementById("heroWaBtn"); if(!b)return;
+    var msg=lang()==="en"?"Hello Promoexa, I want a product promo video.":(lang()==="ar"?"مرحبًا، أريد فيديو ترويجيًا لمنتجي.":"আসসালামু আলাইকুম, আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই।");
+    b.href="https://wa.me/971525815948?text="+encodeURIComponent(msg);
+  }
+  function countdown(){
+    if(lang()!=="bn")return;
+    ["nyYear","nyD","nyH","nyM"].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=el.textContent.replace(/[0-9]/g,function(d){return BN[d];});});
+  }
+  function run(){badges();heroWa();countdown();}
+  run(); setTimeout(run,600); setInterval(countdown,31000);
+  new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-region","data-lang"]});
+  document.addEventListener("click",function(){setTimeout(run,50);});
+})();
+</script>
 </body>
 </html>
