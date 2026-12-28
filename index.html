@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Promoexa — Product Promo Video Service for Small Business | পণ্যের প্রচারমূলক ভিডিও</title>
-<meta name="description" content="Promoexa makes affordable product promo videos and Facebook Reels ads for small businesses in Bangladesh, Dubai UAE and worldwide. ছোট ব্যবসার পণ্যের প্রচারমূলক ভিডিও — বাংলা, English ও العربية। Online delivery by Md Tanvir Hossain.">
+<title>Promoexa — Product Promo Video Service for Small Business</title>
+<meta name="description" content="Promoexa makes affordable product promo videos and Facebook Reels ads for small businesses in Bangladesh, Dubai UAE and worldwide, in Bangla, English and Arabic. Online delivery by Md Tanvir Hossain.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://tanvirsumu6.github.io/tanvir-studio/">
 <meta property="og:type" content="website">
@@ -1099,7 +1099,7 @@
   footer a:hover{color:#0b7a78}
   .fine{color:#71839a;border-top-color:rgba(22,50,79,.14)}
 
-  /* ---------- bKash payment number ---------- */
+  /* ---------- بيكاش payment number ---------- */
   .pay-number{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
     background:linear-gradient(140deg,#fff,#fdf0f6 78%);border:1.5px solid rgba(226,19,110,.40);
     border-radius:16px;padding:14px 18px;margin-bottom:6px}
@@ -1219,7 +1219,7 @@
           <a href="#order">অর্ডার</a>
           <a href="#about">আমার সম্পর্কে</a>
         </div>
-        <div class="lang-toggle" role="group" aria-label="Language / ভাষা / اللغة">
+        <div class="lang-toggle" role="group" aria-label="Language" id="langToggle">
           <button type="button" id="langEn" aria-pressed="false">English</button>
           <button type="button" id="langBn" aria-pressed="true">বাংলা</button>
           <button type="button" id="langAr" aria-pressed="false" aria-label="العربية">العربية</button>
@@ -1275,7 +1275,7 @@
         <p class="lead">আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপসহ সারা বিশ্বের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।</p>
         <div class="cta-row">
           <a class="btn btn-amber" href="#services">পণ্যের ভিডিওর দাম দেখুন</a>
-          <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="WhatsApp +971525815948">💬 WhatsApp <span class="contact-number">+971525815948</span></a>
+          <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ +971525815948">💬 হোয়াটসঅ্যাপ <span class="contact-number">+971525815948</span></a>
           <a class="btn btn-ghost" href="#order">বার্তা তৈরি করুন</a>
         </div>
         <span class="hero-pill"><span data-region-price="bd">🇧🇩 ৳ টাকা · বিকাশ / নগদ</span><span data-region-price="uae">🇦🇪 AED · আমিরাত</span><span data-region-price="usd">🇺🇸🌍 USD $ · আমেরিকা ও সারা বিশ্ব</span><span data-region-price="gbp">🇬🇧 GBP £ · যুক্তরাজ্য</span><span data-region-price="eur">🇮🇹🇪🇺 EUR € · ইতালি ও ইউরোপ</span></span>
@@ -1753,7 +1753,7 @@
         <div class="p-tag">আপনার তৈরি বার্তা</div>
         <pre id="msgPreview"></pre>
         <button class="btn btn-amber" id="copyBtn" type="button">বার্তা কপি করুন</button>
-        <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="WhatsApp +971525815948">💬 WhatsApp <span class="contact-number">+971525815948</span></a>
+        <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ +971525815948">💬 হোয়াটসঅ্যাপ <span class="contact-number">+971525815948</span></a>
         <a class="btn btn-messenger" id="messengerBtn" href="https://m.me/100076205833135" target="_blank" rel="noopener">মেসেঞ্জারে বার্তা পাঠান</a>
         <p class="copied" id="copyMsg"></p>
       </div>
@@ -1963,18 +1963,20 @@
   var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
   function bnNum(s){ return String(s).replace(/[0-9]/g, function(d){ return BN_DIGITS.charAt(+d); }); }
   function latinNum(s){ return String(s).replace(/[০-৯]/g, function(d){ return String(BN_DIGITS.indexOf(d)); }); }
-  function dispPrice(s){ return LANG === "bn" ? bnNum(s) : tr(s); }
+  function dispPrice(s){ if (LANG === "bn") return bnNum(String(s).replace(/AED/g,"দিরহাম")); if (LANG === "ar") return tr(String(s)).replace(/AED/g,"درهم").replace(/৳/g,"تاكا "); return tr(String(s).replace(/৳/g,"BDT ")); }
   /* Static price spots (hero "from" line + offer slider) are
      written with Bangla digits in the markup; flip them to Latin
      when the visitor switches to English / Arabic, and back. */
   function localizeStaticPrices(){
-    document.querySelectorAll(".hero-caption [data-region-price], .s-price .sp-now, .s-price .sp-old, .s-off b").forEach(function(el){
-      el.textContent = LANG === "bn" ? bnNum(el.textContent) : latinNum(el.textContent);
+    document.querySelectorAll(".s-price .sp-now, .s-price .sp-old, .s-off b").forEach(function(el){
+      if (el.__origPrice === undefined) el.__origPrice = el.textContent;
+      var t = el.__origPrice;
+      el.textContent = LANG === "bn" ? bnNum(t.replace(/AED/g,"দিরহাম")) : (LANG === "ar" ? latinNum(t).replace(/AED/g,"درهم").replace(/৳/g,"تاكا ") : latinNum(t).replace(/৳/g,"BDT "));
     });
   }
   function offerText(it){
     var pr = priceOf(it);
-    if (pr.save) return LANG === "en" ? "OFFER · Save " + pr.save : (LANG === "ar" ? "عرض · وفّر " + pr.save : "অফার · " + bnNum(pr.save) + " ছাড়");
+    if (pr.save) return LANG === "en" ? "OFFER · Save " + pr.save : (LANG === "ar" ? "عرض · وفّر " + dispPrice(pr.save) : "অফার · " + dispPrice(pr.save) + " ছাড়");
     return LANG === "en" ? "OFFER · Free sample + discount" : (LANG === "ar" ? "عرض · عيّنة مجانية + خصم" : "অফার · ফ্রি নমুনা + ছাড়");
   }
 
@@ -2103,7 +2105,7 @@
     "প্রথম কাজে ছোট নমুনা বা খসড়া আগে দেখবেন — পছন্দ না হলে এগোবো না।":"On your first job you see a small demo or draft first — if you don't like it, we stop there.",
     "নিশ্চিত করুন":"Confirm",
     "দাম আর ডেলিভারির সময় আগেই ঠিক হবে। তারপরই কাজ শুরু।":"Price and delivery time are agreed upfront. Only then does work begin.",
-    "File বুঝে নিন":"Receive your file",
+    "ফাইল বুঝে নিন":"Receive your file",
     "তৈরি ফাইল সরাসরি আপনার কাছে পৌঁছে যাবে, ব্যবহারের নিয়মসহ।":"The finished file comes straight to you, with instructions on how to use it.",
     "অর্ডার শুরু করুন":"Start your order",
     "আপনার বার্তা নিজেই তৈরি করুন":"Build your own message",
@@ -2156,7 +2158,7 @@
     "অর্ডারের বার্তা তৈরি করুন":"Build your order message",
 
     "দাম ও অফার":"Prices & offers",
-    "🇧🇩 ৳২২৫ থেকে":"🇧🇩 From ৳225",
+    "🇧🇩 ৳২২৫ থেকে":"🇧🇩 From BDT 225",
     "🇦🇪 AED ৪৯ থেকে":"🇦🇪 From AED 49",
     "আগে নমুনা দেখুন":"See the sample first",
     "স্ক্রল থামানো রিল — ঝকঝকে থ্রি-ডি ভাসমান ফোনে রিল চলছে, পাশে হৃদয়, প্লে বোতাম আর ভিউয়ের গ্রাফ":"Stop the Scroll — a reel playing on a glossy 3D floating phone, with a heart, play button and views graph beside it",
@@ -2195,11 +2197,11 @@
     "বাংলাদেশের ছোট ব্যবসা হোক বা আমিরাতে প্রবাসী ভাইয়ের দোকান — পণ্যের ছবি/ভিডিও অনলাইনে পাঠান, তৈরি প্রচারমূলক ভিডিও অনলাইনেই বুঝে নিন। দাম আর পেমেন্ট আপনার দেশ অনুযায়ী।":"Whether it's a small business in Bangladesh or an expat brother's shop in the UAE — send product photos/video online and receive the finished promotional video online. Price and payment follow your country.",
     "বাংলাদেশের ব্যবসার জন্য":"For businesses in Bangladesh",
     "ফেসবুক পেজের পণ্য বিক্রি বাড়াতে প্রচারমূলক রিল — সারা দেশ থেকে অর্ডার করা যাবে।":"Promotional reels to sell more from your Facebook Page — order from anywhere in the country.",
-    "দাম টাকায় (৳) — নিচে বাংলাদেশের দামই দেখানো আছে":"Prices in taka (৳) — Bangladesh prices are shown below",
+    "দাম টাকায় (৳) — নিচে বাংলাদেশের দামই দেখানো আছে":"Prices in taka (BDT ) — Bangladesh prices are shown below",
     "পণ্যের ছবি/ভিডিও মেসেঞ্জার বা হোয়াটসঅ্যাপে পাঠালেই হবে":"Just send product photos/video on Messenger or WhatsApp",
     "বাংলা ক্যাপশন, দাম আর অফার ভিডিওর ভেতরেই পরিষ্কার":"Bangla captions, price and offer clear inside the video",
     "আগে নমুনা দেখুন, পছন্দ হলে তবেই পেমেন্ট":"See the sample first, pay only if you like it",
-    "৳ টাকায় দাম":"Prices in ৳ taka",
+    "৳ টাকায় দাম":"Prices in BDT  taka",
     "বাংলাদেশের দাম দেখুন":"See Bangladesh prices",
     "আমিরাতের ব্যবসার জন্য":"For businesses in the UAE",
     "দুবাই, শারজাহ, আবুধাবিসহ পুরো আমিরাত — প্রবাসী ও স্থানীয় ছোট ব্যবসার জন্য প্রচারমূলক রিল।":"Dubai, Sharjah, Abu Dhabi and all of the UAE — promotional reels for expat and local small businesses.",
@@ -2216,20 +2218,20 @@
     "সেলুন ও সেবা":"Salons & services",
     "আপনার দেশের দামই":"Prices for your country,",
     "দেখানো হচ্ছে":"shown automatically",
-    "আপনি বাংলাদেশ থেকে দেখলে শুধু টাকায় (৳), আমিরাত থেকে দেখলে শুধু AED-তে দাম দেখাবে — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"Viewing from Bangladesh? You see only taka (৳) prices. From the UAE? Only AED — set automatically from your location. If it's wrong, switch country below. Try 1 video first, move to a bigger pack only if you like it. No hidden costs.",
+    "আপনি বাংলাদেশ থেকে দেখলে শুধু টাকায় (৳), আমিরাত থেকে দেখলে শুধু AED-তে দাম দেখাবে — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"Viewing from Bangladesh? You see only taka (BDT ) prices. From the UAE? Only AED — set automatically from your location. If it's wrong, switch country below. Try 1 video first, move to a bigger pack only if you like it. No hidden costs.",
     "সীমিত সময়ের অফার — বাংলাদেশ ও আমিরাত, দুই দেশেই ছাড় চলছে। অর্ডার নিশ্চিত করলেই অফার দামটা নির্ধারিত হয়ে যাবে।":"Limited-time offer — discounts in both Bangladesh and the UAE. Confirm your order and the offer price is locked in.",
     "আপনার দেশ বেছে নিন":"Choose your country",
     "🇧🇩 বাংলাদেশ":"🇧🇩 Bangladesh",
-    "দাম ৳ টাকায় · পেমেন্ট বিকাশ / নগদ":"Prices in ৳ taka · Pay by bKash / Nagad",
+    "দাম ৳ টাকায় · পেমেন্ট বিকাশ / নগদ":"Prices in BDT  taka · Pay by bKash / Nagad",
     "দাম AED-তে · পেমেন্ট ব্যাংক ট্রান্সফার":"Prices in AED · Pay by bank transfer",
     "পণ্যের প্রচারমূলক ভিডিও":"Product promotional videos",
-    "বাংলাদেশের ক্রেতার জন্য দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। সারা দেশ থেকে অর্ডার করা যাবে, ভিডিও ডেলিভারি অনলাইনে।":"For Bangladesh customers: prices in taka (৳), payment by bKash / Nagad. Order from anywhere in the country, video delivered online.",
+    "বাংলাদেশের ক্রেতার জন্য দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। সারা দেশ থেকে অর্ডার করা যাবে, ভিডিও ডেলিভারি অনলাইনে।":"For Bangladesh customers: prices in taka (BDT ), payment by bKash / Nagad. Order from anywhere in the country, video delivered online.",
     "আমিরাতের ক্রেতার জন্য দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। বাংলা, ইংরেজি বা আরবি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"For UAE customers: prices in AED, payment by bank transfer. Video delivered online with Bangla, English or Arabic captions.",
-    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। পণ্যের ছবি/ভিডিও পাঠালেই কাজ শুরু।":"Prices in taka (৳), payment by bKash / Nagad. See the sample video first — pay only if you like it. Send product photos/video to start.",
+    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। পণ্যের ছবি/ভিডিও পাঠালেই কাজ শুরু।":"Prices in taka (BDT ), payment by bKash / Nagad. See the sample video first — pay only if you like it. Send product photos/video to start.",
     "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। বাংলা বা ইংরেজি ক্যাপশন, আপনার ক্রেতা অনুযায়ী।":"Prices in AED, payment by bank transfer. See the sample video first — pay only if you like it. Bangla or English captions, matched to your customers.",
-    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"Prices in taka (৳), payment by bKash / Nagad. Best to start with the small Taste pack — move to Core or Weekly only if you like the work.",
+    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"Prices in taka (BDT ), payment by bKash / Nagad. Best to start with the small Taste pack — move to Core or Weekly only if you like the work.",
     "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"Prices in AED, payment by bank transfer. Best to start with the small Taste pack — move to Core or Weekly only if you like the work.",
-    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আমিরাতে যাওয়ার আগে দেশ থেকেই সিভি তৈরি করে নিন। আগে খসড়া, পছন্দ হলে টাকা।":"Prices in taka (৳), payment by bKash / Nagad. Get your CV ready from home before leaving for the UAE. Draft first, pay if you like it.",
+    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আমিরাতে যাওয়ার আগে দেশ থেকেই সিভি তৈরি করে নিন। আগে খসড়া, পছন্দ হলে টাকা।":"Prices in taka (BDT ), payment by bKash / Nagad. Get your CV ready from home before leaving for the UAE. Draft first, pay if you like it.",
     "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। আগে খসড়া দেখবেন, পছন্দ হলে তবেই টাকা। চাকরির গ্যারান্টি নয় — শুধু পরিষ্কার, সৎ সিভি।":"Prices in AED, payment by bank transfer. You see the draft first and pay only if you like it. No job guarantee — just a clean, honest CV.",
     "/ ১টি ভিডিও":"/ 1 video",
     "/ ৫টি ভিডিও":"/ 5 videos",
@@ -2257,7 +2259,7 @@
     "তৈরি ভিডিও অনলাইনেই পৌঁছে যাবে — ফেসবুক, হোয়াটসঅ্যাপ, টিকটকে পোস্ট করার মতো করে।":"The finished video arrives online — ready to post on Facebook, WhatsApp and TikTok.",
     "দেশ আর সেবা বেছে, নিজের কথা লিখুন — আপনার দেশের দামসহ পাঠানোর মতো বার্তা তৈরি হয়ে যাবে। কপি করে মেসেঞ্জার বা হোয়াটসঅ্যাপে পাঠান।":"Pick your country and service, write a few words — a ready-to-send message with your country's price is built for you. Copy it to Messenger or WhatsApp.",
     "আপনি কোথা থেকে অর্ডার করছেন?":"Where are you ordering from?",
-    "🇧🇩 বাংলাদেশ — দাম ৳ টাকায়, বিকাশ / নগদ":"🇧🇩 Bangladesh — prices in ৳ taka, bKash / Nagad",
+    "🇧🇩 বাংলাদেশ — দাম ৳ টাকায়, বিকাশ / নগদ":"🇧🇩 Bangladesh — prices in BDT  taka, bKash / Nagad",
     "🇦🇪 আমিরাত — দাম AED-তে, ব্যাংক ট্রান্সফার":"🇦🇪 UAE — prices in AED, bank transfer",
     "আপনার ব্যবসা / পণ্য কী?":"What is your business / product?",
     "যেমন: মেয়েদের থ্রি-পিস, ঢাকা / রেস্টুরেন্ট, শারজাহ":"e.g. Ladies' three-piece, Dhaka / Restaurant, Sharjah",
@@ -2266,7 +2268,7 @@
     "ক্রেতা":"Customers",
     "বাংলাদেশ + আমিরাত":"Bangladesh + UAE",
     "বাংলাদেশ থেকে পেমেন্ট কীভাবে করবো?":"How do I pay from Bangladesh?",
-    "বিকাশ / নগদে পেমেন্ট করবেন — নম্বরটা পেমেন্টের সময় বার্তায় দেওয়া হবে। আগে নমুনা ভিডিও দেখবেন, পছন্দ হলে তবেই পেমেন্ট করবেন। দাম টাকায় (৳) — উপরে বাংলাদেশ বেছে নিলেই সব দাম টাকায় দেখাবে।":"Pay by bKash / Nagad — the number is shared in message at payment time. You see the sample video first and pay only if you like it. Prices are in taka (৳) — choose Bangladesh above and every price shows in taka.",
+    "বিকাশ / নগদে পেমেন্ট করবেন — নম্বরটা পেমেন্টের সময় বার্তায় দেওয়া হবে। আগে নমুনা ভিডিও দেখবেন, পছন্দ হলে তবেই পেমেন্ট করবেন। দাম টাকায় (৳) — উপরে বাংলাদেশ বেছে নিলেই সব দাম টাকায় দেখাবে।":"Pay by bKash / Nagad — the number is shared in message at payment time. You see the sample video first and pay only if you like it. Prices are in taka (BDT ) — choose Bangladesh above and every price shows in taka.",
     "বিকাশ / নগদ পেমেন্ট":"bKash / Nagad payment","নম্বরটা বার্তায় দেওয়া হবে":"Number shared in message","পেমেন্টের সময় নম্বরটা দেওয়া হবে":"The number is shared at payment time","🇧🇩 বিকাশ / নগদ — নম্বর বার্তায়":"🇧🇩 bKash / Nagad — number in message","কপি করুন":"Copy number",
     "আমিরাত থেকে পেমেন্ট কীভাবে করবো?":"How do I pay from the UAE?",
     "ব্যাংক ট্রান্সফারে, AED-তে। অ্যাকাউন্টের নাম: Md Tanvir Hossain Tonmoy, IBAN: AE46 0260 0001 4596 2313 401। উপরে আমিরাত বেছে নিলেই সব দাম AED-তে দেখাবে। আগে নমুনা দেখে নিশ্চিত করলেই পেমেন্ট করবেন।":"By bank transfer, in AED. Account name: Md Tanvir Hossain Tonmoy, IBAN: AE46 0260 0001 4596 2313 401. Choose UAE above and every price shows in AED. Pay only after you confirm, having seen the sample.",
@@ -2276,7 +2278,7 @@
     "ছোট ব্যবসার পণ্যের ভিডিও — বাংলাদেশ ও আমিরাত, দুই দেশেই।":"Small-business product videos — in both Bangladesh and the UAE.",
     "© 2026 Promoexa · কল্পনার ঝুলি · ST creation 2.0 · Tanvir Photography · Stickman Money · Pippa's Sunny Songs":"© 2026 Promoexa · Kolponar Jhuli · ST creation 2.0 · Tanvir Photography · Stickman Money · Pippa's Sunny Songs",
     "বাংলা, ইংরেজি বা আরবি ক্যাপশন, আপনার ক্রেতা অনুযায়ী":"Bangla, English or Arabic captions, matched to your customers",
-    "বাংলা · ইংরেজি · আরবি":"Bangla · English · العربية",
+    "বাংলা · ইংরেজি · আরবি":"Bangla · English · Arabic",
     "সাবটাইটল ঠিকঠাক — বাংলা, ইংরেজি ও আরবি সাবটাইটলের ঝকঝকে কভার, পৃথিবী আর ক্যাপশন বুদবুদসহ":"Subtitles Done Right — glossy cover for Bangla, English & Arabic subtitles, with a globe and caption bubbles",
     "বাংলা / ইংরেজি / আরবি ক্যাপশন, দাম ও অফার ভিডিওতে":"Bangla / English / Arabic captions, price & offer in the video",
     "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। বাংলা, ইংরেজি বা আরবি ক্যাপশন, আপনার ক্রেতা অনুযায়ী।":"Prices in AED, payment by bank transfer. See the sample video first — pay only if you like it. Bangla, English or Arabic captions, matched to your customers.",
@@ -2358,7 +2360,7 @@
     "ইউরোপের দাম দেখুন":"See Europe prices",
     "🌍 অন্য দেশে থাকেন? কানাডা, অস্ট্রেলিয়া, সৌদি আরব, মালয়েশিয়া — যেকোনো দেশ থেকেই অর্ডার করা যাবে। সারা বিশ্ব বেছে নিলে দাম USD ($)-তে দেখাবে।":"🌍 In another country? Canada, Australia, Saudi Arabia, Malaysia — you can order from anywhere. Choose Worldwide to see prices in USD ($).",
     "🌍 সারা বিশ্বের দাম দেখুন":"🌍 See Worldwide prices",
-    "আপনি যে দেশ থেকে দেখছেন, দাম সেই দেশের মুদ্রাতেই দেখাবে — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য দেশে $ — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"Prices show in your own country's currency — ৳ in Bangladesh, AED in the UAE, $ in the USA, £ in the UK, € in Italy & Europe, $ everywhere else — set automatically from your location. If it's wrong, switch country below. Try 1 video first, move to a bigger pack only if you like it. No hidden costs.",
+    "আপনি যে দেশ থেকে দেখছেন, দাম সেই দেশের মুদ্রাতেই দেখাবে — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য দেশে $ — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"Prices show in your own country's currency — BDT  in Bangladesh, AED in the UAE, $ in the USA, £ in the UK, € in Italy & Europe, $ everywhere else — set automatically from your location. If it's wrong, switch country below. Try 1 video first, move to a bigger pack only if you like it. No hidden costs.",
     "সীমিত সময়ের অফার — সব দেশেই ছাড় চলছে। অর্ডার নিশ্চিত করলেই অফার দামটা নির্ধারিত হয়ে যাবে।":"Limited-time offer — discounts in every country. Confirm your order and the offer price is locked in.",
     "দাম USD ($)-তে · ইংরেজি ক্যাপশন":"Prices in USD ($) · English captions",
     "দাম GBP (£)-তে · ইংরেজি ক্যাপশন":"Prices in GBP (£) · English captions",
@@ -2372,11 +2374,11 @@
     "🇪🇺 ইউরোপ — দাম EUR (€)-তে, আন্তর্জাতিক ট্রান্সফার":"🇪🇺 Europe — prices in EUR (€), international transfer",
     "🌍 অন্য দেশ — দাম USD ($)-তে, আন্তর্জাতিক ট্রান্সফার":"🌍 Other country — prices in USD ($), international transfer",
     "আমি নিজে প্রবাসী, আবার দেশের মানুষও — তাই বাংলাদেশের ছোট ব্যবসা, আমিরাতে প্রবাসী ভাইদের দোকান, আর আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপের ক্রেতা — সব পক্ষকেই আমি বুঝি। পণ্যের ভিডিওতে কোন কথা শুনলে দেশের ক্রেতা থামে, আর কোনটা দেখলে বিদেশের ক্রেতা অর্ডার করে — সেটাই আমার কাজের মূল শক্তি।":"I'm an expat myself, and a son of the soil too — so I understand customers on every side: small businesses in Bangladesh, expat brothers' shops in the UAE, and customers in the USA, UK, Italy and Europe. Knowing what makes a customer back home stop, and what makes a customer abroad order, is the core strength of my work.",
-    "বাংলা · ইংরেজি · ইতালীয় · আরবি":"Bangla · English · Italiano · العربية",
+    "বাংলা · ইংরেজি · ইতালীয় · আরবি":"Bangla · English · Italian · Arabic",
     "আমেরিকা, যুক্তরাজ্য, ইতালি বা ইউরোপ থেকে পেমেন্ট কীভাবে করবো?":"How do I pay from the USA, UK, Italy or Europe?",
     "আন্তর্জাতিক ব্যাংক ট্রান্সফারে — পেমেন্টের বিস্তারিত অর্ডার নিশ্চিতকরণের সময় বার্তায় দেওয়া হবে। আমেরিকায় দাম USD ($), যুক্তরাজ্যে GBP (£), ইতালি ও ইউরোপে EUR (€)। আগে নমুনা ভিডিও দেখবেন, পছন্দ হলে তবেই পেমেন্ট করবেন।":"By international bank transfer — payment details are shared in message when you confirm your order. Prices are USD ($) in the USA, GBP (£) in the UK, EUR (€) in Italy & Europe. You see the sample video first and pay only if you like it.",
     "আমার দেশে দাম কোন মুদ্রায় দেখাবে?":"Which currency will prices show in for my country?",
-    "ওয়েবসাইট আপনার অবস্থান বুঝে নিজে নিজেই আপনার দেশের মুদ্রায় দাম দেখায় — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য সব দেশে $। ভুল দেখালে উপরে দেশ বেছে বদলে নিতে পারবেন, অর্ডার ফর্মেও দেশ বদলানো যাবে।":"The website detects your location and shows prices in your country's currency automatically — ৳ in Bangladesh, AED in the UAE, $ in the USA, £ in the UK, € in Italy & Europe, $ in all other countries. If it shows wrong, you can switch country above or in the order form.",
+    "ওয়েবসাইট আপনার অবস্থান বুঝে নিজে নিজেই আপনার দেশের মুদ্রায় দাম দেখায় — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য সব দেশে $। ভুল দেখালে উপরে দেশ বেছে বদলে নিতে পারবেন, অর্ডার ফর্মেও দেশ বদলানো যাবে।":"The website detects your location and shows prices in your country's currency automatically — BDT  in Bangladesh, AED in the UAE, $ in the USA, £ in the UK, € in Italy & Europe, $ in all other countries. If it shows wrong, you can switch country above or in the order form.",
     "আমি অন্য দেশে থাকি, কাজ হবে?":"I live in another country. Can we still work together?",
     "হবে — সব সেবাই অনলাইনে ডেলিভারি হয়, তাই কানাডা, অস্ট্রেলিয়া, সৌদি আরব, মালয়েশিয়াসহ বিশ্বের যেকোনো দেশ থেকেই অর্ডার করা যাবে। সারা বিশ্ব বেছে নিলে দাম USD ($)-তে দেখাবে।":"Yes — every service is delivered online, so you can order from any country in the world, including Canada, Australia, Saudi Arabia and Malaysia. Choose Worldwide to see prices in USD ($).",
     "ছোট ব্যবসার পণ্যের ভিডিও — বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ সারা বিশ্বে।":"Small-business product videos — in Bangladesh, the UAE, the USA, the UK, Italy, Europe and worldwide.",
@@ -2395,7 +2397,7 @@
     "— পণ্যের প্রচার • রিল • ছোট ব্যবসা":"— PRODUCT PROMO • REELS • SMALL BUSINESS",
     "আপনার পণ্য।":"Your Product.",
     "আরও ক্রেতা।":"More Customers.",
-    "🇧🇩 ৳ টাকা · বিকাশ / নগদ":"🇧🇩 ৳ TAKA · bKash / Nagad",
+    "🇧🇩 ৳ টাকা · বিকাশ / নগদ":"🇧🇩 BDT  TAKA · bKash / Nagad",
     "🇦🇪 AED · আমিরাত":"🇦🇪 AED · UAE",
     "🇺🇸🌍 USD $ · আমেরিকা ও সারা বিশ্ব":"🇺🇸🌍 USD $ · USA & Worldwide",
     "🇬🇧 GBP £ · যুক্তরাজ্য":"🇬🇧 GBP £ · UK",
@@ -2414,7 +2416,7 @@
     "রিল • শর্টস":"REELS • SHORTS",
     "এআই ভিডিও • থ্রি-ডি":"AI VIDEO • 3D",
     "ইউটিউব • ক্লিক":"YOUTUBE • CTR",
-    "বাংলা • ইংরেজি • ইতালীয় • আরবি":"BANGLA • ENGLISH • ITALIANO • العربية",
+    "বাংলা • ইংরেজি • ইতালীয় • আরবি":"BANGLA • ENGLISH • ITALIAN • ARABIC",
     "বিকাশ":"bKash",
     "নগদ":"Nagad",
     "ব্যাংক ট্রান্সফার":"Bank transfer",
@@ -2462,7 +2464,15 @@
     "সাক্ষাৎকার অনুশীলন — মক সেশন":"Interview Practice — Mock Session",
     "ফ্রি":"FREE",
     "নমুনা":"sample",
-    "আমিরাতের ক্রেতার জন্য দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। বাংলা বা ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"For UAE customers: prices in AED, payment by bank transfer. Video delivered online with Bangla or English captions."
+    "আমিরাতের ক্রেতার জন্য দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। বাংলা বা ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"For UAE customers: prices in AED, payment by bank transfer. Video delivered online with Bangla or English captions.",
+    "ভাষা / Language / اللغة":"Language",
+    "BANGLA • ENGLISH • العربية":"BANGLA • ENGLISH • ARABIC",
+    "যোগাযোগ করুন":"Contact us",
+    "— ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই, আর নিজের পেজ আর চ্যানেলের জন্য গল্প, কার্টুন আর ছবি তৈরি করি।":"— I make product promotional videos for small businesses, and stories, cartoons and photos for my own Pages and channels.",
+    "💬 হোয়াটসঅ্যাপ":"💬 WhatsApp",
+    "হোয়াটসঅ্যাপ +971525815948":"WhatsApp +971525815948",
+    "Md Tanvir Hossain (Tonmoy)":"Md Tanvir Hossain (Tonmoy)",
+    "Md Tanvir Hossain":"Md Tanvir Hossain",
   };
   var AR = {
     "নতুন বছর 2027":"السنة الجديدة 2027",
@@ -2477,7 +2487,7 @@
     "সেবা ও দাম":"الخدمات والأسعار",
     "অর্ডার":"اطلب الآن",
     "আমার সম্পর্কে":"من أنا",
-    "ভাষা / Language / اللغة":"اللغة / Language / ভাষা",
+    "ভাষা / Language / اللغة":"اللغة",
     "🇧🇩 বাংলাদেশ + 🇦🇪 আমিরাত · অনলাইন অর্ডার":"🇧🇩 بنغلاديش + 🇦🇪 الإمارات · الطلب أونلاين متاح",
     "— পণ্যের প্রচার • রিল • ছোট ব্যবসা":"— فيديو ترويجي • ريلز • أعمال صغيرة",
     "আপনার পণ্য।":"منتجك.",
@@ -2487,11 +2497,11 @@
     "আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ ও আমিরাতের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।":"أنا محمد تنوير حسين (تونموي)، أعمل من دبي. أصنع فيديوهات ترويجية للمنتجات للأعمال الصغيرة في بنغلاديش والإمارات — أرسل صور منتجك أو فيديو له، وسأجهّز لك ريلز بخطّاف قوي ونصوص وعرض واضح، يجعل العميل يتوقف ويفهم ويطلب.",
     "পণ্যের ভিডিওর দাম দেখুন":"شاهد أسعار فيديو المنتجات",
     "বার্তা তৈরি করুন":"جهّز رسالتك",
-    "🇧🇩 ৳ টাকা · বিকাশ / নগদ":"🇧🇩 ৳ تاكا · bKash / Nagad",
+    "🇧🇩 ৳ টাকা · বিকাশ / নগদ":"🇧🇩 تاكا  تاكا · بيكاش / نغاد",
     "🇦🇪 AED · আমিরাত":"🇦🇪 درهم · الإمارات",
     "স্ক্রল থামানো রিল — ঝকঝকে থ্রি-ডি ভাসমান ফোনে রিল চলছে, পাশে হৃদয়, প্লে বোতাম আর ভিউয়ের গ্রাফ":"أوقف التمرير — ريلز يعمل على هاتف ثلاثي الأبعاد لامع، وبجانبه قلب وزر تشغيل ورسم للمشاهدات",
-    "🇧🇩 ৳২২৫ থেকে":"🇧🇩 ابتداءً من ৳225",
-    "🇦🇪 AED ৪৯ থেকে":"🇦🇪 ابتداءً من AED 49",
+    "🇧🇩 ৳২২৫ থেকে":"🇧🇩 ابتداءً من تاكا 225",
+    "🇦🇪 AED ৪৯ থেকে":"🇦🇪 ابتداءً من ٤٩ درهمًا",
     "আগে নমুনা দেখুন":"شاهد العيّنة أولاً",
     "২ দেশ":"دولتان",
     "বাংলাদেশ + আমিরাত ক্রেতা":"عملاء بنغلاديش + الإمارات",
@@ -2523,7 +2533,7 @@
     "অফার বেছে নিন":"اختر عرضاً",
     "আগের অফার":"العرض السابق",
     "পরের অফার":"العرض التالي",
-    "আমাদের সেবা":"خدمات Promoexa",
+    "আমাদের সেবা":"خدماتنا",
     "আমার সেবা,":"خدماتي،",
     "এক নজরে":"في لمحة",
     "আমাদের মূল কাজ ছোট ব্যবসার পণ্যের প্রচারমূলক ভিডিও। পাশাপাশি রিল, এআই ভিডিও, থাম্বনেইল আর সাবটাইটল — প্রতিটা কাজেই হুক, ক্যাপশন আর নকশা একসাথে।":"عملنا الأساسي فيديوهات ترويجية للمنتجات للأعمال الصغيرة. إضافة إلى الريلز وفيديو الذكاء الاصطناعي والصور المصغّرة والترجمة — الخطّاف والنصوص والتصميم معاً في كل عمل.",
@@ -2539,11 +2549,11 @@
     "বাংলাদেশের ছোট ব্যবসা হোক বা আমিরাতে প্রবাসী ভাইয়ের দোকান — পণ্যের ছবি/ভিডিও অনলাইনে পাঠান, তৈরি প্রচারমূলক ভিডিও অনলাইনেই বুঝে নিন। দাম আর পেমেন্ট আপনার দেশ অনুযায়ী।":"سواء كان عملاً صغيراً في بنغلاديش أو متجر أخٍ مقيم في الإمارات — أرسل صور المنتج أو الفيديو أونلاين، واستلم الفيديو الترويجي الجاهز أونلاين. السعر والدفع حسب دولتك.",
     "বাংলাদেশের ব্যবসার জন্য":"للأعمال في بنغلاديش",
     "ফেসবুক পেজের পণ্য বিক্রি বাড়াতে প্রচারমূলক রিল — সারা দেশ থেকে অর্ডার করা যাবে।":"ريلز ترويجي لزيادة مبيعات منتجات صفحتك على فيسبوك — اطلب من أي مكان في الدولة.",
-    "দাম টাকায় (৳) — নিচে বাংলাদেশের দামই দেখানো আছে":"الأسعار بالتاكا (৳) — أسعار بنغلاديش معروضة بالأسفل",
+    "দাম টাকায় (৳) — নিচে বাংলাদেশের দামই দেখানো আছে":"الأسعار بالتاكا (تاكا ) — أسعار بنغلاديش معروضة بالأسفل",
     "পণ্যের ছবি/ভিডিও মেসেঞ্জার বা হোয়াটসঅ্যাপে পাঠালেই হবে":"يكفي إرسال صور المنتج أو الفيديو عبر ماسنجر أو واتساب",
     "বাংলা ক্যাপশন, দাম আর অফার ভিডিওর ভেতরেই পরিষ্কার":"نصوص بنغالية والسعر والعرض واضحون داخل الفيديو",
     "আগে নমুনা দেখুন, পছন্দ হলে তবেই পেমেন্ট":"شاهد العيّنة أولاً، والدفع فقط إذا أعجبتك",
-    "৳ টাকায় দাম":"الأسعار بالتاكا ৳",
+    "৳ টাকায় দাম":"الأسعار بالتاكا تاكا ",
     "বাংলাদেশের দাম দেখুন":"شاهد أسعار بنغلاديش",
     "আমিরাতের ব্যবসার জন্য":"للأعمال في الإمارات",
     "দুবাই, শারজাহ, আবুধাবিসহ পুরো আমিরাত — প্রবাসী ও স্থানীয় ছোট ব্যবসার জন্য প্রচারমূলক রিল।":"دبي والشارقة وأبوظبي وكل الإمارات — ريلز ترويجي للأعمال الصغيرة للمقيمين والمحليين.",
@@ -2582,11 +2592,11 @@
     "শিশুদের গান · ইংরেজি":"أغاني أطفال · إنجليزية",
     "আপনার দেশের দামই":"أسعار دولتك،",
     "দেখানো হচ্ছে":"تظهر تلقائياً",
-    "আপনি বাংলাদেশ থেকে দেখলে শুধু টাকায় (৳), আমিরাত থেকে দেখলে শুধু AED-তে দাম দেখাবে — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"تشاهد من بنغلاديش؟ ترى أسعار التاكا (৳) فقط. من الإمارات؟ الدرهم فقط — يُضبط تلقائياً حسب موقعك. إذا كان خطأ، بدّل الدولة بالأسفل. جرّب فيديو واحداً أولاً، وانتقل لباقة أكبر فقط إذا أعجبك. لا تكاليف مخفية.",
+    "আপনি বাংলাদেশ থেকে দেখলে শুধু টাকায় (৳), আমিরাত থেকে দেখলে শুধু AED-তে দাম দেখাবে — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"تشاهد من بنغلاديش؟ ترى أسعار التاكا (تاكا ) فقط. من الإمارات؟ الدرهم فقط — يُضبط تلقائياً حسب موقعك. إذا كان خطأ، بدّل الدولة بالأسفل. جرّب فيديو واحداً أولاً، وانتقل لباقة أكبر فقط إذا أعجبك. لا تكاليف مخفية.",
     "সীমিত অফার":"عرض محدود",
     "সীমিত সময়ের অফার — বাংলাদেশ ও আমিরাত, দুই দেশেই ছাড় চলছে। অর্ডার নিশ্চিত করলেই অফার দামটা নির্ধারিত হয়ে যাবে।":"عرض لفترة محدودة — خصومات في بنغلاديش والإمارات معاً. أكّد طلبك وسيُثبّت سعر العرض لك.",
     "আপনার দেশ বেছে নিন":"اختر دولتك",
-    "দাম ৳ টাকায় · পেমেন্ট বিকাশ / নগদ":"الأسعار بالتاكا ৳ · الدفع bKash / Nagad",
+    "দাম ৳ টাকায় · পেমেন্ট বিকাশ / নগদ":"الأسعار بالتاكا تاكا  · الدفع بيكاش / نغاد",
     "দাম AED-তে · পেমেন্ট ব্যাংক ট্রান্সফার":"الأسعار بالدرهم · الدفع تحويل بنكي",
     "কার জন্য সেবা":"لمن هذه الخدمة؟",
     "ছোট ব্যবসা":"أعمال صغيرة",
@@ -2602,14 +2612,14 @@
     "নিচের ফর্মে দেশ আর পণ্যের কথা লিখুন, তৈরি বার্তা কপি করে পাঠান। পণ্যের ছবি/ভিডিওও সাথে দিন।":"اكتب دولتك ومنتجك في النموذج بالأسفل، وانسخ الرسالة الجاهزة وأرسلها. وأرفق صور المنتج أو الفيديو أيضاً.",
     "প্রথম ভিডিওর নমুনা আগে দেখবেন — হুক, ক্যাপশন, দাম সব ঠিক আছে কিনা। পছন্দ না হলে এগোবো না।":"ترى عيّنة الفيديو الأول أولاً — الخطّاف والنصوص والسعر كلها مضبوطة. إذا لم تعجبك، نتوقف.",
     "নিশ্চিতকরণ ও পেমেন্ট":"التأكيد والدفع",
-    "বাংলাদেশে বিকাশ / নগদ (নম্বর বার্তায় দেওয়া হবে), আমিরাতে ব্যাংক ট্রান্সফার। দাম আর ডেলিভারির সময় আগেই ঠিক হবে।":"bKash / Nagad في بنغلاديش (يُشارك الرقم في الرسالة)، وتحويل بنكي في الإمارات. السعر ووقت التسليم يُتفق عليهما مسبقاً.",
+    "বাংলাদেশে বিকাশ / নগদ (নম্বর বার্তায় দেওয়া হবে), আমিরাতে ব্যাংক ট্রান্সফার। দাম আর ডেলিভারির সময় আগেই ঠিক হবে।":"بيكاش / نغاد في بنغلاديش (يُشارك الرقم في الرسالة)، وتحويل بنكي في الإمارات. السعر ووقت التسليم يُتفق عليهما مسبقاً.",
     "ভিডিও বুঝে নিন":"استلم الفيديو",
     "তৈরি ভিডিও অনলাইনেই পৌঁছে যাবে — ফেসবুক, হোয়াটসঅ্যাপ, টিকটকে পোস্ট করার মতো করে।":"يصلك الفيديو الجاهز أونلاين — جاهزاً للنشر على فيسبوك وواتساب وتيك توك.",
     "অর্ডার শুরু করুন":"ابدأ طلبك",
     "আপনার বার্তা নিজেই তৈরি করুন":"جهّز رسالتك بنفسك",
     "দেশ আর সেবা বেছে, নিজের কথা লিখুন — আপনার দেশের দামসহ পাঠানোর মতো বার্তা তৈরি হয়ে যাবে। কপি করে মেসেঞ্জার বা হোয়াটসঅ্যাপে পাঠান।":"اختر دولتك والخدمة، واكتب كلماتك — وستُجهّز رسالة جاهزة للإرسال بسعر دولتك. انسخها إلى ماسنجر أو واتساب.",
     "আপনি কোথা থেকে অর্ডার করছেন?":"من أين تطلب؟",
-    "🇧🇩 বাংলাদেশ — দাম ৳ টাকায়, বিকাশ / নগদ":"🇧🇩 بنغلاديش — الأسعار بالتاكا ৳، bKash / Nagad",
+    "🇧🇩 বাংলাদেশ — দাম ৳ টাকায়, বিকাশ / নগদ":"🇧🇩 بنغلاديش — الأسعار بالتاكا تاكا ، بيكاش / نغاد",
     "🇦🇪 আমিরাত — দাম AED-তে, ব্যাংক ট্রান্সফার":"🇦🇪 الإمارات — الأسعار بالدرهم، تحويل بنكي",
     "কোন সেবা নিতে চান?":"ما الخدمة التي تريدها؟",
     "আপনার নাম":"اسمك",
@@ -2653,10 +2663,10 @@
     "সাধারণ প্রশ্ন":"أسئلة شائعة",
     "আগে জেনে নিন":"اعرف قبل أن تبدأ",
     "বাংলাদেশ থেকে পেমেন্ট কীভাবে করবো?":"كيف أدفع من بنغلاديش؟",
-    "বিকাশ / নগদে পেমেন্ট করবেন — নম্বরটা পেমেন্টের সময় বার্তায় দেওয়া হবে। আগে নমুনা ভিডিও দেখবেন, পছন্দ হলে তবেই পেমেন্ট করবেন। দাম টাকায় (৳) — উপরে বাংলাদেশ বেছে নিলেই সব দাম টাকায় দেখাবে।":"ادفع عبر bKash / Nagad — يُشارك الرقم في الرسالة وقت الدفع. ترى فيديو العيّنة أولاً وتدفع فقط إذا أعجبك. الأسعار بالتاكا (৳) — اختر بنغلاديش بالأعلى وستظهر كل الأسعار بالتاكا.",
-    "বিকাশ / নগদ পেমেন্ট":"الدفع bKash / Nagad","নম্বরটা বার্তায় দেওয়া হবে":"يُشارك الرقم في الرسالة","পেমেন্টের সময় নম্বরটা দেওয়া হবে":"يُشارك الرقم وقت الدفع","🇧🇩 বিকাশ / নগদ — নম্বর বার্তায়":"🇧🇩 bKash / Nagad — الرقم في الرسالة","কপি করুন":"انسخ الرقم",
+    "বিকাশ / নগদে পেমেন্ট করবেন — নম্বরটা পেমেন্টের সময় বার্তায় দেওয়া হবে। আগে নমুনা ভিডিও দেখবেন, পছন্দ হলে তবেই পেমেন্ট করবেন। দাম টাকায় (৳) — উপরে বাংলাদেশ বেছে নিলেই সব দাম টাকায় দেখাবে।":"ادفع عبر بيكاش / نغاد — يُشارك الرقم في الرسالة وقت الدفع. ترى فيديو العيّنة أولاً وتدفع فقط إذا أعجبك. الأسعار بالتاكا (تاكا ) — اختر بنغلاديش بالأعلى وستظهر كل الأسعار بالتاكا.",
+    "বিকাশ / নগদ পেমেন্ট":"الدفع بيكاش / نغاد","নম্বরটা বার্তায় দেওয়া হবে":"يُشارك الرقم في الرسالة","পেমেন্টের সময় নম্বরটা দেওয়া হবে":"يُشارك الرقم وقت الدفع","🇧🇩 বিকাশ / নগদ — নম্বর বার্তায়":"🇧🇩 بيكاش / نغاد — الرقم في الرسالة","কপি করুন":"انسخ الرقم",
     "আমিরাত থেকে পেমেন্ট কীভাবে করবো?":"كيف أدفع من الإمارات؟",
-    "ব্যাংক ট্রান্সফারে, AED-তে। অ্যাকাউন্টের নাম: Md Tanvir Hossain Tonmoy, IBAN: AE46 0260 0001 4596 2313 401। উপরে আমিরাত বেছে নিলেই সব দাম AED-তে দেখাবে। আগে নমুনা দেখে নিশ্চিত করলেই পেমেন্ট করবেন।":"بتحويل بنكي، بالدرهم. اسم الحساب: Md Tanvir Hossain Tonmoy، IBAN: AE46 0260 0001 4596 2313 401. اختر الإمارات بالأعلى وستظهر كل الأسعار بالدرهم. ادفع فقط بعد التأكيد عقب رؤية العيّنة.",
+    "ব্যাংক ট্রান্সফারে, AED-তে। অ্যাকাউন্টের নাম: Md Tanvir Hossain Tonmoy, IBAN: AE46 0260 0001 4596 2313 401। উপরে আমিরাত বেছে নিলেই সব দাম AED-তে দেখাবে। আগে নমুনা দেখে নিশ্চিত করলেই পেমেন্ট করবেন।":"بتحويل بنكي، بالدرهم. اسم الحساب: محمد تنوير حسين تونموي، رقم الحساب الدولي: AE46 0260 0001 4596 2313 401. اختر الإمارات بالأعلى وستظهر كل الأسعار بالدرهم. ادفع فقط بعد التأكيد عقب رؤية العيّنة.",
     "শুধু পণ্যের ছবি দিলেই ভিডিও হবে?":"هل تصنع فيديو من صور المنتج فقط؟",
     "হবে। পরিষ্কার ছবি বা ছোট ভিডিও ক্লিপ পাঠালেই আমি হুক, ক্যাপশন, দাম আর অফার সাজিয়ে প্রচারমূলক রিল বানিয়ে দেবো। ছবি যত পরিষ্কার, ভিডিও তত সুন্দর হবে — কীভাবে ছবি তুলবেন, সেটাও বলে দেবো।":"نعم. أرسل صوراً واضحة أو مقطع فيديو قصيراً وسأصنع ريلز ترويجياً بخطّاف ونصوص وسعر وعرض. كلما كانت الصور أوضح، كان الفيديو أجمل — وسأخبرك أيضاً كيف تلتقطها.",
     "আগে টাকা দিতে হবে?":"هل أدفع مسبقاً؟",
@@ -2672,7 +2682,7 @@
     "ছোট ব্যবসার পণ্যের ভিডিও — বাংলাদেশ ও আমিরাত, দুই দেশেই।":"فيديوهات منتجات للأعمال الصغيرة — في بنغلاديش والإمارات معاً.",
     "আমার পেজ ও চ্যানেল":"صفحاتي وقنواتي",
     "অর্ডারের বার্তা তৈরি করুন":"جهّز رسالة الطلب",
-    "© 2026 Promoexa · কল্পনার ঝুলি · ST creation 2.0 · Tanvir Photography · Stickman Money · Pippa's Sunny Songs":"© 2026 Promoexa · كولبونار جهولي · ST creation 2.0 · Tanvir Photography · Stickman Money · Pippa's Sunny Songs",
+    "© 2026 Promoexa · কল্পনার ঝুলি · ST creation 2.0 · Tanvir Photography · Stickman Money · Pippa's Sunny Songs":"© 2026 بروموإكسا · كولبونار جهولي · إس تي كرييشن ٢٫٠ · تنوير فوتوغرافي · ستيكمان موني · أغاني بيبا المشمسة",
     /* dynamic offer cards */
     "আগের দাম":"السعر السابق",
     "অফার দাম":"سعر العرض",
@@ -2718,7 +2728,7 @@
     "চালকের রেকর্ড ও প্রতিদিনের ট্রিপ শিট":"سجلات السائقين وكشف الرحلات اليومي",
     "জ্বালানি খরচের হিসাব এক জায়গায়":"مصاريف الوقود في مكان واحد",
     "যানবাহন রক্ষণাবেক্ষণের তারিখ মনে রাখা":"تواريخ صيانة المركبات، لا تُنسى أبداً",
-    "এক্সেল / গুগল শিটস — ফোনেই চলবে":"Excel / Google Sheets — يعمل على هاتفك",
+    "এক্সেল / গুগল শিটস — ফোনেই চলবে":"إكسل / جداول جوجل — يعمل على هاتفك",
     "প্রথম ৩ সেকেন্ডের হুক ঠিক করা":"إصلاح خطّاف أول 3 ثوانٍ",
     "নির্ভুল বাংলা ক্যাপশন + ৫টি হ্যাশট্যাগ":"نصوص بنغالية دقيقة + 5 هاشتاغات",
     "থাম্বনেইলের শিরোনাম সাজিয়ে দেওয়া":"عنوان صورة مصغّرة مكتوب لك",
@@ -2733,20 +2743,20 @@
     "সপ্তাহ শেষে কোনটা চললো, তার হিসাব":"مراجعة نهاية الأسبوع لما نجح",
     "আমিরাতে চালক ও শ্রমিকের চাকরির ধরনে সাজানো":"منسّقة لوظائف السائقين والعمال في الإمارات",
     "শুধু আপনার সত্যি অভিজ্ঞতা দিয়েই":"مبنية على خبرتك الحقيقية فقط",
-    "পিডিএফ ফাইল, ছাপানোর মতো পরিষ্কার":"ملف PDF نظيف، جاهز للطباعة",
+    "পিডিএফ ফাইল, ছাপানোর মতো পরিষ্কার":"ملف بي دي إف نظيف، جاهز للطباعة",
     "একবার ছোট সংশোধন ফ্রি":"تعديل صغير واحد مجاناً",
-    "১ পৃষ্ঠার ইংরেজি সিভি (পিডিএফ)":"سيرة ذاتية بالإنجليزية من صفحة واحدة (PDF)",
+    "১ পৃষ্ঠার ইংরেজি সিভি (পিডিএফ)":"سيرة ذاتية بالإنجليزية من صفحة واحدة (بي دي إف)",
     "হোয়াটসঅ্যাপে পাঠানোর মতো কভার বার্তা":"رسالة تغطية جاهزة للإرسال عبر واتساب",
     "সাক্ষাৎকারের সাধারণ প্রশ্নের উত্তর":"إجابات عن أسئلة المقابلة الشائعة",
     "সবকিছু বাংলায় বুঝিয়ে দেওয়া":"كل شيء مشروح بالبنغالية",
     /* notes */
-    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। পণ্যের ছবি/ভিডিও পাঠালেই কাজ শুরু।":"الأسعار بالتاكا (৳)، والدفع عبر bKash / Nagad. شاهد فيديو العيّنة أولاً — والدفع فقط إذا أعجبك. أرسل صور المنتج أو الفيديو لنبدأ.",
+    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। পণ্যের ছবি/ভিডিও পাঠালেই কাজ শুরু।":"الأسعار بالتاكا (تاكا )، والدفع عبر بيكاش / نغاد. شاهد فيديو العيّنة أولاً — والدفع فقط إذا أعجبك. أرسل صور المنتج أو الفيديو لنبدأ.",
     "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। বাংলা, ইংরেজি বা আরবি ক্যাপশন, আপনার ক্রেতা অনুযায়ী।":"الأسعار بالدرهم، والدفع بتحويل بنكي. شاهد فيديو العيّنة أولاً — والدفع فقط إذا أعجبك. نصوص بالبنغالية أو الإنجليزية أو العربية، حسب عملائك.",
-    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"الأسعار بالتاكا (৳)، والدفع عبر bKash / Nagad. الأفضل البدء بباقة التجربة الصغيرة — وانتقل للأساسي أو الأسبوعي فقط إذا أعجبك العمل.",
+    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"الأسعار بالتاكا (تاكا )، والدفع عبر بيكاش / نغاد. الأفضل البدء بباقة التجربة الصغيرة — وانتقل للأساسي أو الأسبوعي فقط إذا أعجبك العمل.",
     "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"الأسعار بالدرهم، والدفع بتحويل بنكي. الأفضل البدء بباقة التجربة الصغيرة — وانتقل للأساسي أو الأسبوعي فقط إذا أعجبك العمل.",
-    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আমিরাতে যাওয়ার আগে দেশ থেকেই সিভি তৈরি করে নিন। আগে খসড়া, পছন্দ হলে টাকা।":"الأسعار بالتاكا (৳)، والدفع عبر bKash / Nagad. جهّز سيرتك الذاتية من الوطن قبل السفر للإمارات. المسودة أولاً، والدفع إذا أعجبتك.",
+    "দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। আমিরাতে যাওয়ার আগে দেশ থেকেই সিভি তৈরি করে নিন। আগে খসড়া, পছন্দ হলে টাকা।":"الأسعار بالتاكا (تاكا )، والدفع عبر بيكاش / نغاد. جهّز سيرتك الذاتية من الوطن قبل السفر للإمارات. المسودة أولاً، والدفع إذا أعجبتك.",
     "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। আগে খসড়া দেখবেন, পছন্দ হলে তবেই টাকা। চাকরির গ্যারান্টি নয় — শুধু পরিষ্কার, সৎ সিভি।":"الأسعار بالدرهم، والدفع بتحويل بنكي. ترى المسودة أولاً وتدفع فقط إذا أعجبتك. لا ضمان لوظيفة — فقط سيرة ذاتية نظيفة وصادقة.",
-    "বাংলাদেশের ক্রেতার জন্য দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। সারা দেশ থেকে অর্ডার করা যাবে, ভিডিও ডেলিভারি অনলাইনে।":"لعملاء بنغلاديش: الأسعار بالتاكا (৳)، والدفع عبر bKash / Nagad. اطلب من أي مكان في الدولة، والتسليم أونلاين.",
+    "বাংলাদেশের ক্রেতার জন্য দাম টাকায় (৳), পেমেন্ট বিকাশ / নগদে। সারা দেশ থেকে অর্ডার করা যাবে, ভিডিও ডেলিভারি অনলাইনে।":"لعملاء بنغلاديش: الأسعار بالتاكا (تاكا )، والدفع عبر بيكاش / نغاد. اطلب من أي مكان في الدولة، والتسليم أونلاين.",
     "আমিরাতের ক্রেতার জন্য দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। বাংলা, ইংরেজি বা আরবি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء الإمارات: الأسعار بالدرهم، والدفع بتحويل بنكي. التسليم أونلاين مع نصوص بالبنغالية أو الإنجليزية أو العربية.",
     "ছোট ব্যবসা · নতুন বিকল্প":"أعمال صغيرة · خيار جديد",
     "ক্রিয়েটর · নতুন বিকল্প":"صانع محتوى · خيار جديد",
@@ -2786,7 +2796,7 @@
     "সিভি হালনাগাদ — পুরনো সিভি নতুন করে":"تحديث السيرة الذاتية — سيرتك القديمة بشكل جديد",
     "পুরনো সিভি নতুন চাকরির ধরনে সাজানো":"إعادة تنسيق السيرة القديمة لنوع الوظيفة الجديد",
     "নতুন অভিজ্ঞতা ও দক্ষতা যোগ করা":"إضافة الخبرة والمهارات الجديدة",
-    "পরিষ্কার পিডিএফ, হোয়াটসঅ্যাপে পাঠানোর মতো":"PDF نظيف جاهز للإرسال عبر واتساب",
+    "পরিষ্কার পিডিএফ, হোয়াটসঅ্যাপে পাঠানোর মতো":"ملف بي دي إف نظيف جاهز للإرسال عبر واتساب",
     "বাংলায় মক সাক্ষাৎকার অনুশীলন":"تدريب مقابلة تجريبية بالبنغالية",
     "সাধারণ প্রশ্নের ইংরেজি উত্তর সাজানো":"إجابات إنجليزية جاهزة عن الأسئلة الشائعة",
     "নিজের পরিচয় বলার সহজ স্ক্রিপ্ট":"نص بسيط لتقديم نفسك",
@@ -2800,9 +2810,9 @@
     "কোনো অতিরিক্ত সেবা নয়":"بدون إضافة","পোস্টের ক্যাপশন + ৫টি হ্যাশট্যাগ":"نص منشور + 5 وسوم",
     "জরুরি ডেলিভারি":"تسليم عاجل",
     "ব্যবসায়িক কনটেন্ট স্টুডিও":"استوديو محتوى للأعمال",
-    "🇺🇸🌍 USD $ · আমেরিকা ও সারা বিশ্ব":"🇺🇸🌍 USD $ · أمريكا وحول العالم",
-    "🇬🇧 GBP £ · যুক্তরাজ্য":"🇬🇧 GBP £ · بريطانيا",
-    "🇮🇹🇪🇺 EUR € · ইতালি ও ইউরোপ":"🇮🇹🇪🇺 EUR € · إيطاليا وأوروبا",
+    "🇺🇸🌍 USD $ · আমেরিকা ও সারা বিশ্ব":"🇺🇸🌍 الدولار $ · أمريكا وحول العالم",
+    "🇬🇧 GBP £ · যুক্তরাজ্য":"🇬🇧 الجنيه £ · بريطانيا",
+    "🇮🇹🇪🇺 EUR € · ইতালি ও ইউরোপ":"🇮🇹🇪🇺 اليورو € · إيطاليا وأوروبا",
     "সারা বিশ্ব":"حول العالم",
     "🌍 বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইতালি · ইউরোপ · সারা বিশ্বে অনলাইন অর্ডার":"🌍 بنغلاديش · الإمارات · أمريكا · بريطانيا · إيطاليا · أوروبا · طلب أونلاين حول العالم",
     "ছোট ব্যবসার পণ্যের ভিডিও — দেশে হোক বা বিদেশে,":"فيديو منتجات للأعمال الصغيرة — في بلدك أو في الخارج،",
@@ -2823,12 +2833,12 @@
     "বাংলা • ইংরেজি • ইতালীয় • আরবি":"البنغالية • الإنجليزية • الإيطالية • العربية",
     "সারা বিশ্ব, একই স্টুডিও":"حول العالم، استوديو واحد",
     "বাংলাদেশের ছোট ব্যবসা, আমিরাতে প্রবাসী ভাইয়ের দোকান, কিংবা আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ বিশ্বের যেকোনো দেশের ব্যবসা — পণ্যের ছবি/ভিডিও অনলাইনে পাঠান, তৈরি প্রচারমূলক ভিডিও অনলাইনেই বুঝে নিন। দাম আর পেমেন্ট আপনার দেশ অনুযায়ী।":"أعمال صغيرة في بنغلاديش، متجر مغترب في الإمارات، أو أعمال في أمريكا وبريطانيا وإيطاليا وأوروبا وأي بلد في العالم — أرسل صورة منتجك أو فيديو أونلاين، واستلم الفيديو الترويجي جاهزًا أونلاين. السعر والدفع حسب بلدك.",
-    "বিকাশ":"bKash",
-    "নগদ":"Nagad",
-    "আমিরাতের ব্যাংক IBAN":"IBAN بنكي إماراتي",
+    "বিকাশ":"بيكاش",
+    "নগদ":"نغاد",
+    "আমিরাতের ব্যাংক IBAN":"رقم الحساب البنكي الدولي الإماراتي",
     "আমেরিকা ও যুক্তরাজ্যের ব্যবসার জন্য":"لأعمال أمريكا وبريطانيا",
     "নিউইয়র্ক থেকে লন্ডন — ইংরেজি ক্যাপশনসহ পণ্যের প্রচারমূলক রিল, পুরোপুরি অনলাইনে অর্ডার ও ডেলিভারি।":"من نيويورك إلى لندن — ريل ترويجي للمنتجات بنصوص إنجليزية، طلب وتسليم أونلاين بالكامل.",
-    "আমেরিকায় দাম USD ($), যুক্তরাজ্যে GBP (£) — নিজের দেশের দামই দেখবেন":"في أمريكا السعر بالدولار USD ($)، وفي بريطانيا بالجنيه GBP (£) — سترى سعر بلدك.",
+    "আমেরিকায় দাম USD ($), যুক্তরাজ্যে GBP (£) — নিজের দেশের দামই দেখবেন":"في أمريكا السعر بالدولار ($)، وفي بريطانيا بالجنيه (£) — سترى سعر بلدك.",
     "ইংরেজি ক্যাপশন, দাম আর অফার ভিডিওর ভেতরেই পরিষ্কার":"النصوص الإنجليزية والسعر والعرض واضحون داخل الفيديو",
     "আন্তর্জাতিক পেমেন্ট":"دفع دولي",
     "পেমেন্টের বিস্তারিত বার্তায় দেওয়া হবে":"تفاصيل الدفع تُرسل في الرسالة",
@@ -2837,32 +2847,32 @@
     "যুক্তরাজ্যের দাম দেখুন":"اعرض أسعار بريطانيا",
     "ইতালি ও ইউরোপের ব্যবসার জন্য":"لأعمال إيطاليا وأوروبا",
     "ইতালিসহ পুরো ইউরোপ — ইংরেজি বা ইতালীয় ক্যাপশনসহ প্রচারমূলক রিল, পুরোপুরি অনলাইনে অর্ডার ও ডেলিভারি।":"إيطاليا وكل أوروبا — ريل ترويجي بنصوص إنجليزية أو إيطالية، طلب وتسليم أونلاين بالكامل.",
-    "দাম EUR (€)-তে — ইতালি ও ইউরোপ, দুই জায়গাতেই একই দাম":"السعر باليورو EUR (€) — نفس السعر في إيطاليا وأوروبا",
+    "দাম EUR (€)-তে — ইতালি ও ইউরোপ, দুই জায়গাতেই একই দাম":"السعر باليورو (€) — نفس السعر في إيطاليا وأوروبا",
     "ইংরেজি বা ইতালীয় ক্যাপশন, আপনার ক্রেতা অনুযায়ী":"نصوص إنجليزية أو إيطالية، حسب عملائك",
     "ইতালীয়":"الإيطالية",
     "ইতালির দাম দেখুন":"اعرض أسعار إيطاليا",
     "ইউরোপের দাম দেখুন":"اعرض أسعار أوروبا",
-    "🌍 অন্য দেশে থাকেন? কানাডা, অস্ট্রেলিয়া, সৌদি আরব, মালয়েশিয়া — যেকোনো দেশ থেকেই অর্ডার করা যাবে। সারা বিশ্ব বেছে নিলে দাম USD ($)-তে দেখাবে।":"🌍 تعيش في بلد آخر؟ كندا، أستراليا، السعودية، ماليزيا — يمكنك الطلب من أي بلد. باختيار «حول العالم» تظهر الأسعار بالدولار USD ($).",
+    "🌍 অন্য দেশে থাকেন? কানাডা, অস্ট্রেলিয়া, সৌদি আরব, মালয়েশিয়া — যেকোনো দেশ থেকেই অর্ডার করা যাবে। সারা বিশ্ব বেছে নিলে দাম USD ($)-তে দেখাবে।":"🌍 تعيش في بلد آخر؟ كندا، أستراليا، السعودية، ماليزيا — يمكنك الطلب من أي بلد. باختيار «حول العالم» تظهر الأسعار بالدولار ($).",
     "🌍 সারা বিশ্বের দাম দেখুন":"🌍 اعرض أسعار حول العالم",
     "গহনা":"مجوهرات",
     "শিশুদের পণ্য":"منتجات أطفال",
     "ইউটিউব":"يوتيوب",
-    "আপনি যে দেশ থেকে দেখছেন, দাম সেই দেশের মুদ্রাতেই দেখাবে — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য দেশে $ — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"تظهر الأسعار بعملة البلد الذي تشاهد منه — بالتاكا ৳ في بنغلاديش، وبالدرهم AED في الإمارات، وبالدولار $ في أمريكا، وبالجنيه £ في بريطانيا، وباليورو € في إيطاليا وأوروبا، وبالدولار $ في البلدان الأخرى — تلقائيًا حسب موقعك. إن كان خطأ، غيّر البلد بالأسفل. جرّب بفيديو واحد أولاً، والباقة الكبيرة بعد أن يعجبك العمل. لا تكاليف خفية.",
+    "আপনি যে দেশ থেকে দেখছেন, দাম সেই দেশের মুদ্রাতেই দেখাবে — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য দেশে $ — অবস্থান অনুযায়ী নিজে নিজেই। ভুল হলে নিচে দেশ বদলে নিন। প্রথমে ১টি ভিডিও দিয়ে পরীক্ষা করুন, পছন্দ হলে তবেই বড় প্যাকেজ। কোনো লুকানো খরচ নেই।":"تظهر الأسعار بعملة البلد الذي تشاهد منه — بالتاكا تاكا  في بنغلاديش، وبالدرهم في الإمارات، وبالدولار $ في أمريكا، وبالجنيه £ في بريطانيا، وباليورو € في إيطاليا وأوروبا، وبالدولار $ في البلدان الأخرى — تلقائيًا حسب موقعك. إن كان خطأ، غيّر البلد بالأسفل. جرّب بفيديو واحد أولاً، والباقة الكبيرة بعد أن يعجبك العمل. لا تكاليف خفية.",
     "সীমিত সময়ের অফার — সব দেশেই ছাড় চলছে। অর্ডার নিশ্চিত করলেই অফার দামটা নির্ধারিত হয়ে যাবে।":"عرض لفترة محدودة — خصم في كل البلدان. عند تأكيد الطلب يُثبَّت سعر العرض.",
-    "দাম USD ($)-তে · ইংরেজি ক্যাপশন":"السعر بالدولار USD ($) · نصوص إنجليزية",
-    "দাম GBP (£)-তে · ইংরেজি ক্যাপশন":"السعر بالجنيه GBP (£) · نصوص إنجليزية",
+    "দাম USD ($)-তে · ইংরেজি ক্যাপশন":"السعر بالدولار ($) · نصوص إنجليزية",
+    "দাম GBP (£)-তে · ইংরেজি ক্যাপশন":"السعر بالجنيه (£) · نصوص إنجليزية",
     "🇮🇹 ইতালি":"🇮🇹 إيطاليا",
-    "দাম EUR (€)-তে · ইতালীয় / ইংরেজি":"السعر باليورو EUR (€) · الإيطالية / الإنجليزية",
+    "দাম EUR (€)-তে · ইতালীয় / ইংরেজি":"السعر باليورو (€) · الإيطالية / الإنجليزية",
     "🇪🇺 ইউরোপ":"🇪🇺 أوروبا",
-    "দাম EUR (€)-তে · ইংরেজি / ইতালীয়":"السعر باليورو EUR (€) · الإنجليزية / الإيطالية",
+    "দাম EUR (€)-তে · ইংরেজি / ইতালীয়":"السعر باليورو (€) · الإنجليزية / الإيطالية",
     "🌍 সারা বিশ্ব":"🌍 حول العالم",
-    "দাম USD ($)-তে · যেকোনো দেশ":"السعر بالدولار USD ($) · أي بلد",
-    "বাংলাদেশে বিকাশ / নগদ (নম্বর বার্তায় দেওয়া হবে), আমিরাতে ব্যাংক ট্রান্সফার, আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ অন্য দেশে আন্তর্জাতিক ব্যাংক ট্রান্সফার (বিস্তারিত বার্তায়)। দাম আর ডেলিভারির সময় আগেই ঠিক হবে।":"في بنغلاديش bKash / Nagad (يُرسل الرقم في الرسالة)، وفي الإمارات تحويل بنكي، وفي أمريكا وبريطانيا وإيطاليا وأوروبا والبلدان الأخرى تحويل بنكي دولي (التفاصيل في الرسالة). يُتفق على السعر ووقت التسليم مسبقًا.",
-    "🇺🇸 আমেরিকা — দাম USD ($)-তে, আন্তর্জাতিক ট্রান্সফার":"🇺🇸 أمريكا — السعر بالدولار USD ($)، تحويل دولي",
-    "🇬🇧 যুক্তরাজ্য — দাম GBP (£)-তে, আন্তর্জাতিক ট্রান্সফার":"🇬🇧 بريطانيا — السعر بالجنيه GBP (£)، تحويل دولي",
-    "🇮🇹 ইতালি — দাম EUR (€)-তে, আন্তর্জাতিক ট্রান্সফার":"🇮🇹 إيطاليا — السعر باليورو EUR (€)، تحويل دولي",
-    "🇪🇺 ইউরোপ — দাম EUR (€)-তে, আন্তর্জাতিক ট্রান্সফার":"🇪🇺 أوروبا — السعر باليورو EUR (€)، تحويل دولي",
-    "🌍 অন্য দেশ — দাম USD ($)-তে, আন্তর্জাতিক ট্রান্সফার":"🌍 بلد آخر — السعر بالدولار USD ($)، تحويل دولي",
+    "দাম USD ($)-তে · যেকোনো দেশ":"السعر بالدولار ($) · أي بلد",
+    "বাংলাদেশে বিকাশ / নগদ (নম্বর বার্তায় দেওয়া হবে), আমিরাতে ব্যাংক ট্রান্সফার, আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ অন্য দেশে আন্তর্জাতিক ব্যাংক ট্রান্সফার (বিস্তারিত বার্তায়)। দাম আর ডেলিভারির সময় আগেই ঠিক হবে।":"في بنغلاديش بيكاش / نغاد (يُرسل الرقم في الرسالة)، وفي الإمارات تحويل بنكي، وفي أمريكا وبريطانيا وإيطاليا وأوروبا والبلدان الأخرى تحويل بنكي دولي (التفاصيل في الرسالة). يُتفق على السعر ووقت التسليم مسبقًا.",
+    "🇺🇸 আমেরিকা — দাম USD ($)-তে, আন্তর্জাতিক ট্রান্সফার":"🇺🇸 أمريكا — السعر بالدولار ($)، تحويل دولي",
+    "🇬🇧 যুক্তরাজ্য — দাম GBP (£)-তে, আন্তর্জাতিক ট্রান্সফার":"🇬🇧 بريطانيا — السعر بالجنيه (£)، تحويل دولي",
+    "🇮🇹 ইতালি — দাম EUR (€)-তে, আন্তর্জাতিক ট্রান্সফার":"🇮🇹 إيطاليا — السعر باليورو (€)، تحويل دولي",
+    "🇪🇺 ইউরোপ — দাম EUR (€)-তে, আন্তর্জাতিক ট্রান্সফার":"🇪🇺 أوروبا — السعر باليورو (€)، تحويل دولي",
+    "🌍 অন্য দেশ — দাম USD ($)-তে, আন্তর্জাতিক ট্রান্সফার":"🌍 بلد آخر — السعر بالدولار ($)، تحويل دولي",
     "রিল / শর্টস — ৯:১৬":"ريل / شورتس — 9:16",
     "ফেসবুক পোস্ট — ১:১ বর্গাকার":"منشور فيسبوك — 1:1 مربع",
     "ইউটিউব ভিডিও — ১৬:৯":"فيديو يوتيوب — 16:9",
@@ -2875,12 +2885,12 @@
     "আমি নিজে প্রবাসী, আবার দেশের মানুষও — তাই বাংলাদেশের ছোট ব্যবসা, আমিরাতে প্রবাসী ভাইদের দোকান, আর আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপের ক্রেতা — সব পক্ষকেই আমি বুঝি। পণ্যের ভিডিওতে কোন কথা শুনলে দেশের ক্রেতা থামে, আর কোনটা দেখলে বিদেশের ক্রেতা অর্ডার করে — সেটাই আমার কাজের মূল শক্তি।":"أنا نفسي مغترب وابن البلد أيضًا — لذا أفهم الأعمال الصغيرة في بنغلاديش، ومتاجر المغتربين في الإمارات، وعملاء أمريكا وبريطانيا وإيطاليا وأوروبا — كل الأطراف. أعرف ما يجعل عميل البلد يتوقف عند سماعه في فيديو المنتج، وما يجعل عميل الخارج يطلب عند رؤيته — وهذه قوة عملي الأساسية.",
     "বাংলা · ইংরেজি · ইতালীয় · আরবি":"البنغالية · الإنجليزية · الإيطالية · العربية",
     "আমেরিকা, যুক্তরাজ্য, ইতালি বা ইউরোপ থেকে পেমেন্ট কীভাবে করবো?":"كيف أدفع من أمريكا أو بريطانيا أو إيطاليا أو أوروبا؟",
-    "আন্তর্জাতিক ব্যাংক ট্রান্সফারে — পেমেন্টের বিস্তারিত অর্ডার নিশ্চিতকরণের সময় বার্তায় দেওয়া হবে। আমেরিকায় দাম USD ($), যুক্তরাজ্যে GBP (£), ইতালি ও ইউরোপে EUR (€)। আগে নমুনা ভিডিও দেখবেন, পছন্দ হলে তবেই পেমেন্ট করবেন।":"بتحويل بنكي دولي — تُرسل تفاصيل الدفع في الرسالة عند تأكيد الطلب. في أمريكا السعر بالدولار USD ($)، وفي بريطانيا بالجنيه GBP (£)، وفي إيطاليا وأوروبا باليورو EUR (€). شاهد الفيديو التجريبي أولاً، وادفع فقط إن أعجبك.",
+    "আন্তর্জাতিক ব্যাংক ট্রান্সফারে — পেমেন্টের বিস্তারিত অর্ডার নিশ্চিতকরণের সময় বার্তায় দেওয়া হবে। আমেরিকায় দাম USD ($), যুক্তরাজ্যে GBP (£), ইতালি ও ইউরোপে EUR (€)। আগে নমুনা ভিডিও দেখবেন, পছন্দ হলে তবেই পেমেন্ট করবেন।":"بتحويل بنكي دولي — تُرسل تفاصيل الدفع في الرسالة عند تأكيد الطلب. في أمريكا السعر بالدولار ($)، وفي بريطانيا بالجنيه (£)، وفي إيطاليا وأوروبا باليورو (€). شاهد الفيديو التجريبي أولاً، وادفع فقط إن أعجبك.",
     "আমার দেশে দাম কোন মুদ্রায় দেখাবে?":"بأي عملة تظهر الأسعار في بلدي؟",
-    "ওয়েবসাইট আপনার অবস্থান বুঝে নিজে নিজেই আপনার দেশের মুদ্রায় দাম দেখায় — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য সব দেশে $। ভুল দেখালে উপরে দেশ বেছে বদলে নিতে পারবেন, অর্ডার ফর্মেও দেশ বদলানো যাবে।":"يفهم الموقع موقعك ويعرض الأسعار بعملة بلدك تلقائيًا — بالتاكا ৳ في بنغلاديش، وبالدرهم AED في الإمارات، وبالدولار $ في أمريكا، وبالجنيه £ في بريطانيا، وباليورو € في إيطاليا وأوروبا، وبالدولار $ في كل البلدان الأخرى. إن ظهر خطأ، يمكنك تغيير البلد بالأعلى، ويمكن تغييره في نموذج الطلب أيضًا.",
+    "ওয়েবসাইট আপনার অবস্থান বুঝে নিজে নিজেই আপনার দেশের মুদ্রায় দাম দেখায় — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় $, যুক্তরাজ্যে £, ইতালি ও ইউরোপে €, অন্য সব দেশে $। ভুল দেখালে উপরে দেশ বেছে বদলে নিতে পারবেন, অর্ডার ফর্মেও দেশ বদলানো যাবে।":"يفهم الموقع موقعك ويعرض الأسعار بعملة بلدك تلقائيًا — بالتاكا تاكا  في بنغلاديش، وبالدرهم في الإمارات، وبالدولار $ في أمريكا، وبالجنيه £ في بريطانيا، وباليورو € في إيطاليا وأوروبا، وبالدولار $ في كل البلدان الأخرى. إن ظهر خطأ، يمكنك تغيير البلد بالأعلى، ويمكن تغييره في نموذج الطلب أيضًا.",
     "আমি অন্য দেশে থাকি, কাজ হবে?":"أعيش في بلد آخر، هل ينفع؟",
-    "হবে — সব সেবাই অনলাইনে ডেলিভারি হয়, তাই কানাডা, অস্ট্রেলিয়া, সৌদি আরব, মালয়েশিয়াসহ বিশ্বের যেকোনো দেশ থেকেই অর্ডার করা যাবে। সারা বিশ্ব বেছে নিলে দাম USD ($)-তে দেখাবে।":"ينفع — كل الخدمات تُسلَّم أونلاين، لذا يمكنك الطلب من أي بلد في العالم، بما فيه كندا وأستراليا والسعودية وماليزيا. باختيار «حول العالم» تظهر الأسعار بالدولار USD ($).",
-    "Md Tanvir Hossain · দুবাই, আমিরাত":"Md Tanvir Hossain · دبي، الإمارات",
+    "হবে — সব সেবাই অনলাইনে ডেলিভারি হয়, তাই কানাডা, অস্ট্রেলিয়া, সৌদি আরব, মালয়েশিয়াসহ বিশ্বের যেকোনো দেশ থেকেই অর্ডার করা যাবে। সারা বিশ্ব বেছে নিলে দাম USD ($)-তে দেখাবে।":"ينفع — كل الخدمات تُسلَّم أونلاين، لذا يمكنك الطلب من أي بلد في العالم، بما فيه كندا وأستراليا والسعودية وماليزيا. باختيار «حول العالم» تظهر الأسعار بالدولار ($).",
+    "Md Tanvir Hossain · দুবাই, আমিরাত":"محمد تنوير حسين · دبي، الإمارات",
     "ছোট ব্যবসার পণ্যের ভিডিও — বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ সারা বিশ্বে।":"فيديوهات منتجات للأعمال الصغيرة — في بنغلاديش والإمارات وأمريكا وبريطانيا وإيطاليا وأوروبا وحول العالم.",
     "ফেসবুক পেজ সাজানোর প্যাকেজ":"باقة إعداد صفحة فيسبوك",
     "পণ্যের ছবি সম্পাদনার প্যাকেজ":"باقة تعديل صور المنتجات",
@@ -2888,14 +2898,64 @@
     "পেজ / চ্যানেল পর্যালোচনা":"مراجعة الصفحة / القناة",
     "সাক্ষাৎকার অনুশীলন — মক সেশন":"تدريب المقابلة — جلسة تجريبية",
     "বাংলা / ইংরেজি / আরবি / ইতালীয় ক্যাপশন, দাম ও অফার ভিডিওতে":"نصوص بالبنغالية / الإنجليزية / العربية / الإيطالية، والسعر والعرض في الفيديو",
-    "আমিরাতের ক্রেতার জন্য দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। বাংলা বা ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء الإمارات: الأسعار بالدرهم AED، والدفع بتحويل بنكي. فيديو بنصوص بنغالية أو إنجليزية، والتسليم أونلاين.",
-    "আমেরিকার ক্রেতার জন্য দাম USD ($)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء أمريكا: الأسعار بالدولار USD ($)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية، والتسليم أونلاين.",
-    "যুক্তরাজ্যের ক্রেতার জন্য দাম GBP (£)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء بريطانيا: الأسعار بالجنيه GBP (£)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية، والتسليم أونلاين.",
-    "ইতালির ক্রেতার জন্য দাম EUR (€)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি বা ইতালীয় ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء إيطاليا: الأسعار باليورو EUR (€)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية أو إيطالية، والتسليم أونلاين.",
-    "ইউরোপের ক্রেতার জন্য দাম EUR (€)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি বা ইতালীয় ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء أوروبا: الأسعار باليورو EUR (€)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية أو إيطالية، والتسليم أونلاين.",
-    "সারা বিশ্বের ক্রেতার জন্য দাম USD ($)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء حول العالم: الأسعار بالدولار USD ($)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية، والتسليم أونلاين.",
+    "আমিরাতের ক্রেতার জন্য দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। বাংলা বা ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء الإمارات: الأسعار بالدرهم، والدفع بتحويل بنكي. فيديو بنصوص بنغالية أو إنجليزية، والتسليم أونلاين.",
+    "আমেরিকার ক্রেতার জন্য দাম USD ($)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء أمريكا: الأسعار بالدولار ($)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية، والتسليم أونلاين.",
+    "যুক্তরাজ্যের ক্রেতার জন্য দাম GBP (£)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء بريطانيا: الأسعار بالجنيه (£)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية، والتسليم أونلاين.",
+    "ইতালির ক্রেতার জন্য দাম EUR (€)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি বা ইতালীয় ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء إيطاليا: الأسعار باليورو (€)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية أو إيطالية، والتسليم أونلاين.",
+    "ইউরোপের ক্রেতার জন্য দাম EUR (€)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি বা ইতালীয় ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء أوروبا: الأسعار باليورو (€)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية أو إيطالية، والتسليم أونلاين.",
+    "সারা বিশ্বের ক্রেতার জন্য দাম USD ($)-তে, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায় দেওয়া হবে)। ইংরেজি ক্যাপশনসহ ভিডিও ডেলিভারি অনলাইনে।":"لعملاء حول العالم: الأسعار بالدولار ($)، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). فيديو بنصوص إنجليزية، والتسليم أونلاين.",
     "ফ্রি":"مجاني",
-    "নমুনা":"عيّنة"
+    "নমুনা":"عيّنة",
+    "ঝকঝকে থ্রি-ডি ভাসমান ফোনে রিল চলছে, পাশে প্লে বোতাম আর ভিউয়ের গ্রাফ":"ريل يعمل على هاتف ثلاثي الأبعاد عائم لامع، وبجانبه زر تشغيل ورسم لعدد المشاهدات",
+    "রিল, এআই ভিডিও, থাম্বনেইল আর সাবটাইটল — প্রতিটা কাজেই হুক, ক্যাপশন আর নকশা একসাথে। পছন্দেরটা বেছে অর্ডার করুন।":"ريلز وفيديو بالذكاء الاصطناعي وصور مصغرة وترجمة نصية — خطاف ونصوص وتصميم معًا في كل عمل. اختر ما يعجبك واطلب.",
+    "সাবটাইটল ঠিকঠাক — বাংলা ও ইংরেজি সাবটাইটলের ঝকঝকে কভার, পৃথিবী আর ক্যাপশন বুদবুদসহ":"الترجمة النصية بإتقان — غلاف لامع لترجمة بنغالية وإنجليزية، مع كرة أرضية وفقاعات نصية",
+    "দুবাইয়ের আকাশরেখার সামনে স্টুডিওতে বসে ভিডিও সম্পাদনা করছেন একজন ক্রিয়েটর — চারপাশে কার্টুন, প্রকৃতি আর অর্থবিষয়ক ভিডিওর ফ্রেম":"صانع محتوى يحرر فيديو في استوديو أمام أفق دبي، وحوله إطارات فيديو كرتون وطبيعة ومال",
+    "দুবাই থেকে · বাংলায় কাজ করি":"من دبي · أعمل بالبنغالية والإنجليزية والعربية",
+    "আপনার গল্প, আপনার ব্যবসা —":"قصتك، عملك —",
+    "স্ক্রিনে জীবন্ত।":"ينبض بالحياة على الشاشة.",
+    "আমি Md Tanvir Hossain (Tonmoy)। নিজের ৩টি ফেসবুক পেজ আর ৩টি ইউটিউব চ্যানেলএ প্রতিদিন কনটেন্ট বানাই। সেই একই হুক, ক্যাপশন আর নকশাএর অভিজ্ঞতা এখন আপনার রিল, সিভি আর ছোট ব্যবসার কাজেও লাগাতে পারি।":"أنا محمد تنوير حسين (تونموي). أصنع محتوى كل يوم لصفحاتي الثلاث على فيسبوك وقنواتي الثلاث على يوتيوب. والآن يمكن لخبرة الخطاف والنصوص والتصميم نفسها أن تخدم ريلزك وسيرتك الذاتية وعملك الصغير.",
+    "সেবা ও দাম দেখুন":"اعرض الخدمات والأسعار",
+    "৬ বছর":"٦ سنوات",
+    "দুবাইয়ে প্রবাস জীবন":"العيش والعمل في دبي",
+    "ছোট দামে শুরু, কাজ দেখে তারপর বড়":"ابدأ صغيرًا، وكبّر بعد أن ترى العمل",
+    "এখন সব সেবাতেই অফার চলছে। প্রথমে ছোট একটা কাজ দিয়ে পরীক্ষা করুন। পছন্দ হলে তবেই পরের ধাপ। কোনো লুকানো খরচ নেই — দাম আগেই পরিষ্কার।":"العروض جارية الآن على كل الخدمات. جرّب عملًا صغيرًا أولاً، والخطوة التالية فقط إذا أعجبك. لا تكاليف خفية — السعر واضح من البداية.",
+    "অফার · AED 15 ছাড়":"عرض · وفّر ١٥ درهمًا",
+    "অফার · AED 35 ছাড়":"عرض · وفّر ٣٥ درهمًا",
+    "অফার · AED 70 ছাড়":"عرض · وفّر ٧٠ درهمًا",
+    "অফার · AED 20 ছাড়":"عرض · وفّر ٢٠ درهمًا",
+    "অফার · AED 101 ছাড়":"عرض · وفّر ١٠١ درهم",
+    "অফার · ফ্রি নমুনা + ছাড়":"عرض · عيّنة مجانية + خصم",
+    "সীমিত সময়ের অফার — সব সেবাতেই ছাড় চলছে। অর্ডার নিশ্চিত করলেই অফার দামটা নির্ধারিত হয়ে যাবে।":"عرض لفترة محدودة — خصومات على كل الخدمات. أكّد طلبك ويثبت سعر العرض.",
+    "দাম AED (দিরহাম)-এ। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"الأسعار بالدرهم. الأفضل البدء بباقة التجربة الصغيرة — وانتقل للأساسي أو الأسبوعي فقط إذا أعجبك العمل.",
+    "দাম AED (দিরহাম)-এ। আগে খসড়া দেখবেন, পছন্দ হলে তবেই টাকা। চাকরির গ্যারান্টি নয় — শুধু পরিষ্কার, সৎ সিভি।":"الأسعار بالدرهم. ترى المسودة أولاً وتدفع فقط إذا أعجبتك. لا ضمان لوظيفة — فقط سيرة ذاتية نظيفة وصادقة.",
+    "দাম AED (দিরহাম)-এ। যানবাহন কিটএর ক্ষেত্রে আগে ফ্রি নমুনা দেখুন, তারপর দাম আলোচনা করে ঠিক হবে।":"الأسعار بالدرهم. في حقيبة إدارة المركبات شاهد العيّنة المجانية أولاً — ثم نتفق على السعر.",
+    "অফার · AED 5 ছাড়":"عرض · وفّر ٥ دراهم",
+    "বার্তা পাঠান":"أرسل رسالة",
+    "নিচের ফর্মে আপনার দরকারটা লিখুন, তৈরি বার্তা কপি করে পাঠিয়ে দিন।":"اكتب ما تحتاجه في النموذج بالأسفل، وانسخ الرسالة الجاهزة وأرسلها.",
+    "প্রথম কাজে ছোট নমুনা বা খসড়া আগে দেখবেন — পছন্দ না হলে এগোবো না।":"في أول عمل ترى عيّنة صغيرة أو مسودة أولاً — إن لم تعجبك، نتوقف هناك.",
+    "নিশ্চিত করুন":"تأكيد",
+    "দাম আর ডেলিভারির সময় আগেই ঠিক হবে। তারপরই কাজ শুরু।":"يُتفق على السعر ووقت التسليم مسبقًا، وبعدها فقط يبدأ العمل.",
+    "ফাইল বুঝে নিন":"استلم ملفك",
+    "তৈরি ফাইল সরাসরি আপনার কাছে পৌঁছে যাবে, ব্যবহারের নিয়মসহ।":"يصل الملف الجاهز إليك مباشرة، مع تعليمات الاستخدام.",
+    "সেবা বেছে, নিজের কথা লিখুন — পাঠানোর মতো একটা পরিষ্কার বার্তা তৈরি হয়ে যাবে। কপি করে যেখানে খুশি পাঠান।":"اختر خدمة واكتب كلمات قليلة — وستُبنى لك رسالة نظيفة جاهزة للإرسال. انسخها وأرسلها في أي مكان.",
+    "যেমন: আমার রিলে ভিউ কম, ক্যাপশন ঠিক করে দিতে হবে / দুবাইয়ে চালক চাকরির জন্য সিভি লাগবে":"مثال: مشاهدات الريلز عندي قليلة وأحتاج إصلاح النصوص / أحتاج سيرة ذاتية لوظيفة سائق في دبي",
+    "প্রবাসীর কষ্ট আমি নিজে জানি — তাই আমিরাতে চাকরি খোঁজা ভাইদের জন্য সিভি প্যাকেজ, আর ছোট ব্যবসার চালক-ট্রিপ-জ্বালানিএর হিসাবের জন্য যানবাহন শিট — দুটোই নিজের অভিজ্ঞতা থেকে বানানো।":"أعرف معاناة المغترب بنفسي — لذلك باقة السيرة الذاتية للإخوة الباحثين عن عمل في الإمارات، وجدول المركبات للأعمال الصغيرة لتتبع السائقين والرحلات والوقود، كلاهما من تجربتي الشخصية.",
+    "বাংলা · ইংরেজি":"البنغالية · الإنجليزية",
+    "হবে। ক্রিয়েটর সেবা অনলাইনেই ডেলিভারি হয়। সিভি প্যাকেজ আমিরাত চাকরির ধরন অনুযায়ী বানানো, তবে অন্য দেশের জন্যও মানিয়ে দেওয়া যাবে।":"نعم. خدمات صانعي المحتوى تُسلَّم أونلاين. باقة السيرة الذاتية مصممة لوظائف الإمارات، لكن يمكن تكييفها لبلدان أخرى أيضًا.",
+    "গল্প, রিল আর ছোট ব্যবসার কাজ — বাংলায়, যত্নে।":"قصص وريلز وأعمال صغيرة — بالبنغالية والإنجليزية والعربية، وبعناية.",
+    "বাংলাদেশ":"بنغلاديش",
+    "বাংলা বা ইংরেজি ক্যাপশন, আপনার ক্রেতা অনুযায়ী":"نصوص بالبنغالية أو الإنجليزية أو العربية، حسب عملائك",
+    "দাম AED-তে, পেমেন্ট ব্যাংক ট্রান্সফারে। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। বাংলা বা ইংরেজি ক্যাপশন, আপনার ক্রেতা অনুযায়ী।":"الأسعار بالدرهم، والدفع بتحويل بنكي. شاهد فيديو العيّنة أولاً — والدفع فقط إذا أعجبك. نصوص بالبنغالية أو الإنجليزية أو العربية، حسب عملائك.",
+    "বাংলা/ইংরেজি ক্যাপশন, দাম ও অফার ভিডিওতে":"نصوص بالبنغالية/الإنجليزية/العربية، والسعر والعرض في الفيديو",
+    "দাম আপনার দেশের মুদ্রায়, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায়)। আগে নমুনা ভিডিও দেখুন — পছন্দ হলে তবেই পেমেন্ট। ইংরেজি বা ইতালীয় ক্যাপশন, আপনার ক্রেতা অনুযায়ী।":"الأسعار بعملة بلدك، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). شاهد فيديو العيّنة أولاً — والدفع فقط إذا أعجبك. نصوص بالإنجليزية أو الإيطالية، حسب عملائك.",
+    "দাম আপনার দেশের মুদ্রায়, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায়)। প্রথমবার ছোট পরীক্ষামূলক প্যাকেজ দিয়ে শুরু করাই ভালো — কাজ পছন্দ হলে মূল বা সাপ্তাহিক প্যাকেজে যাবেন।":"الأسعار بعملة بلدك، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). الأفضل البدء بباقة التجربة الصغيرة — وانتقل للأساسي أو الأسبوعي فقط إذا أعجبك العمل.",
+    "দাম আপনার দেশের মুদ্রায়, পেমেন্ট আন্তর্জাতিক ব্যাংক ট্রান্সফারে (বিস্তারিত বার্তায়)। আগে খসড়া দেখবেন, পছন্দ হলে তবেই টাকা। চাকরির গ্যারান্টি নয় — শুধু পরিষ্কার, সৎ সিভি।":"الأسعار بعملة بلدك، والدفع بتحويل بنكي دولي (التفاصيل في الرسالة). ترى المسودة أولاً وتدفع فقط إذا أعجبتك. لا ضمان لوظيفة — فقط سيرة ذاتية نظيفة وصادقة.",
+    "যোগাযোগ করুন":"تواصل معنا",
+    "— ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই, আর নিজের পেজ আর চ্যানেলের জন্য গল্প, কার্টুন আর ছবি তৈরি করি।":"— أصنع فيديوهات ترويجية للمنتجات للأعمال الصغيرة، وأصنع قصصًا وكرتونًا وصورًا لصفحاتي وقنواتي.",
+    "💬 হোয়াটসঅ্যাপ":"💬 واتساب",
+    "হোয়াটসঅ্যাপ +971525815948":"واتساب +971525815948",
+    "Md Tanvir Hossain (Tonmoy)":"محمد تنوير حسين (تونموي)",
+    "Md Tanvir Hossain":"محمد تنوير حسين",
   };
   function tr(s){
     if (LANG === "en" && EN[s]) return EN[s];
@@ -2903,6 +2963,11 @@
     return s;
   }
 
+  function localizeCodes(t){
+    if (LANG === "bn") return String(t).replace(/\bAED\b/g,"দিরহাম").replace(/\bUSD\b/g,"ডলার").replace(/\bGBP\b/g,"পাউন্ড").replace(/\bEUR\b/g,"ইউরো").replace(/\bIBAN\b/g,"আন্তর্জাতিক ব্যাংক হিসাব নম্বর");
+    if (LANG === "ar") return String(t).replace(/\bAED\b/g,"درهم").replace(/\bUSD\b/g,"دولار").replace(/\bGBP\b/g,"جنيه").replace(/\bEUR\b/g,"يورو").replace(/\bIBAN\b/g,"رقم الحساب الدولي");
+    return t;
+  }
   function translateTree(root){
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     var node;
@@ -2918,9 +2983,9 @@
       if ((LANG === "en" && EN[trimmed]) || (LANG === "ar" && AR[trimmed])){
         var lead = orig.match(/^\s*/)[0];
         var tail = orig.match(/\s*$/)[0];
-        node.nodeValue = lead + tr(trimmed) + tail;
+        node.nodeValue = lead + localizeCodes(tr(trimmed)) + tail;
       } else {
-        node.nodeValue = orig;
+        node.nodeValue = localizeCodes(orig);
       }
     }
     var els = root.querySelectorAll ? root.querySelectorAll("[placeholder],[aria-label],[alt]") : [];
@@ -2929,7 +2994,7 @@
         if (!el.hasAttribute(attr)) return;
         var store = "__bn_" + attr.replace("-","");
         if (el[store] === undefined) el[store] = el.getAttribute(attr);
-        el.setAttribute(attr, tr(el[store]));
+        el.setAttribute(attr, localizeCodes(tr(el[store])));
       });
     });
   }
@@ -2968,10 +3033,11 @@
         : "Promoexa — পণ্যের প্রচারমূলক ভিডিও | বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইতালি · ইউরোপ");
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", lang === "en"
-      ? "Product promotional videos for small businesses — ৳ in Bangladesh, AED in the UAE, USD in the USA, GBP in the UK, EUR in Italy & Europe. Md Tanvir Hossain, online delivery worldwide."
+      ? "Product promotional videos for small businesses — BDT in Bangladesh, AED in the UAE, USD in the USA, GBP in the UK, EUR in Italy & Europe. Md Tanvir Hossain, online delivery worldwide."
       : (lang === "ar"
         ? "فيديوهات ترويجية للمنتجات للأعمال الصغيرة — بالتاكا في بنغلاديش، وبالدرهم في الإمارات، وبالدولار في أمريكا، وبالجنيه في بريطانيا، وباليورو في إيطاليا وأوروبا. محمد تنوير حسين، تسليم أونلاين حول العالم."
-        : "ছোট ব্যবসার পণ্যের প্রচারমূলক ভিডিও — বাংলাদেশে ৳, আমিরাতে AED, আমেরিকায় USD, যুক্তরাজ্যে GBP, ইতালি ও ইউরোপে EUR। Md Tanvir Hossain, দুবাই থেকে সারা বিশ্বে অনলাইন ডেলিভারি।"));
+        : "ছোট ব্যবসার পণ্যের প্রচারমূলক ভিডিও — বাংলাদেশে টাকা, আমিরাতে দিরহাম, আমেরিকায় ডলার, যুক্তরাজ্যে পাউন্ড, ইতালি ও ইউরোপে ইউরো। মোঃ তানভীর হোসেন, দুবাই থেকে সারা বিশ্বে অনলাইন ডেলিভারি।"));
+    var lt=document.getElementById("langToggle"); if(lt) lt.setAttribute("aria-label", lang==="ar"?"اللغة":(lang==="en"?"Language":"ভাষা"));
     document.getElementById("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
     document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
     document.getElementById("langAr").setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
@@ -3069,7 +3135,7 @@
   function translateRegionOptions(){
     Array.prototype.forEach.call(regionSelect.options, function(opt){
       if (opt.__bnText === undefined) opt.__bnText = opt.textContent;
-      opt.textContent = tr(opt.__bnText);
+      opt.textContent = localizeCodes(tr(opt.__bnText));
     });
   }
   function setRegion(region, scroll){
@@ -3216,10 +3282,10 @@
     var PAY = {
       bd:{bn:"বিকাশ / নগদে করবো (নম্বরটা বার্তায় দিবেন)",
           en:"bKash / Nagad (please share the number in message)",
-          ar:"bKash / Nagad (يرجى مشاركة الرقم في الرسالة)"},
-      uae:{bn:"ব্যাংক ট্রান্সফারে AED-তে করবো (Md Tanvir Hossain Tonmoy, IBAN: AE46 0260 0001 4596 2313 401)",
+          ar:"بيكاش / نغاد (يرجى مشاركة الرقم في الرسالة)"},
+      uae:{bn:"ব্যাংক ট্রান্সফারে দিরহামে করবো (Md Tanvir Hossain Tonmoy, আন্তর্জাতিক ব্যাংক হিসাব নম্বর: AE46 0260 0001 4596 2313 401)",
            en:"bank transfer (AED) — Md Tanvir Hossain Tonmoy, IBAN: AE46 0260 0001 4596 2313 401",
-           ar:"تحويل بنكي (درهم) — Md Tanvir Hossain Tonmoy، IBAN: AE46 0260 0001 4596 2313 401"}
+           ar:"تحويل بنكي (درهم) — محمد تنوير حسين تونموي، رقم الحساب الدولي: AE46 0260 0001 4596 2313 401"}
     };
     var payIntl = {bn:"আন্তর্জাতিক ব্যাংক ট্রান্সফারে করবো (পেমেন্টের বিস্তারিত বার্তায় দিবেন)",
                    en:"international bank transfer (please share the payment details in message)",
@@ -3229,7 +3295,7 @@
     var lines = [];
     if (LANG === "ar"){
       lines.push("السلام عليكم،");
-      lines.push("أطلب من " + country.ar + ". وجدت موقعكم وأريد طلب خدمة \"" + tr(it.name) + "\" (" + tr(pr.price) + "، " + offerText(it) + ").");
+      lines.push("أطلب من " + country.ar + ". وجدت موقعكم وأريد طلب خدمة \"" + tr(it.name) + "\" (" + dispPrice(pr.price) + "، " + offerText(it) + ").");
       if (product) lines.push("عملي/منتجي: " + product);
       if (detail) lines.push("ما أحتاجه: " + detail);
       lines.push("الصيغة: " + tr(formatSelect.value) + ".");
@@ -3240,7 +3306,7 @@
       lines.push("أريد رؤية عيّنة/مسودة أولاً، ثم التأكيد. هل يمكنكم مشاركة التفاصيل؟");
     } else if (LANG === "en"){
       lines.push("Hello,");
-      lines.push("I'm ordering from " + country.en + ". I found your website and I'd like to order the \"" + tr(it.name) + "\" (" + tr(pr.price) + ", " + offerText(it) + ") service.");
+      lines.push("I'm ordering from " + country.en + ". I found your website and I'd like to order the \"" + tr(it.name) + "\" (" + dispPrice(pr.price) + ", " + offerText(it) + ") service.");
       if (product) lines.push("My business/product: " + product);
       if (detail) lines.push("What I need: " + detail);
       lines.push("Format: " + tr(formatSelect.value) + ".");
@@ -3251,7 +3317,7 @@
       lines.push("I'd like to see a sample/draft first, then confirm. Could you share the details?");
     } else {
       lines.push("আসসালামু আলাইকুম ভাই।");
-      lines.push("আমি " + country.bn + " থেকে আপনার ওয়েবসাইট দেখে \"" + it.name + "\" (" + bnNum(pr.price) + ", " + offerText(it) + ") সেবাটি নিতে চাই।");
+      lines.push("আমি " + country.bn + " থেকে আপনার ওয়েবসাইট দেখে \"" + it.name + "\" (" + dispPrice(pr.price) + ", " + offerText(it) + ") সেবাটি নিতে চাই।");
       if (product) lines.push("আমার ব্যবসা/পণ্য: " + product);
       if (detail) lines.push("আমার দরকার: " + detail);
       lines.push("ফরম্যাট: " + formatSelect.value + "।");
@@ -3341,63 +3407,81 @@
 })();
 </script>
 
-<div class="promoexa-chat" id="promoexaChat" role="dialog" aria-label="Message Promoexa">
-  <button class="chat-close" type="button" id="promoexaChatClose" aria-label="Close">×</button>
-  <h3>💬 Message Promoexa</h3>
-  <p>Write here — we reply to your email/WhatsApp. / এখানে লিখুন — আপনার ইমেইল/হোয়াটসঅ্যাপে উত্তর দেবো।</p>
+<div class="promoexa-chat" id="promoexaChat" role="dialog" aria-label="বার্তা পাঠান">
+  <button class="chat-close" type="button" id="promoexaChatClose" aria-label="বন্ধ করুন">×</button>
+  <h3 id="pcTitle">💬 বার্তা পাঠান</h3>
+  <p id="pcIntro">এখানে লিখুন — আপনার ইমেইল বা হোয়াটসঅ্যাপে উত্তর দেবো।</p>
   <form id="promoexaChatForm">
-    <label for="pcName">Your name / আপনার নাম</label>
+    <label for="pcName" id="pcNameLabel">আপনার নাম</label>
     <input id="pcName" name="name" required maxlength="80" autocomplete="name">
-    <label for="pcContact">Email or WhatsApp / ইমেইল বা হোয়াটসঅ্যাপ</label>
+    <label for="pcContact" id="pcContactLabel">ইমেইল বা হোয়াটসঅ্যাপ নম্বর</label>
     <input id="pcContact" name="contact" required maxlength="120" autocomplete="email">
-    <label for="pcMessage">Message / বার্তা</label>
-    <textarea id="pcMessage" name="message" required maxlength="2000" placeholder="I want a product promo video for..."></textarea>
+    <label for="pcMessage" id="pcMessageLabel">বার্তা</label>
+    <textarea id="pcMessage" name="message" required maxlength="2000" placeholder="আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…"></textarea>
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-    <button class="chat-send" type="submit" id="promoexaChatSend">Send message / বার্তা পাঠান</button>
+    <button class="chat-send" type="submit" id="promoexaChatSend">বার্তা পাঠান</button>
     <div class="chat-status" id="promoexaChatStatus" role="status"></div>
   </form>
 </div>
+<div class="contact-float" id="contactFloat" aria-label="যোগাযোগ করুন">
+<button class="msg-float chat-open" type="button" id="promoexaChatBtn"><span class="msg-ico">💬</span><span id="chatBtnText">মেসেজ করুন</span></button>
+<a class="msg-float whatsapp" id="waFloat" href="https://wa.me/971525815948" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপ +971525815948"><span class="msg-ico">💬</span><span><span id="waText">হোয়াটসঅ্যাপ</span> <span class="contact-number">+971525815948</span></span></a>
+<a class="msg-float" id="msFloat" href="https://m.me/100076205833135" target="_blank" rel="noopener" aria-label="মেসেঞ্জারে বার্তা পাঠান"><span class="msg-ico">💬</span><span id="msText">মেসেঞ্জারে বার্তা পাঠান</span></a>
+</div>
 <script>
 (function(){
-  var box=document.getElementById("promoexaChat"), btn=document.getElementById("promoexaChatBtn"),
-      close=document.getElementById("promoexaChatClose"), form=document.getElementById("promoexaChatForm"),
-      send=document.getElementById("promoexaChatSend"), status=document.getElementById("promoexaChatStatus");
-  if(!box||!btn||!form) return;
+  var T={
+    bn:{box:"বার্তা পাঠান",close:"বন্ধ করুন",title:"💬 বার্তা পাঠান",intro:"এখানে লিখুন — আপনার ইমেইল বা হোয়াটসঅ্যাপে উত্তর দেবো।",name:"আপনার নাম",contact:"ইমেইল বা হোয়াটসঅ্যাপ নম্বর",message:"বার্তা",ph:"আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…",send:"বার্তা পাঠান",btn:"মেসেজ করুন",wa:"হোয়াটসঅ্যাপ",ms:"মেসেঞ্জারে বার্তা পাঠান",float:"যোগাযোগ করুন",ok:"✅ বার্তা পাঠানো হয়েছে! শীঘ্রই উত্তর দেবো।",err:"এখানে বার্তা পাঠানো যায়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে পাঠান: ",waMsg:"আসসালামু আলাইকুম, আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই।"},
+    en:{box:"Message Promoexa",close:"Close",title:"💬 Message Promoexa",intro:"Write here — we reply to your email or WhatsApp.",name:"Your name",contact:"Email or WhatsApp number",message:"Message",ph:"I want a product promo video for…",send:"Send message",btn:"Message us",wa:"WhatsApp",ms:"Message on Messenger",float:"Contact us",ok:"✅ Message sent! We will reply soon.",err:"Your message could not be sent here. Please use WhatsApp: ",waMsg:"Hello Promoexa, I want a product promo video."},
+    ar:{box:"أرسل رسالة",close:"إغلاق",title:"💬 أرسل رسالة",intro:"اكتب هنا — نرد على بريدك الإلكتروني أو واتساب.",name:"اسمك",contact:"البريد الإلكتروني أو رقم واتساب",message:"الرسالة",ph:"أريد فيديو ترويجيًا لمنتجي…",send:"أرسل الرسالة",btn:"راسلنا",wa:"واتساب",ms:"راسلنا على ماسنجر",float:"تواصل معنا",ok:"✅ تم إرسال الرسالة! سنرد قريبًا.",err:"تعذر إرسال الرسالة هنا. يرجى استخدام واتساب: ",waMsg:"مرحبًا، أريد فيديو ترويجيًا لمنتجي."}
+  };
+  function lang(){var l=document.documentElement.lang;return T[l]?l:"en";}
+  var box=document.getElementById("promoexaChat"),btn=document.getElementById("promoexaChatBtn"),
+      close=document.getElementById("promoexaChatClose"),form=document.getElementById("promoexaChatForm"),
+      send=document.getElementById("promoexaChatSend"),status=document.getElementById("promoexaChatStatus");
+  if(!box||!btn||!form)return;
+  function localize(){
+    var t=T[lang()];
+    box.setAttribute("aria-label",t.box);close.setAttribute("aria-label",t.close);
+    document.getElementById("pcTitle").textContent=t.title;
+    document.getElementById("pcIntro").textContent=t.intro;
+    document.getElementById("pcNameLabel").textContent=t.name;
+    document.getElementById("pcContactLabel").textContent=t.contact;
+    document.getElementById("pcMessageLabel").textContent=t.message;
+    document.getElementById("pcMessage").setAttribute("placeholder",t.ph);
+    send.textContent=t.send;
+    document.getElementById("chatBtnText").textContent=t.btn;
+    document.getElementById("waText").textContent=t.wa;
+    document.getElementById("msText").textContent=t.ms;
+    document.getElementById("contactFloat").setAttribute("aria-label",t.float);
+    document.getElementById("waFloat").setAttribute("aria-label",t.wa+" +971525815948");
+    document.getElementById("waFloat").href="https://wa.me/971525815948?text="+encodeURIComponent(t.waMsg);
+    document.getElementById("msFloat").setAttribute("aria-label",t.ms);
+  }
+  localize();
+  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-lang"]});
   btn.addEventListener("click",function(){box.classList.toggle("open");});
   close.addEventListener("click",function(){box.classList.remove("open");});
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    send.disabled=true; status.className="chat-status"; status.textContent="";
-    var data={
-      name:document.getElementById("pcName").value.trim(),
+    var t=T[lang()];
+    send.disabled=true;status.className="chat-status";status.textContent="";
+    var data={name:document.getElementById("pcName").value.trim(),
       contact:document.getElementById("pcContact").value.trim(),
       email:document.getElementById("pcContact").value.trim(),
       message:document.getElementById("pcMessage").value.trim(),
-      _subject:"Promoexa website message / order enquiry",
-      _template:"table",
-      _captcha:"false"
-    };
-    fetch("https://formsubmit.co/ajax/md-muse-7831@muse.ai",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify(data)
-    }).then(function(r){return r.json();}).then(function(d){
-      if(d && (d.success===true || d.success==="true")){
-        status.className="chat-status ok";
-        status.textContent="✅ Message sent! We will reply soon. / বার্তা পাঠানো হয়েছে! শীঘ্রই উত্তর দেবো।";
-        form.reset();
-      }else{ throw new Error((d&&d.message)||"send failed"); }
+      _subject:"Promoexa website message / order enquiry",_template:"table",_captcha:"false"};
+    fetch("https://formsubmit.co/ajax/md-muse-7831@muse.ai",{method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+    .then(function(r){return r.json();}).then(function(d){
+      if(d&&(d.success===true||d.success==="true")){status.className="chat-status ok";status.textContent=t.ok;form.reset();}
+      else{throw new Error((d&&d.message)||"send failed");}
     }).catch(function(){
       status.className="chat-status err";
-      status.innerHTML='Message could not be sent here. Please use WhatsApp: <a href="https://wa.me/971525815948" target="_blank" rel="noopener">+971525815948</a>';
+      status.innerHTML=t.err+'<a href="https://wa.me/971525815948" target="_blank" rel="noopener">+971525815948</a>';
     }).finally(function(){send.disabled=false;});
   });
 })();
 </script>
-<div class="contact-float" aria-label="যোগাযোগ করুন">
-<button class="msg-float chat-open" type="button" id="promoexaChatBtn"><span class="msg-ico">💬</span><span>Message / মেসেজ করুন</span></button>
-<a class="msg-float whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="WhatsApp +971525815948"><span class="msg-ico">💬</span><span>WhatsApp <span class="contact-number">+971525815948</span></span></a>
-<a class="msg-float" href="https://m.me/100076205833135" target="_blank" rel="noopener" aria-label="মেসেঞ্জারে বার্তা পাঠান"><span class="msg-ico">💬</span><span>মেসেঞ্জারে বার্তা পাঠান</span></a>
-</div>
 </body>
 </html>
