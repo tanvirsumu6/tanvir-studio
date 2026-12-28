@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Promoexa — Product Promo Video Service for Small Business</title>
 <meta name="description" content="Promoexa makes affordable product promo videos and Facebook Reels ads for small businesses in Bangladesh, Dubai UAE and worldwide, in Bangla, English and Arabic. Online delivery by Md Tanvir Hossain.">
@@ -1321,6 +1321,120 @@
       var(--promoexa-hero-bg) 72% center/cover no-repeat,
       linear-gradient(162deg,#160a38,#07031c)}
   }
+
+  /* ---------- Light, eye-comfortable professional theme (MD 2026-12-28) ----------
+     Option 10 ultrawide image stays, but under a bright lavender-white wash;
+     every section below the hero is bright with dark readable text. */
+  :root{color-scheme:light;--ink:#241638;--muted:#55466e;--line:rgba(124,58,237,.24);
+    --surface:rgba(255,255,255,.92);--surface2:rgba(255,255,255,.86);
+    --shadow:0 18px 42px rgba(91,33,182,.13),0 3px 12px rgba(219,39,119,.07),inset 0 1px 0 #fff}
+  body{color:var(--ink);font-style:normal;font-weight:500;line-height:1.72;
+    background:
+      radial-gradient(980px 560px at 92% -4%,rgba(255,182,213,.42),transparent 62%),
+      radial-gradient(900px 560px at -4% 4%,rgba(196,181,253,.45),transparent 64%),
+      radial-gradient(860px 600px at 88% 52%,rgba(253,230,138,.34),transparent 66%),
+      radial-gradient(900px 680px at 4% 92%,rgba(167,243,208,.36),transparent 66%),
+      linear-gradient(168deg,#f5f0ff 0%,#fff7fb 38%,#fffaf0 68%,#f2fbff 100%);
+    background-attachment:scroll}
+  body::before{background:
+      linear-gradient(rgba(124,58,237,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(124,58,237,.045) 1px,transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 60%,rgba(0,0,0,.35));
+            mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 60%,rgba(0,0,0,.35))}
+  /* readable type: upright, not over-bold */
+  h1,h2,h3,p,li,a,button,label,summary,select,input,textarea,.kicker,.tag,.plat,.gig-label,
+  .price,.stat b,.stat span,.fact,.note,.lead,.hero-bn,.float-chip,.hero-pill,.offer-pill,
+  .limited,.price-lbl,.kind,.handle,.fine,.brand .b-name,.brand small,footer h3,.preview pre{font-style:normal}
+  p,li,.sec-head p,.chan p,.offer ul,.step p,details p,.about .panel p,footer p,.note,.preview pre{font-weight:500}
+  .hero-copy p.lead{font-weight:500}
+  h2{font-weight:800;color:#241638}
+  /* hero: Option 10 kept, much lighter wash, dark text on the left */
+  .hero{color:#241638;box-shadow:0 24px 56px rgba(91,33,182,.18);
+    background:
+      linear-gradient(90deg,rgba(250,247,255,.96) 0%,rgba(247,240,255,.90) 34%,rgba(255,240,248,.62) 58%,rgba(255,255,255,.18) 82%,rgba(255,255,255,.30) 100%),
+      linear-gradient(180deg,rgba(255,255,255,.55) 0%,transparent 30%,transparent 66%,rgba(255,247,251,.88) 100%),
+      var(--promoexa-hero-bg) center right/cover no-repeat,
+      linear-gradient(162deg,#efe7ff 0%,#ffeef7 100%)}
+  .hero::before{opacity:.16}
+  .hero::after{opacity:.35}
+  .brand .b-name{color:#241638;background:none;-webkit-text-fill-color:#241638}
+  .brand small{color:#6d5a8f}
+  .navlinks a{background:rgba(255,255,255,.82);border-color:rgba(124,58,237,.28);color:#33204f;
+    box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(91,33,182,.10)}
+  .navlinks a:hover{background:#fff;border-color:rgba(219,39,119,.55)}
+  .lang-toggle{background:rgba(255,255,255,.85);border-color:rgba(124,58,237,.32)}
+  .lang-toggle button{color:#33204f}
+  .lang-toggle button[aria-pressed="true"]{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff}
+  .who{background:rgba(255,255,255,.88);border-color:rgba(219,39,119,.35);color:#33204f;
+    box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(91,33,182,.12)}
+  .kicker{color:#be185d;text-shadow:none}
+  h1{color:#241638;text-shadow:none}
+  h1 .hl{background:linear-gradient(92deg,#6d28d9,#db2777 70%);-webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+  .hero-bn{color:#33204f}
+  .hero-bn .hl2{background:linear-gradient(92deg,#c2410c,#db2777 75%);-webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent}
+  .hero-copy p.lead{color:#46365e}
+  .btn-ghost{background:rgba(255,255,255,.88);color:#3b2160;border-color:rgba(124,58,237,.45);
+    box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(91,33,182,.14)}
+  .btn-ghost:hover{background:#fff}
+  .hero-caption span{background:rgba(255,255,255,.88);border-color:rgba(124,58,237,.30);color:#33204f}
+  .hero-visual .frame{border-color:rgba(255,255,255,.85);
+    box-shadow:0 34px 72px rgba(91,33,182,.30),0 0 48px rgba(219,39,119,.20),inset 0 1px 0 rgba(255,255,255,.7)}
+  .float-chip{background:rgba(255,255,255,.92);border-color:rgba(219,39,119,.40);color:#33204f;
+    box-shadow:0 14px 30px rgba(91,33,182,.20)}
+  .fc2 b{color:#be185d}
+  .stats{background:rgba(255,255,255,.72);border-top:1px solid rgba(124,58,237,.22)}
+  .stat{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(245,240,255,.78))}
+  .stat span{color:#55466e}
+  .stat:nth-child(1) b{color:#b45309}.stat:nth-child(2) b{color:#be185d}
+  .stat:nth-child(3) b{color:#047857}.stat:nth-child(4) b{color:#6d28d9}
+  /* bright sections */
+  .sec-head h2{color:#241638}
+  .sec-head h2 .hl{background:linear-gradient(92deg,#6d28d9,#db2777 75%);-webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent}
+  .sec-head p,.note{color:#55466e}
+  .sec-head .tag{background:linear-gradient(92deg,#c2410c,#db2777 60%,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gig-card,.chan,.offer,.step,.panel,details,.chip,.tab{
+    background:linear-gradient(155deg,rgba(255,255,255,.97),rgba(250,245,255,.92) 55%,rgba(255,247,251,.94));
+    border-color:rgba(124,58,237,.24);color:#241638;box-shadow:var(--shadow)}
+  .chan p,.offer ul,.step p,details p,.about .panel p,.fact span,.tab small,.chan .handle{color:#55466e}
+  .chan .kind{color:#9a3412}
+  .gig-go{color:#3b2160}
+  .preview{color:#33204f;border-color:rgba(219,39,119,.35);
+    background:radial-gradient(430px 250px at 88% 0%,rgba(249,168,212,.45),transparent 65%),
+               radial-gradient(390px 230px at 6% 100%,rgba(253,230,138,.50),transparent 65%),
+               linear-gradient(155deg,#fdf4ff,#fff7ed 72%);
+    box-shadow:0 24px 52px rgba(91,33,182,.16),inset 0 1px 0 #fff}
+  .preview .p-tag{color:#be185d}
+  .copied{color:#047857}
+  input[type="text"],select,textarea{background:#fff;border-color:rgba(124,58,237,.38);color:#241638;font-weight:500}
+  input::placeholder,textarea::placeholder{color:#8a7aa8;font-weight:400}
+  footer{color:#46365e;border-top:1px solid rgba(124,58,237,.24);box-shadow:0 -18px 44px rgba(91,33,182,.10);
+    background:radial-gradient(720px 330px at 8% 0%,rgba(249,168,212,.42),transparent 65%),
+               radial-gradient(780px 370px at 94% 8%,rgba(196,181,253,.45),transparent 65%),
+               linear-gradient(165deg,#f5f0ff,#fff1f7 58%,#fff8ec)}
+  footer h3{color:#241638;background:none;-webkit-text-fill-color:#241638}
+  footer a{color:#3b2160}
+  footer a:hover{color:#be185d}
+  .fine{color:#6d5a8f;border-top-color:rgba(124,58,237,.22)}
+  @media (max-width:900px){
+    .hero{background:
+      linear-gradient(180deg,rgba(250,247,255,.97) 0%,rgba(247,240,255,.93) 42%,rgba(255,240,248,.78) 72%,rgba(255,247,251,.92) 100%),
+      var(--promoexa-hero-bg) 72% center/cover no-repeat,
+      linear-gradient(162deg,#efe7ff,#ffeef7)}
+  }
+
+  .ny-banner{color:#33204f;border-color:rgba(217,119,6,.40);
+    background:radial-gradient(520px 300px at 96% -30%,rgba(253,230,138,.75),transparent 62%),
+      radial-gradient(460px 280px at 2% 130%,rgba(167,243,208,.65),transparent 62%),
+      linear-gradient(118deg,#fffbeb 0%,#fdf2f8 52%,#ecfeff 115%);
+    box-shadow:0 20px 44px rgba(217,119,6,.16),inset 0 1px 0 #fff}
+  .ny-head{color:#33204f}.ny-sub{color:#55466e;font-weight:500}
+  .ny-cell{background:rgba(255,255,255,.88);border-color:rgba(217,119,6,.35);box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(217,119,6,.12)}
+  .ny-cell b{color:#b45309}.ny-cell small{color:#55466e}
+  .ny-deco{opacity:.28}
 </style>
 </head>
 <body>
