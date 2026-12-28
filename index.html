@@ -1180,6 +1180,26 @@
   .contact-float .msg-float{position:static}
   .msg-float.whatsapp{background:linear-gradient(135deg,#2ee06f,#128c4a);box-shadow:0 14px 36px rgba(18,140,74,.48),0 4px 14px rgba(0,0,0,.28)}
   .contact-number{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+  .msg-float.chat-open{background:linear-gradient(135deg,#7b2ff7,#4a00e0);cursor:pointer;font-family:inherit}
+  .promoexa-chat{position:fixed;right:16px;bottom:190px;z-index:10000;width:min(360px,calc(100vw - 24px));
+    background:#fff;color:#17202a;border-radius:18px;border:1px solid rgba(0,0,0,.12);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);padding:18px;display:none}
+  .promoexa-chat.open{display:block}
+  .promoexa-chat h3{margin:0 28px 4px 0;font-size:19px}
+  .promoexa-chat p{margin:0 0 12px;font-size:14px;color:#4b5563;line-height:1.45}
+  .promoexa-chat label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+  .promoexa-chat input,.promoexa-chat textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;
+    border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:#fff;color:#17202a}
+  .promoexa-chat textarea{min-height:92px;resize:vertical}
+  .promoexa-chat .chat-send{width:100%;margin-top:14px;border:0;border-radius:999px;padding:13px 18px;
+    background:linear-gradient(135deg,#00b2ff,#006aff 55%,#7b2ff7);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .promoexa-chat .chat-send:disabled{opacity:.6;cursor:wait}
+  .promoexa-chat .chat-close{position:absolute;top:8px;right:12px;border:0;background:none;font-size:24px;cursor:pointer;color:#4b5563}
+  .promoexa-chat .chat-status{margin-top:10px;font-size:14px;line-height:1.45;display:none}
+  .promoexa-chat .chat-status.ok{display:block;color:#087f3f}
+  .promoexa-chat .chat-status.err{display:block;color:#b91c1c}
+  @media (max-width:560px){.promoexa-chat{right:12px;bottom:176px}}
   @media (max-width:560px){.contact-float{right:12px;bottom:12px;gap:8px}.msg-float{right:12px;bottom:12px;padding:12px 16px;font-size:15px}.btn-messenger{margin-left:0;margin-top:10px}}
 </style>
 </head>
@@ -3320,7 +3340,62 @@
   setInterval(tick, 30000);
 })();
 </script>
+
+<div class="promoexa-chat" id="promoexaChat" role="dialog" aria-label="Message Promoexa">
+  <button class="chat-close" type="button" id="promoexaChatClose" aria-label="Close">×</button>
+  <h3>💬 Message Promoexa</h3>
+  <p>Write here — we reply to your email/WhatsApp. / এখানে লিখুন — আপনার ইমেইল/হোয়াটসঅ্যাপে উত্তর দেবো।</p>
+  <form id="promoexaChatForm">
+    <label for="pcName">Your name / আপনার নাম</label>
+    <input id="pcName" name="name" required maxlength="80" autocomplete="name">
+    <label for="pcContact">Email or WhatsApp / ইমেইল বা হোয়াটসঅ্যাপ</label>
+    <input id="pcContact" name="contact" required maxlength="120" autocomplete="email">
+    <label for="pcMessage">Message / বার্তা</label>
+    <textarea id="pcMessage" name="message" required maxlength="2000" placeholder="I want a product promo video for..."></textarea>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <button class="chat-send" type="submit" id="promoexaChatSend">Send message / বার্তা পাঠান</button>
+    <div class="chat-status" id="promoexaChatStatus" role="status"></div>
+  </form>
+</div>
+<script>
+(function(){
+  var box=document.getElementById("promoexaChat"), btn=document.getElementById("promoexaChatBtn"),
+      close=document.getElementById("promoexaChatClose"), form=document.getElementById("promoexaChatForm"),
+      send=document.getElementById("promoexaChatSend"), status=document.getElementById("promoexaChatStatus");
+  if(!box||!btn||!form) return;
+  btn.addEventListener("click",function(){box.classList.toggle("open");});
+  close.addEventListener("click",function(){box.classList.remove("open");});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    send.disabled=true; status.className="chat-status"; status.textContent="";
+    var data={
+      name:document.getElementById("pcName").value.trim(),
+      contact:document.getElementById("pcContact").value.trim(),
+      email:document.getElementById("pcContact").value.trim(),
+      message:document.getElementById("pcMessage").value.trim(),
+      _subject:"Promoexa website message / order enquiry",
+      _template:"table",
+      _captcha:"false"
+    };
+    fetch("https://formsubmit.co/ajax/md-muse-7831@muse.ai",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(data)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d && (d.success===true || d.success==="true")){
+        status.className="chat-status ok";
+        status.textContent="✅ Message sent! We will reply soon. / বার্তা পাঠানো হয়েছে! শীঘ্রই উত্তর দেবো।";
+        form.reset();
+      }else{ throw new Error((d&&d.message)||"send failed"); }
+    }).catch(function(){
+      status.className="chat-status err";
+      status.innerHTML='Message could not be sent here. Please use WhatsApp: <a href="https://wa.me/971525815948" target="_blank" rel="noopener">+971525815948</a>';
+    }).finally(function(){send.disabled=false;});
+  });
+})();
+</script>
 <div class="contact-float" aria-label="যোগাযোগ করুন">
+<button class="msg-float chat-open" type="button" id="promoexaChatBtn"><span class="msg-ico">💬</span><span>Message / মেসেজ করুন</span></button>
 <a class="msg-float whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="WhatsApp +971525815948"><span class="msg-ico">💬</span><span>WhatsApp <span class="contact-number">+971525815948</span></span></a>
 <a class="msg-float" href="https://m.me/100076205833135" target="_blank" rel="noopener" aria-label="মেসেঞ্জারে বার্তা পাঠান"><span class="msg-ico">💬</span><span>মেসেঞ্জারে বার্তা পাঠান</span></a>
 </div>
