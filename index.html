@@ -1235,11 +1235,11 @@
       radial-gradient(800px 520px at 0% -4%,rgba(124,92,246,.26),transparent 62%),
       radial-gradient(680px 440px at 56% 118%,rgba(255,184,30,.14),transparent 64%),
       linear-gradient(162deg,#08182f 0%,#04101f 54%,#02070f 100%);
-    box-shadow:0 30px 72px rgba(0,0,0,.55);
+    box-shadow:0 30px 72px rgba(0,0,0,.55);padding-bottom:58px;
   }
   /* editing timeline: ruler ticks, coloured clips, audio waveform */
   .hero::before{
-    content:"";position:absolute;left:0;right:0;top:auto;bottom:0;height:148px;pointer-events:none;opacity:.62;
+    content:"";position:absolute;left:0;right:0;top:auto;bottom:0;height:240px;pointer-events:none;opacity:.9;
     background:
       repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 1px,transparent 1px 72px),
       repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 12px),
@@ -1249,7 +1249,7 @@
       repeating-linear-gradient(180deg,transparent 0 33px,rgba(255,255,255,.13) 33px 34px),
       linear-gradient(180deg,transparent,rgba(2,10,22,.72) 34%,rgba(2,10,22,.92));
     background-size:100% 16px,100% 10px,100% 27px,100% 36px,100% 22px,100% 100%,100% 100%;
-    background-position:0 0,0 0,0 24px,0 62px,0 69px,0 0,0 0;
+    background-position:0 96px,0 96px,0 120px,0 158px,0 165px,0 0,0 0;
     background-repeat:no-repeat;
     -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);
             mask-image:linear-gradient(180deg,transparent,#000 26%);
@@ -1280,7 +1280,7 @@
   .btn-ghost:hover{background:rgba(23,230,200,.14)}
   .hero-caption span{background:rgba(7,21,40,.72);border-color:rgba(148,220,255,.24);color:#eef6ff}
   .stats{background:rgba(255,255,255,.08);border-top-color:rgba(148,220,255,.18)}
-  .stat{background:rgba(4,16,31,.66)}
+  .stat{background:rgba(4,16,31,.52)}
   .stat span{color:#a9bdd1}
   .stat:nth-child(1) b{color:#fff}.stat:nth-child(2) b{color:#17e6c8}
   .stat:nth-child(3) b{color:#a78bfa}.stat:nth-child(4) b{color:#ffb81e}
@@ -1300,7 +1300,7 @@
   footer a{color:#dbe9f5}
   footer a:hover{color:#17e6c8}
   @media (max-width:640px){
-    .hero::before{height:108px;opacity:.5}
+    .hero::before{height:240px;opacity:.85}
     .hero::after{animation-duration:14s;opacity:.42}
   }
 /* promoexaCssFix */.promoexa-chat{max-height:calc(100dvh - 200px);overflow:auto}.promoexa-chat input,.promoexa-chat textarea{font-size:16px}.channels{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}body{overflow-x:hidden}.slider-dot{min-width:28px;min-height:28px}
