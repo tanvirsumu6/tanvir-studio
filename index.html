@@ -1167,6 +1167,15 @@
   html[data-lang="bn"] .save-badge b, html[data-lang="bn"] .s-price .sp-now,
   html[data-lang="bn"] .s-price .sp-old, html[data-lang="bn"] .s-off b{
     font-family:"Hind Siliguri",sans-serif;font-style:normal}
+
+  .msg-float{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:9px;
+    background:linear-gradient(135deg,#00b2ff,#006aff 55%,#7b2ff7);color:#fff;text-decoration:none;font-weight:800;
+    font-size:16px;line-height:1.25;padding:14px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 14px 36px rgba(0,106,255,.45),0 4px 14px rgba(0,0,0,.28)}
+  .msg-float:hover{transform:translateY(-2px)}
+  .msg-float .msg-ico{font-size:20px;line-height:1}
+  .btn-messenger{background:linear-gradient(135deg,#00b2ff,#006aff 55%,#7b2ff7);color:#fff;margin-left:10px}
+  @media (max-width:560px){.msg-float{right:12px;bottom:12px;padding:13px 17px;font-size:15px}.btn-messenger{margin-left:0;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -1718,6 +1727,7 @@
         <div class="p-tag">আপনার তৈরি বার্তা</div>
         <pre id="msgPreview"></pre>
         <button class="btn btn-amber" id="copyBtn" type="button">বার্তা কপি করুন</button>
+        <a class="btn btn-messenger" id="messengerBtn" href="https://m.me/100076205833135" target="_blank" rel="noopener">মেসেঞ্জারে বার্তা পাঠান</a>
         <p class="copied" id="copyMsg"></p>
       </div>
     </div>
@@ -2083,6 +2093,7 @@
     "তাড়া নেই, আগে কথা বলি":"No rush, let's talk first",
     "আপনার তৈরি বার্তা":"YOUR MESSAGE",
     "বার্তা কপি করুন":"Copy message",
+    "মেসেঞ্জারে বার্তা পাঠান":"Send a message on Messenger",
     "প্রবাসী ক্রিয়েটর, ফ্রিল্যান্স ভিডিও এডিটর":"Expat creator & freelance video editor",
     "আমি":"I'm",
     "— বাংলাদেশ থেকে এসে":"— from Bangladesh, living in",
@@ -2587,6 +2598,7 @@
     "তাড়া নেই, আগে কথা বলি":"لا عجلة، لنتحدث أولاً",
     "আপনার তৈরি বার্তা":"رسالتك الجاهزة",
     "বার্তা কপি করুন":"انسخ الرسالة",
+    "মেসেঞ্জারে বার্তা পাঠান":"أرسل رسالة عبر ماسنجر",
     "প্রবাসী ক্রিয়েটর, ফ্রিল্যান্স ভিডিও এডিটর":"صانع محتوى مقيم ومحرّر فيديو مستقل",
     "আমি":"أنا",
     "— বাংলাদেশ থেকে এসে":"— من بنغلاديش، أعيش في",
@@ -3256,6 +3268,11 @@
   }
   bindCopy("ibanCopy", "ibanCopyMsg", "IBAN কপি হয়েছে", "IBAN copied", "\u062A\u0645 \u0646\u0633\u062E IBAN");
 
+  document.getElementById("messengerBtn").addEventListener("click", function(){
+    var text = preview.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(function(){}); }
+    copyMsg.textContent = LANG === "en" ? "✓ Message copied — paste it in Messenger and send." : (LANG === "ar" ? "✓ تم نسخ الرسالة — الصقها في ماسنجر وأرسلها." : "✓ বার্তা কপি হয়েছে — মেসেঞ্জারে বসিয়ে পাঠিয়ে দিন।");
+  });
   document.getElementById("copyBtn").addEventListener("click", function(){
     var text = preview.textContent;
     function done(){ copyMsg.textContent = LANG === "en" ? "✓ Copied — now paste it anywhere and send." : (LANG === "ar" ? "✓ تم النسخ — الصقه الآن في أي مكان وأرسله." : "✓ কপি হয়েছে — এখন যেখানে খুশি বসিয়ে পাঠান।"); }
@@ -3296,5 +3313,6 @@
   setInterval(tick, 30000);
 })();
 </script>
+<a class="msg-float" href="https://m.me/100076205833135" target="_blank" rel="noopener" aria-label="মেসেঞ্জারে বার্তা পাঠান"><span class="msg-ico">💬</span><span>মেসেঞ্জারে বার্তা পাঠান</span></a>
 </body>
 </html>
