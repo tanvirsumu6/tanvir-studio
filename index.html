@@ -1175,7 +1175,14 @@
   .msg-float:hover{transform:translateY(-2px)}
   .msg-float .msg-ico{font-size:20px;line-height:1}
   .btn-messenger{background:linear-gradient(135deg,#00b2ff,#006aff 55%,#7b2ff7);color:#fff;margin-left:10px}
-  @media (max-width:560px){.msg-float{right:12px;bottom:12px;padding:13px 17px;font-size:15px}.btn-messenger{margin-left:0;margin-top:10px}}
+  .btn-whatsapp{background:linear-gradient(135deg,#2ee06f,#128c4a);color:#fff;box-shadow:0 14px 30px rgba(18,140,74,.38)}
+  .btn-imo{background:linear-gradient(135deg,#35b6ff,#0878d8);color:#fff;box-shadow:0 14px 30px rgba(8,120,216,.38)}
+  .contact-float{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .contact-float .msg-float{position:static}
+  .msg-float.whatsapp{background:linear-gradient(135deg,#2ee06f,#128c4a);box-shadow:0 14px 36px rgba(18,140,74,.48),0 4px 14px rgba(0,0,0,.28)}
+  .msg-float.imo{background:linear-gradient(135deg,#35b6ff,#0878d8);box-shadow:0 14px 36px rgba(8,120,216,.48),0 4px 14px rgba(0,0,0,.28)}
+  .contact-number{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  @media (max-width:560px){.contact-float{right:12px;bottom:12px;gap:8px}.msg-float{right:12px;bottom:12px;padding:12px 16px;font-size:15px}.btn-messenger{margin-left:0;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -1250,6 +1257,8 @@
         <p class="lead">আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপসহ সারা বিশ্বের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।</p>
         <div class="cta-row">
           <a class="btn btn-amber" href="#services">পণ্যের ভিডিওর দাম দেখুন</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="WhatsApp +971525815948">💬 WhatsApp <span class="contact-number">+971525815948</span></a>
+          <a class="btn btn-imo" href="tel:+971525815948" aria-label="imo +971525815948">📱 imo <span class="contact-number">+971525815948</span></a>
           <a class="btn btn-ghost" href="#order">বার্তা তৈরি করুন</a>
         </div>
         <span class="hero-pill"><span data-region-price="bd">🇧🇩 ৳ টাকা · বিকাশ / নগদ</span><span data-region-price="uae">🇦🇪 AED · আমিরাত</span><span data-region-price="usd">🇺🇸🌍 USD $ · আমেরিকা ও সারা বিশ্ব</span><span data-region-price="gbp">🇬🇧 GBP £ · যুক্তরাজ্য</span><span data-region-price="eur">🇮🇹🇪🇺 EUR € · ইতালি ও ইউরোপ</span></span>
@@ -1727,6 +1736,8 @@
         <div class="p-tag">আপনার তৈরি বার্তা</div>
         <pre id="msgPreview"></pre>
         <button class="btn btn-amber" id="copyBtn" type="button">বার্তা কপি করুন</button>
+        <a class="btn btn-whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="WhatsApp +971525815948">💬 WhatsApp <span class="contact-number">+971525815948</span></a>
+        <a class="btn btn-imo" href="tel:+971525815948" aria-label="imo +971525815948">📱 imo <span class="contact-number">+971525815948</span></a>
         <a class="btn btn-messenger" id="messengerBtn" href="https://m.me/100076205833135" target="_blank" rel="noopener">মেসেঞ্জারে বার্তা পাঠান</a>
         <p class="copied" id="copyMsg"></p>
       </div>
@@ -3313,6 +3324,10 @@
   setInterval(tick, 30000);
 })();
 </script>
+<div class="contact-float" aria-label="যোগাযোগ করুন">
+<a class="msg-float whatsapp" href="https://wa.me/971525815948?text=Hello%20Promoexa%2C%20I%20want%20a%20product%20promo%20video." target="_blank" rel="noopener" aria-label="WhatsApp +971525815948"><span class="msg-ico">💬</span><span>WhatsApp <span class="contact-number">+971525815948</span></span></a>
+<a class="msg-float imo" href="tel:+971525815948" aria-label="imo +971525815948"><span class="msg-ico">📱</span><span>imo <span class="contact-number">+971525815948</span></span></a>
 <a class="msg-float" href="https://m.me/100076205833135" target="_blank" rel="noopener" aria-label="মেসেঞ্জারে বার্তা পাঠান"><span class="msg-ico">💬</span><span>মেসেঞ্জারে বার্তা পাঠান</span></a>
+</div>
 </body>
 </html>
