@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3a1c5e"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#0b6e4f"/>
+</linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="1020" cy="110" r="190" fill="#ffffff" opacity=".12"/>
+<circle cx="120" cy="560" r="230" fill="#ffffff" opacity=".10"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#ffffff">
+<text x="90" y="215" font-size="44" font-weight="700" letter-spacing="8">PROMOEXA</text>
+<text x="90" y="330" font-size="78" font-weight="900">Product Promo Videos</text>
+<text x="90" y="425" font-size="78" font-weight="900">for Small Business</text>
+<text x="90" y="515" font-size="36" font-weight="600">Bangladesh · Dubai UAE · Worldwide</text>
+</g>
+<g transform="translate(965,390)"><circle r="82" fill="#ffffff"/><path d="M-24 -44 L58 0 L-24 44 Z" fill="#7c3aed"/></g>
+</svg>
