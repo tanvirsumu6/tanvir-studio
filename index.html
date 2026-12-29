@@ -2032,6 +2032,34 @@
     body{background-attachment:scroll}
     body::before{position:fixed;inset:0}
   }
+
+  /* ---------- Intro + Visual SAME SIZE (MD 2026-12-29:
+     "Background fixed thik ache, kintu Visual boro korte giye Intro
+     boro kore felecho. Intro ar Visual same size er kore daw") ----------
+     Desktop: two equal 1fr columns, grid stretch so both blocks have
+     exactly the same height (top and bottom aligned). Intro type is
+     pulled back from the oversized 72-122px to fit its equal column;
+     the visual frame flexes to fill the remaining height above its
+     caption chips, image object-fit:cover. Fixed ultraviolet
+     background, language, prices, pricing 3D unchanged. CSS only. */
+  @media (min-width:901px){
+    .hero-grid{grid-template-columns:1fr 1fr;gap:44px;align-items:stretch;
+      min-height:0;padding:48px 0 72px}
+    .hero-copy{height:100%;display:flex;flex-direction:column;
+      justify-content:center;align-items:flex-start;padding:44px 48px}
+    .hero-copy>*{max-width:100%}
+    .hero-copy h1{align-self:stretch;font-size:clamp(54px,4.8vw,82px);
+      line-height:1.0;margin-bottom:18px}
+    .hero-bn{align-self:stretch;font-size:clamp(23px,1.9vw,30px)}
+    .hero-copy p.lead{align-self:stretch;max-width:none;font-size:20px;line-height:1.65}
+    .cta-row{align-self:stretch}
+    .hero-visual{max-width:none;width:100%;height:100%;justify-self:stretch;
+      display:flex;flex-direction:column}
+    .hero-visual .frame{flex:1 1 0;min-height:0;height:auto}
+    .hero-visual img{width:100%;height:100%;aspect-ratio:auto;
+      object-fit:cover;object-position:center}
+    .hero-caption{flex:0 0 auto}
+  }
 </style>
 
 <noscript><style>html body{visibility:visible!important}</style></noscript>
