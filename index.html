@@ -1983,6 +1983,55 @@
     .offer{transition:none}
     .offer:hover{transform:none}
   }
+
+  /* ---------- Brightest background 3: Ultraviolet Laser (MD picked 3,
+     2026-12-29) ----------
+     Violet gradient + diagonal cyan/magenta/violet/green/yellow laser
+     beams + glowing rings + stars, matching demo
+     brightest-3-ultraviolet-laser.png. The layer is position:fixed
+     behind everything; the website panels scroll over it. Text stays
+     on the solid dark panels above for readability. CSS only. */
+  body{
+    background:linear-gradient(180deg,#0a003c 0%,#340082 52%,#7800b4 100%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      /* glowing rings, right side (magenta / cyan / yellow) */
+      radial-gradient(circle at 84% 38%,transparent 0 168px,rgba(255,220,0,.95) 172px 178px,transparent 196px),
+      radial-gradient(circle at 84% 38%,transparent 0 226px,rgba(0,240,255,.95) 231px 238px,transparent 258px),
+      radial-gradient(circle at 84% 38%,transparent 0 288px,rgba(255,0,200,.95) 294px 302px,transparent 326px),
+      radial-gradient(circle at 84% 38%,rgba(255,0,200,.30),transparent 340px),
+      /* laser beams: bright core lines with soft halo bands */
+      repeating-linear-gradient(115deg,transparent 0 238px,rgba(0,240,255,.20) 252px,rgba(0,240,255,.95) 262px 266px,rgba(255,255,255,.95) 266px 268px,rgba(0,240,255,.20) 278px,transparent 292px 560px),
+      repeating-linear-gradient(115deg,transparent 0 96px,rgba(255,0,200,.18) 110px,rgba(255,0,200,.95) 120px 124px,rgba(255,255,255,.9) 124px 126px,rgba(255,0,200,.18) 136px,transparent 150px 640px),
+      repeating-linear-gradient(64deg,transparent 0 320px,rgba(0,255,190,.16) 332px,rgba(0,255,190,.85) 340px 343px,rgba(255,255,255,.85) 343px 345px,rgba(0,255,190,.16) 353px,transparent 365px 760px),
+      repeating-linear-gradient(64deg,transparent 0 150px,rgba(255,220,0,.14) 160px,rgba(255,220,0,.80) 167px 170px,rgba(255,255,255,.8) 170px 172px,rgba(255,220,0,.14) 180px,transparent 190px 820px),
+      repeating-linear-gradient(115deg,transparent 0 430px,rgba(150,80,255,.20) 444px,rgba(180,120,255,.95) 454px 458px,rgba(255,255,255,.9) 458px 460px,rgba(150,80,255,.20) 470px,transparent 484px 900px),
+      /* stars */
+      radial-gradient(circle at 12% 18%,#fff 0 1.6px,transparent 2.6px),
+      radial-gradient(circle at 28% 64%,#fff 0 1.4px,transparent 2.4px),
+      radial-gradient(circle at 46% 12%,#fff 0 1.8px,transparent 2.8px),
+      radial-gradient(circle at 58% 82%,#fff 0 1.4px,transparent 2.4px),
+      radial-gradient(circle at 70% 28%,#fff 0 1.6px,transparent 2.6px),
+      radial-gradient(circle at 92% 74%,#fff 0 1.8px,transparent 2.8px),
+      radial-gradient(circle at 6% 88%,#fff 0 1.4px,transparent 2.4px),
+      radial-gradient(circle at 38% 44%,#fff 0 1.3px,transparent 2.2px),
+      /* violet base glow */
+      radial-gradient(1100px 720px at 84% 30%,rgba(255,0,200,.34),transparent 64%),
+      radial-gradient(1000px 700px at 4% 8%,rgba(0,240,255,.26),transparent 62%),
+      linear-gradient(180deg,#0a003c 0%,#340082 52%,#7800b4 100%);
+    background-size:auto;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .hero{background:transparent}
+  @media (max-width:900px){
+    /* keep the ultraviolet layer fixed behind on mobile too;
+       panels scroll over it (body attachment alone is unreliable) */
+    body{background-attachment:scroll}
+    body::before{position:fixed;inset:0}
+  }
 </style>
 
 <noscript><style>html body{visibility:visible!important}</style></noscript>
