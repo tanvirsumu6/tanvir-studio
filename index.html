@@ -100,6 +100,15 @@
       else if (ARAB_CC.indexOf(cc0) >= 0) group = "arab";
     }
     lang = pickLang(group);
+    /* A language the visitor picked before (or ?lang=bn/en/ar in the
+       link) always wins — never flip back to the auto-detected one,
+       which is what made the page look Bangla/English mixed. */
+    var urlLang = "";
+    try { urlLang = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e2) {}
+    var savedLang = "";
+    try { savedLang = localStorage.getItem("promoexaLang") || ""; } catch (e3) {}
+    if (["bn","en","ar"].indexOf(urlLang) >= 0) { lang = urlLang; window.__langManual = true; }
+    else if (["bn","en","ar"].indexOf(savedLang) >= 0) { lang = savedLang; window.__langManual = true; }
   } catch (e) {}
   window.__detectedRegion = region;
   window.__detectedLang = lang;
@@ -107,6 +116,9 @@
   document.documentElement.setAttribute("data-lang", lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  /* Reveal only after the chosen language is applied (setLang adds
+     .lang-ready); 3s fallback so the page can never stay blank. */
+  setTimeout(function(){ document.documentElement.classList.add("lang-ready"); }, 3000);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,6 +136,7 @@
     --radius:20px;
   }
   *{box-sizing:border-box}
+  html:not(.lang-ready) body{visibility:hidden}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
   body{
@@ -1511,6 +1524,7 @@
     .hero-copy p.lead{max-width:640px}
   }
 </style>
+<noscript><style>html body{visibility:visible!important}</style></noscript>
 </head>
 <body>
 
@@ -2168,7 +2182,7 @@
   "use strict";
 
   var REGION = ["bd","uae","us","uk","it","eu","world"].indexOf(window.__detectedRegion) >= 0 ? window.__detectedRegion : "world";
-  var LANG_MANUAL = false;
+  var LANG_MANUAL = !!window.__langManual;
   var REGION_MANUAL = false;
   var CURRENT_TAB = "business";
   var OFFERS = {
@@ -2287,7 +2301,7 @@
   }
   function offerText(it){
     var pr = priceOf(it);
-    if (pr.save) return LANG === "en" ? "OFFER · Save " + pr.save : (LANG === "ar" ? "عرض · وفّر " + dispPrice(pr.save) : "অফার · " + dispPrice(pr.save) + " ছাড়");
+    if (pr.save) return LANG === "en" ? "OFFER · Save " + dispPrice(pr.save) : (LANG === "ar" ? "عرض · وفّر " + dispPrice(pr.save) : "অফার · " + dispPrice(pr.save) + " ছাড়");
     return LANG === "en" ? "OFFER · Free sample + discount" : (LANG === "ar" ? "عرض · عيّنة مجانية + خصم" : "অফার · ফ্রি নমুনা + ছাড়");
   }
 
@@ -2474,7 +2488,7 @@
 
     "দাম ও অফার":"Prices & offers",
     "🇧🇩 ৳২২৫ থেকে":"🇧🇩 From BDT 225",
-    "🇦🇪 AED ১০ থেকে":"🇦🇪 From AED 49",
+    "🇦🇪 AED ১০ থেকে":"🇦🇪 from AED 10",
     "আগে নমুনা দেখুন":"See the sample first",
     "স্ক্রল থামানো রিল — ঝকঝকে থ্রি-ডি ভাসমান ফোনে রিল চলছে, পাশে হৃদয়, প্লে বোতাম আর ভিউয়ের গ্রাফ":"Stop the Scroll — a reel playing on a glossy 3D floating phone, with a heart, play button and views graph beside it",
     "ছোট ব্যবসা · সবচেয়ে বেশি নেওয়া হয়":"Small business · Most ordered",
@@ -2653,9 +2667,9 @@
     "🌍 বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইতালি · ইউরোপ · সারা বিশ্বে অনলাইন অর্ডার":"🌍 Bangladesh · UAE · USA · UK · Italy · Europe · Worldwide online orders",
     "ছোট ব্যবসার পণ্যের ভিডিও — দেশে হোক বা বিদেশে,":"Small-business product videos — at home or abroad,",
     "আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপসহ সারা বিশ্বের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।":"I'm Md Tanvir Hossain (Tonmoy), working from Dubai. I make product promotional videos for small businesses in Bangladesh, the UAE, the USA, the UK, Italy, Europe and worldwide — send your product photos or video and get a reel with hook, captions and offer that makes customers stop, understand and order.",
-    "🇺🇸 $১০ থেকে":"🇺🇸 From $15",
-    "🇬🇧 £৮ থেকে":"🇬🇧 From £12",
-    "🇪🇺 €৯ থেকে":"🇪🇺 From €14",
+    "🇺🇸 $১০ থেকে":"🇺🇸 from $10",
+    "🇬🇧 £৮ থেকে":"🇬🇧 from £8",
+    "🇪🇺 €৯ থেকে":"🇪🇺 from €9",
     "বিশ্বজুড়ে":"Worldwide",
     "সারা বিশ্ব, একই স্টুডিও":"Worldwide, one studio",
     "বাংলাদেশের ছোট ব্যবসা, আমিরাতে প্রবাসী ভাইয়ের দোকান, কিংবা আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ বিশ্বের যেকোনো দেশের ব্যবসা — পণ্যের ছবি/ভিডিও অনলাইনে পাঠান, তৈরি প্রচারমূলক ভিডিও অনলাইনেই বুঝে নিন। দাম আর পেমেন্ট আপনার দেশ অনুযায়ী।":"Whether it's a small business in Bangladesh, an expat brother's shop in the UAE, or a business in the USA, UK, Italy, Europe or anywhere in the world — send product photos/video online and receive the finished promotional video online. Price and payment follow your country.",
@@ -2788,6 +2802,15 @@
     "হোয়াটসঅ্যাপ +971525815948":"WhatsApp +971525815948",
     "Md Tanvir Hossain (Tonmoy)":"Md Tanvir Hossain (Tonmoy)",
     "Md Tanvir Hossain":"Md Tanvir Hossain",
+    "ব্লগ":"Blog",
+    "💬 বার্তা পাঠান":"💬 Send a message",
+    "এখানে লিখুন — আপনার ইমেইল বা হোয়াটসঅ্যাপে উত্তর দেবো।":"Write here — we reply to your email or WhatsApp.",
+    "ইমেইল বা হোয়াটসঅ্যাপ নম্বর":"Email or WhatsApp number",
+    "বার্তা":"Message",
+    "মেসেজ করুন":"Message us",
+    "হোয়াটসঅ্যাপ":"WhatsApp",
+    "বন্ধ করুন":"Close",
+    "আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…":"I want a product promo video for…",
   };
   var AR = {
     "নতুন বছর 2027":"السنة الجديدة 2027",
@@ -2816,7 +2839,7 @@
     "🇦🇪 AED · আমিরাত":"🇦🇪 درهم · الإمارات",
     "স্ক্রল থামানো রিল — ঝকঝকে থ্রি-ডি ভাসমান ফোনে রিল চলছে, পাশে হৃদয়, প্লে বোতাম আর ভিউয়ের গ্রাফ":"أوقف التمرير — ريلز يعمل على هاتف ثلاثي الأبعاد لامع، وبجانبه قلب وزر تشغيل ورسم للمشاهدات",
     "🇧🇩 ৳২২৫ থেকে":"🇧🇩 ابتداءً من تاكا 225",
-    "🇦🇪 AED ১০ থেকে":"🇦🇪 ابتداءً من ٤٩ درهمًا",
+    "🇦🇪 AED ১০ থেকে":"🇦🇪 ابتداءً من 10 دراهم",
     "আগে নমুনা দেখুন":"شاهد العيّنة أولاً",
     "২ দেশ":"دولتان",
     "বাংলাদেশ + আমিরাত ক্রেতা":"عملاء بنغلاديش + الإمارات",
@@ -3132,9 +3155,9 @@
     "🌍 বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইতালি · ইউরোপ · সারা বিশ্বে অনলাইন অর্ডার":"🌍 بنغلاديش · الإمارات · أمريكا · بريطانيا · إيطاليا · أوروبا · طلب أونلاين حول العالم",
     "ছোট ব্যবসার পণ্যের ভিডিও — দেশে হোক বা বিদেশে,":"فيديو منتجات للأعمال الصغيرة — في بلدك أو في الخارج،",
     "আমি Md Tanvir Hossain (Tonmoy), দুবাই থেকে কাজ করি। বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি ও ইউরোপসহ সারা বিশ্বের ছোট ব্যবসার জন্য পণ্যের প্রচারমূলক ভিডিও বানাই — আপনার পণ্যের ছবি বা ভিডিও পাঠালেই হুক, ক্যাপশন আর অফারসহ এমন রিল তৈরি হবে, যেটা দেখে ক্রেতা থামবে, বুঝবে, অর্ডার করবে।":"أنا محمد تنوير حسين (تونموي)، أعمل من دبي. أصنع فيديوهات ترويجية للمنتجات للأعمال الصغيرة في بنغلاديش والإمارات وأمريكا وبريطانيا وإيطاليا وأوروبا وحول العالم — أرسل صورة منتجك أو فيديو، وسأعدّ ريلًا بهوك ونصوص وعرض يجعل العميل يتوقف ويفهم ويطلب.",
-    "🇺🇸 $১০ থেকে":"🇺🇸 من $15",
-    "🇬🇧 £৮ থেকে":"🇬🇧 من £12",
-    "🇪🇺 €৯ থেকে":"🇪🇺 من €14",
+    "🇺🇸 $১০ থেকে":"🇺🇸 من $10",
+    "🇬🇧 £৮ থেকে":"🇬🇧 من £8",
+    "🇪🇺 €৯ থেকে":"🇪🇺 من €9",
     "বিশ্বজুড়ে":"حول العالم",
     "বাংলাদেশ · আমিরাত · আমেরিকা · যুক্তরাজ্য · ইউরোপ":"بنغلاديش · الإمارات · أمريكا · بريطانيا · أوروبا",
     "🇺🇸 আমেরিকা":"🇺🇸 أمريكا",
@@ -3271,6 +3294,15 @@
     "হোয়াটসঅ্যাপ +971525815948":"واتساب +971525815948",
     "Md Tanvir Hossain (Tonmoy)":"محمد تنوير حسين (تونموي)",
     "Md Tanvir Hossain":"محمد تنوير حسين",
+    "ব্লগ":"المدونة",
+    "💬 বার্তা পাঠান":"💬 أرسل رسالة",
+    "এখানে লিখুন — আপনার ইমেইল বা হোয়াটসঅ্যাপে উত্তর দেবো।":"اكتب هنا — نرد على بريدك الإلكتروني أو واتساب.",
+    "ইমেইল বা হোয়াটসঅ্যাপ নম্বর":"البريد الإلكتروني أو رقم واتساب",
+    "বার্তা":"الرسالة",
+    "মেসেজ করুন":"راسلنا",
+    "হোয়াটসঅ্যাপ":"واتساب",
+    "বন্ধ করুন":"إغلاق",
+    "আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…":"أريد فيديو ترويجيًا لمنتجي…",
   };
   function tr(s){
     if (LANG === "en" && EN[s]) return EN[s];
@@ -3292,6 +3324,7 @@
       var tag = parent.nodeName;
       if (tag === "SCRIPT" || tag === "STYLE" || tag === "OPTION") continue;
       if (parent.id === "msgPreview" || parent.id === "copyMsg") continue;
+      if (parent.closest && parent.closest("#promoexaChat,#contactFloat,.lang-toggle")) continue;
       if (node.__bn === undefined) node.__bn = node.nodeValue;
       var orig = node.__bn;
       var trimmed = orig.trim();
@@ -3305,6 +3338,7 @@
     }
     var els = root.querySelectorAll ? root.querySelectorAll("[placeholder],[aria-label],[alt]") : [];
     els.forEach(function(el){
+      if (el.closest && el.closest("#promoexaChat,#contactFloat,.lang-toggle")) return;
       ["placeholder","aria-label","alt"].forEach(function(attr){
         if (!el.hasAttribute(attr)) return;
         var store = "__bn_" + attr.replace("-","");
@@ -3369,7 +3403,21 @@
     updateRegionNote();
     translateTree(document.body);
     localizeStaticPrices();
+    /* Blog link opens that language's article, not a mixed index. */
+    var blogHref = lang === "bn" ? "blog/choto-byabsar-product-promo-video-bangladesh.html"
+      : (lang === "ar" ? "blog/product-promo-video-dubai-ar.html" : "blog/");
+    document.querySelectorAll('a[href^="blog/"]').forEach(function(a){ a.setAttribute("href", blogHref); });
+    /* Footer year + countdown digits follow the language too. */
+    var fine = document.querySelector("footer .fine");
+    /* nodeValue only: textContent would drop the stored Bangla
+       original and the footer would stay in the previous language. */
+    if (fine && fine.firstChild) fine.firstChild.nodeValue = fine.firstChild.nodeValue.replace(/© [0-9০-৯]{4}/, "© " + (lang === "bn" ? bnNum(new Date().getFullYear()) : new Date().getFullYear()));
+    ["nyYear","nyD","nyH","nyM"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.textContent = lang === "bn" ? bnNum(latinNum(el.textContent)) : latinNum(el.textContent);
+    });
     updatePreview();
+    document.documentElement.classList.add("lang-ready");
   }
   document.getElementById("langBn").addEventListener("click", function(){ LANG_MANUAL = true; setLang("bn"); });
   document.getElementById("langEn").addEventListener("click", function(){ LANG_MANUAL = true; setLang("en"); });
@@ -3810,6 +3858,7 @@
     var savedLang=localStorage.getItem("promoexaLang");
     if(savedLang==="en"){var b=document.getElementById("langEn");if(b)b.click();}
     else if(savedLang==="ar"){var b2=document.getElementById("langAr");if(b2)b2.click();}
+    else if(savedLang==="bn"){var b3=document.getElementById("langBn");if(b3)b3.click();}
     [["langEn","en"],["langBn","bn"],["langAr","ar"]].forEach(function(pair){
       var el=document.getElementById(pair[0]);
       if(el)el.addEventListener("click",function(){try{localStorage.setItem("promoexaLang",pair[1]);}catch(e){}});
@@ -3817,7 +3866,7 @@
   }catch(e){}
 })();
 </script>
-<script>try{var f=document.querySelector("footer .fine");if(f)f.textContent=f.textContent.replace(/© \d{4}/,"© "+new Date().getFullYear());}catch(e){}</script>
+<script>try{var f=document.querySelector("footer .fine");if(f&&f.firstChild)f.firstChild.nodeValue=f.firstChild.nodeValue.replace(/© [0-9০-৯]{4}/,"© "+(document.documentElement.lang==="bn"?String(new Date().getFullYear()).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];}):new Date().getFullYear()));}catch(e){}</script>
 <script>
 /* promoexaFixes: slider badge %, hero WA prefill, countdown digits */
 (function(){
