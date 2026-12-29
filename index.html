@@ -1890,7 +1890,35 @@
     .sec-head{padding:18px 20px}
     body{background-attachment:scroll}
   }
+
+  /* ---------- Fixed hacker background + BIGGER intro (MD 2026-12-29:
+     background pichone fixed thakbe, website upore-niche scroll hobe;
+     intro beshi choto hoye geche) ---------- */
+  body{background-attachment:fixed}
+  body::before{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .hero{background:transparent;box-shadow:none}
+  footer{background:rgba(3,0,20,.86)}
+  main,section,.hero-inner{position:relative;z-index:1}
+  @media (min-width:901px){
+    .wrap{max-width:min(1720px,97vw);padding:0 32px}
+    .hero-grid{grid-template-columns:1.42fr .88fr;gap:52px;padding:64px 0 84px;align-items:center;min-height:72vh}
+    .hero-copy{padding:56px 60px}
+    .hero-copy h1{font-size:clamp(72px,6.4vw,122px);line-height:.98;margin-bottom:22px}
+    .hero-bn{font-size:clamp(26px,2.4vw,36px)}
+    .hero-copy p.lead{max-width:920px;font-size:22px;line-height:1.65}
+    .cta-row .btn{padding:19px 30px;font-size:17.5px}
+    .hero-visual{max-width:700px;width:100%}
+    .kicker{font-size:16px}
+    .who{font-size:16px;padding:10px 18px}
+  }
+  @media (max-width:900px){
+    body{background-attachment:scroll}
+    .hero-copy h1{font-size:clamp(52px,13vw,76px);line-height:1.0}
+    .hero-copy p.lead{font-size:19px}
+    .hero-grid{padding:40px 0 56px}
+  }
 </style>
+
 <noscript><style>html body{visibility:visible!important}</style></noscript>
 </head>
 <body>
