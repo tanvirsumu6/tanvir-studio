@@ -2109,7 +2109,45 @@
   .hero,main,footer{position:relative;z-index:1}
 </style>
 
-<noscript><style>html body{visibility:visible!important}</style></noscript>
+<noscript><style>html body{visibility:visible!important}
+  /* ---------- Bright boxes + reviews (MD 2026-12-29: black boxes
+     brighter; review/comment option missing) ----------
+     Cards/panels lifted from near-black to bright violet-navy with
+     neon cyan/magenta edges + glow; text stays white on solid panel
+     so readability holds over the living 3D background. */
+  .gig-card,.chan,.market,.step,details,.panel,.preview,.slide,
+  .fact,.stat,.hero-copy,.sec-head,.note,.pay-number,.offer,
+  .review-card,.review-form{
+    background:linear-gradient(160deg,rgba(74,32,160,.94),rgba(28,10,84,.96))!important;
+    border:1.5px solid rgba(0,229,255,.65)!important;
+    box-shadow:0 0 0 1px rgba(255,0,200,.25),0 14px 38px rgba(0,229,255,.18),
+      0 18px 44px rgba(0,0,0,.45)!important;color:#fff}
+  .chan:nth-child(even),.market:nth-child(even),.step:nth-child(even),
+  details:nth-of-type(even){
+    border-color:rgba(255,0,200,.65)!important;
+    box-shadow:0 0 0 1px rgba(0,229,255,.25),0 14px 38px rgba(255,0,200,.18),
+      0 18px 44px rgba(0,0,0,.45)!important}
+  .hero-visual .frame{background:linear-gradient(160deg,rgba(52,20,130,.95),rgba(18,6,66,.97))!important;
+    border:2px solid rgba(0,229,255,.8)!important;
+    box-shadow:0 0 34px rgba(0,229,255,.35),0 18px 44px rgba(0,0,0,.5)!important}
+  .field input,.field select,.field textarea,.review-form input,
+  .review-form select,.review-form textarea{
+    background:rgba(38,16,104,.96)!important;color:#fff!important;
+    border:1.5px solid rgba(0,229,255,.55)!important}
+  .region-btn,.tab{background:linear-gradient(160deg,rgba(64,28,150,.92),rgba(24,8,76,.95))!important;
+    border:1.5px solid rgba(0,229,255,.5)!important;color:#fff!important}
+  footer{background:linear-gradient(180deg,rgba(46,16,120,.94),rgba(14,4,52,.97))!important}
+  .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  @media (max-width:900px){.review-grid{grid-template-columns:1fr}}
+  .review-card,.review-form{border-radius:14px;padding:24px}
+  .review-stars{color:#ffd166;font-size:22px;letter-spacing:3px}
+  .review-form label{display:block;font-weight:700;margin:14px 0 6px}
+  .review-form input,.review-form select,.review-form textarea{
+    width:100%;padding:12px 14px;border-radius:10px;font:inherit;box-sizing:border-box}
+  .review-form button{margin-top:18px;width:100%;justify-content:center}
+  .review-status{margin-top:12px;font-weight:700}
+  .review-status a{color:#00e5ff}
+</style></noscript>
 </head>
 <body>
 <canvas id="living-3d-bg" aria-hidden="true"></canvas>
@@ -2741,6 +2779,37 @@
       <p>হবে — সব সেবাই অনলাইনে ডেলিভারি হয়, তাই কানাডা, অস্ট্রেলিয়া, সৌদি আরব, মালয়েশিয়াসহ বিশ্বের যেকোনো দেশ থেকেই অর্ডার করা যাবে। সারা বিশ্ব বেছে নিলে দাম USD ($)-তে দেখাবে।</p>
     </details>
   </section>
+
+  <section id="reviews" class="wrap">
+    <div class="sec-head">
+      <div class="tag">রিভিউ</div>
+      <h2>ক্রেতার রিভিউ ও মন্তব্য</h2>
+      <p>কাজ পেয়ে কেমন লাগলো, লিখে জানান</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars" aria-hidden="true">☆☆☆☆☆</div>
+        <p>অর্ডার শেষে আপনার সন্তুষ্টি, রেটিং আর মন্তব্য এখানে দিন। রিভিউ যাচাই করে এই পেজেই প্রকাশ করা হবে — ভুয়া রিভিউ বসানো হয় না।</p>
+        <p>এখনো প্রকাশিত রিভিউ নেই — প্রথম রিভিউটা আপনারই হতে পারে।</p>
+      </div>
+      <form class="review-form" id="reviewForm">
+        <label for="rvName">আপনার নাম</label>
+        <input id="rvName" name="name" required maxlength="80" autocomplete="name">
+        <label for="rvRating">রেটিং</label>
+        <select id="rvRating" name="rating" required>
+          <option value="5">★★★★★ ৫ তারা</option>
+          <option value="4">★★★★☆ ৪ তারা</option>
+          <option value="3">★★★☆☆ ৩ তারা</option>
+          <option value="2">★★☆☆☆ ২ তারা</option>
+          <option value="1">★☆☆☆☆ ১ তারা</option>
+        </select>
+        <label for="rvComment">আপনার মন্তব্য</label>
+        <textarea id="rvComment" name="comment" required maxlength="1500" rows="4"></textarea>
+        <button class="btn btn-amber" type="submit">রিভিউ পাঠান</button>
+        <p class="review-status" id="reviewStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -2748,7 +2817,7 @@
     <div class="f-grid">
       <div>
         <h3>PROMOEXA</h3>
-        <p>Md Tanvir Hossain · দুবাই, আমিরাত<br>ছোট ব্যবসার পণ্যের ভিডিও — বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ সারা বিশ্বে।<br><span>🇧🇩 বিকাশ / নগদ — নম্বর বার্তায়</span><br><span dir="ltr">🇦🇪 IBAN: AE46 0260 0001 4596 2313 401</span></p>
+        <p>Md Tanvir Hossain · দুবাই, আমিরাত<br>ছোট ব্যবসার পণ্যের ভিডিও — বাংলাদেশ, আমিরাত, আমেরিকা, যুক্তরাজ্য, ইতালি, ইউরোপসহ সারা বিশ্বে।<br><span>🇧🇩 বিকাশ / নগদ — নম্বর বার্তায়</span><br><span dir="ltr">🇦🇪 IBAN: AE46 0260 0001 4596 2313 401</span><br><span>🌍 PayPal — আন্তর্জাতিক পেমেন্ট, ইমেইল বার্তায়</span></p>
       </div>
       <div class="f-links">
         <a href="#markets">সারা বিশ্ব</a>
@@ -2756,6 +2825,7 @@
         <a href="#services">সেবা ও দাম</a>
         <a href="#order">অর্ডারের বার্তা তৈরি করুন</a>
         <a href="#about">আমার সম্পর্কে</a>
+        <a href="#reviews">রিভিউ ও মন্তব্য</a>
         <a href="blog/">ব্লগ</a>
       </div>
     </div>
@@ -3397,6 +3467,22 @@
     "হোয়াটসঅ্যাপ":"WhatsApp",
     "বন্ধ করুন":"Close",
     "আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…":"I want a product promo video for…",
+    "রিভিউ":"REVIEWS",
+    "ক্রেতার রিভিউ ও মন্তব্য":"Customer reviews & comments",
+    "কাজ পেয়ে কেমন লাগলো, লিখে জানান":"Tell us how the work felt",
+    "অর্ডার শেষে আপনার সন্তুষ্টি, রেটিং আর মন্তব্য এখানে দিন। রিভিউ যাচাই করে এই পেজেই প্রকাশ করা হবে — ভুয়া রিভিউ বসানো হয় না।":"After your order, leave your satisfaction rating and comment here. Reviews are checked, then published on this page — no fake reviews.",
+    "এখনো প্রকাশিত রিভিউ নেই — প্রথম রিভিউটা আপনারই হতে পারে।":"No published reviews yet — yours could be the first.",
+    "আপনার নাম":"Your name",
+    "রেটিং":"Rating",
+    "আপনার মন্তব্য":"Your comment",
+    "রিভিউ পাঠান":"Send review",
+    "রিভিউ ও মন্তব্য":"Reviews & comments",
+    "🌍 PayPal — আন্তর্জাতিক পেমেন্ট, ইমেইল বার্তায়":"🌍 PayPal — international payment, email in message",
+    "★★★★★ ৫ তারা":"★★★★★ 5 stars",
+    "★★★★☆ ৪ তারা":"★★★★☆ 4 stars",
+    "★★★☆☆ ৩ তারা":"★★★☆☆ 3 stars",
+    "★★☆☆☆ ২ তারা":"★★☆☆☆ 2 stars",
+    "★☆☆☆☆ ১ তারা":"★☆☆☆☆ 1 star",
   };
   var AR = {
     "নতুন বছর 2027":"السنة الجديدة 2027",
@@ -3889,6 +3975,22 @@
     "হোয়াটসঅ্যাপ":"واتساب",
     "বন্ধ করুন":"إغلاق",
     "আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…":"أريد فيديو ترويجيًا لمنتجي…",
+    "রিভিউ":"الآراء",
+    "ক্রেতার রিভিউ ও মন্তব্য":"آراء العملاء وتعليقاتهم",
+    "কাজ পেয়ে কেমন লাগলো, লিখে জানান":"أخبرنا كيف كان العمل",
+    "অর্ডার শেষে আপনার সন্তুষ্টি, রেটিং আর মন্তব্য এখানে দিন। রিভিউ যাচাই করে এই পেজেই প্রকাশ করা হবে — ভুয়া রিভিউ বসানো হয় না।":"بعد طلبك، اترك تقييم رضاك وتعليقك هنا. تُراجع الآراء ثم تُنشر في هذه الصفحة — لا آراء مزيفة.",
+    "এখনো প্রকাশিত রিভিউ নেই — প্রথম রিভিউটা আপনারই হতে পারে।":"لا آراء منشورة بعد — قد يكون رأيك الأول.",
+    "আপনার নাম":"اسمك",
+    "রেটিং":"التقييم",
+    "আপনার মন্তব্য":"تعليقك",
+    "রিভিউ পাঠান":"أرسل الرأي",
+    "রিভিউ ও মন্তব্য":"الآراء والتعليقات",
+    "🌍 PayPal — আন্তর্জাতিক পেমেন্ট, ইমেইল বার্তায়":"🌍 باي بال — دفع دولي، البريد في الرسالة",
+    "★★★★★ ৫ তারা":"★★★★★ ٥ نجوم",
+    "★★★★☆ ৪ তারা":"★★★★☆ ٤ نجوم",
+    "★★★☆☆ ৩ তারা":"★★★☆☆ ٣ نجوم",
+    "★★☆☆☆ ২ তারা":"★★☆☆☆ ٢ نجمتان",
+    "★☆☆☆☆ ১ তারা":"★☆☆☆☆ ١ نجمة",
   };
   function tr(s){
     if (LANG === "en" && EN[s]) return EN[s];
@@ -4601,6 +4703,58 @@
   });
   resize();
   if(!reduced) raf=requestAnimationFrame(draw);
+})();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById("reviewForm");
+  if(!form) return;
+  var status=document.getElementById("reviewStatus");
+  var MSG={
+    bn:{sending:"পাঠানো হচ্ছে…",ok:"ধন্যবাদ! আপনার রিভিউ পৌঁছেছে — যাচাই করে প্রকাশ করা হবে।",
+        fail:"পাঠানো যায়নি। হোয়াটসঅ্যাপে রিভিউটা পাঠান: "},
+    en:{sending:"Sending…",ok:"Thank you! Your review arrived — it will be checked and published.",
+        fail:"Could not send. Send your review on WhatsApp: "},
+    ar:{sending:"جارٍ الإرسال…",ok:"شكرًا! وصل رأيك — سيُراجع ويُنشر.",
+        fail:"تعذر الإرسال. أرسل رأيك عبر واتساب: "}
+  };
+  function lang(){
+    var l=""; try{l=localStorage.getItem("promoexaLang")||"";}catch(e){}
+    if(["bn","en","ar"].indexOf(l)<0) l=document.documentElement.lang||"bn";
+    return MSG[l]?l:"bn";
+  }
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var t=MSG[lang()];
+    var name=document.getElementById("rvName").value.trim();
+    var rating=document.getElementById("rvRating").value;
+    var comment=document.getElementById("rvComment").value.trim();
+    if(!name||!comment) return;
+    status.textContent=t.sending;
+    var data={name:name,rating:rating+" / 5",comment:comment,
+      _subject:"Promoexa customer review ("+rating+"/5) - "+name,
+      _template:"table",_captcha:"false"};
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+    fetch("https://formsubmit.co/ajax/md-muse-7831@muse.ai",{method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){return r.json();}).then(function(d){
+      if(timer)clearTimeout(timer);
+      if(d&&(d.success===true||d.success==="true")){status.textContent=t.ok;form.reset();}
+      else{throw new Error("send failed");}
+    }).catch(function(){
+      if(timer)clearTimeout(timer);
+      var txt=encodeURIComponent("Promoexa review "+rating+"/5 - "+name+": "+comment);
+      status.innerHTML="";
+      status.appendChild(document.createTextNode(t.fail));
+      var a=document.createElement("a");
+      a.href="https://wa.me/971525815948?text="+txt;
+      a.target="_blank";a.rel="noopener";a.textContent="WhatsApp +971525815948";
+      status.appendChild(a);
+    });
+  });
 })();
 </script>
 </body>
