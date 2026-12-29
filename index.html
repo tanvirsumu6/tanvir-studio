@@ -1523,6 +1523,23 @@
     .hero-grid{grid-template-columns:1.02fr .98fr;gap:56px;padding:52px 0 68px}
     .hero-copy p.lead{max-width:640px}
   }
+  /* Promoexa intro WIDE fix (2026-12-29, MD: intro wide hoyni on laptop) */
+  @media (min-width:901px){
+    .wrap{max-width:min(1580px,96vw);padding:0 28px}
+    .hero-grid{grid-template-columns:1.28fr .72fr;gap:44px;padding:46px 0 62px;align-items:center}
+    .hero-copy{padding:42px 48px}
+    .hero-copy h1{font-size:clamp(58px,5.4vw,88px);line-height:1.0}
+    .hero-bn{font-size:clamp(23px,2vw,30px);max-width:none}
+    .hero-copy p.lead{max-width:820px;font-size:19.5px;line-height:1.65}
+    .cta-row{flex-wrap:nowrap}
+    .cta-row .btn{white-space:nowrap}
+    .hero-visual{max-width:560px;justify-self:end;width:100%}
+  }
+  @media (min-width:901px) and (max-width:1180px){
+    .hero-grid{grid-template-columns:1.18fr .82fr;gap:32px}
+    .hero-copy{padding:34px 36px}
+    .cta-row{flex-wrap:wrap}
+  }
 </style>
 <noscript><style>html body{visibility:visible!important}</style></noscript>
 </head>
