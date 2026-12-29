@@ -2095,11 +2095,24 @@
     .hero-caption{flex:0 0 auto;margin-top:10px}
     .hero-caption span{padding:8px 10px;font-size:14px}
   }
+
+  /* ---------- Living 3D animated background (MD 2026-12-29:
+     "background-ta jibonto kore tolo 3D") ----------
+     Fixed canvas behind everything: perspective neon grid floor moving
+     toward viewer + floating depth particles/orbs + laser glow, mouse
+     and scroll parallax. Website panels scroll over it; text stays on
+     solid dark panels. Pure canvas, no library, capped DPR, pauses
+     when tab hidden, static frame for prefers-reduced-motion. */
+  #living-3d-bg{position:fixed;inset:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;display:block}
+  body::before{z-index:0}
+  .hero,main,footer{position:relative;z-index:1}
 </style>
 
 <noscript><style>html body{visibility:visible!important}</style></noscript>
 </head>
 <body>
+<canvas id="living-3d-bg" aria-hidden="true"></canvas>
 
 <header class="hero">
   <div class="wrap hero-inner">
@@ -4499,6 +4512,95 @@
   run(); setTimeout(run,600); setInterval(countdown,31000);
   new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-region","data-lang"]});
   document.addEventListener("click",function(){setTimeout(run,50);});
+})();
+</script>
+
+<script>
+(function(){
+  var c=document.getElementById('living-3d-bg'); if(!c) return;
+  var x=c.getContext('2d'); if(!x) return;
+  var W=0,H=0,dpr=1,mx=0,my=0,tx=0,ty=0,scroll=0,t=0,raf=0;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols=['0,240,255','255,0,200','255,220,0','0,255,190','180,120,255'];
+  var stars=[];
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,1.6);
+    W=window.innerWidth; H=window.innerHeight;
+    c.width=Math.round(W*dpr); c.height=Math.round(H*dpr);
+    x.setTransform(dpr,0,0,dpr,0,0);
+    var n=W<700?70:130; stars=[];
+    for(var i=0;i<n;i++) stars.push({a:Math.random()*Math.PI*2,r:Math.random(),z:.25+Math.random()*.75,
+      s:.6+Math.random()*2.2,col:cols[i%cols.length],ph:Math.random()*6.28});
+    if(reduced) draw(0);
+  }
+  function draw(now){
+    t=now*.001;
+    mx+=(tx-mx)*.045; my+=(ty-my)*.045;
+    var g=x.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#0a003c'); g.addColorStop(.52,'#340082'); g.addColorStop(1,'#7800b4');
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    var cx=W*.5+mx*46, horizon=H*.58+my*26-(scroll%400)*.015;
+    // glowing orbs with depth (parallax layers)
+    var orbs=[[.84,.30,300,'255,0,200',.30,18],[.06,.10,260,'0,240,255',.24,-26],
+              [.16,.88,240,'255,220,0',.16,14],[.66,.08,200,'0,255,190',.15,-18]];
+    for(var i=0;i<orbs.length;i++){var o=orbs[i];
+      var ox=o[0]*W+mx*o[5]+Math.sin(t*.35+i*1.7)*16,
+          oy=o[1]*H+my*o[5]*.6+Math.cos(t*.28+i*2.1)*12;
+      var rg=x.createRadialGradient(ox,oy,0,ox,oy,o[2]);
+      rg.addColorStop(0,'rgba('+o[3]+','+o[4]+')'); rg.addColorStop(1,'rgba('+o[3]+',0)');
+      x.fillStyle=rg; x.beginPath(); x.arc(ox,oy,o[2],0,6.29); x.fill();
+      // pulsing rings on main orb
+      if(i===0){for(var k=0;k<3;k++){var rr=120+k*58+Math.sin(t*1.4+k)*7;
+        x.strokeStyle='rgba('+cols[k]+',.75)'; x.lineWidth=3;
+        x.shadowColor='rgba('+cols[k]+',.9)'; x.shadowBlur=16;
+        x.beginPath(); x.arc(ox,oy,rr,0,6.29); x.stroke();} x.shadowBlur=0;}
+    }
+    // perspective grid floor moving toward viewer (living 3D)
+    x.lineWidth=1.4;
+    var rows=16, prog=(t*.55)%1;
+    for(var r2=0;r2<rows;r2++){
+      var p=(r2+prog)/rows, yy=horizon+Math.pow(p,2.4)*(H-horizon+80);
+      x.strokeStyle='rgba(0,240,255,'+(0.05+p*.5)+')';
+      x.beginPath(); x.moveTo(0,yy); x.lineTo(W,yy); x.stroke();
+    }
+    for(var v=-12;v<=12;v++){
+      x.strokeStyle='rgba(255,0,200,.34)';
+      x.beginPath(); x.moveTo(cx+v*26,horizon);
+      x.lineTo(cx+v*(W*.11),H+60); x.stroke();
+    }
+    // horizon laser
+    x.strokeStyle='rgba(255,255,255,.85)'; x.lineWidth=2;
+    x.shadowColor='rgba(0,240,255,1)'; x.shadowBlur=18;
+    x.beginPath(); x.moveTo(0,horizon); x.lineTo(W,horizon); x.stroke(); x.shadowBlur=0;
+    // diagonal laser beams sweeping
+    for(var b=0;b<3;b++){
+      var bx=((t*(36+b*17)+b*W*.38)%(W*1.5))-W*.25;
+      x.strokeStyle='rgba('+cols[b]+',.55)'; x.lineWidth=2.4;
+      x.shadowColor='rgba('+cols[b]+',.95)'; x.shadowBlur=14;
+      x.beginPath(); x.moveTo(bx,-40); x.lineTo(bx-H*.55,H+40); x.stroke();
+    }
+    x.shadowBlur=0;
+    // depth particles drifting toward viewer
+    for(var s2=0;s2<stars.length;s2++){var st=stars[s2];
+      var zz=((st.z+t*.045)%1), scale=.25+zz*1.5;
+      var px=cx+Math.cos(st.a)*st.r*W*.62*scale+mx*30*zz,
+          py=horizon*.72+Math.sin(st.a)*st.r*H*.55*scale+my*20*zz;
+      var tw=.45+.55*Math.abs(Math.sin(t*1.8+st.ph));
+      x.fillStyle='rgba('+st.col+','+(tw*(.25+zz*.75))+')';
+      x.beginPath(); x.arc(px,py,st.s*scale,0,6.29); x.fill();
+    }
+    if(!reduced&&!document.hidden) raf=requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('pointermove',function(e){
+    tx=(e.clientX/Math.max(W,1)-.5)*2; ty=(e.clientY/Math.max(H,1)-.5)*2;
+  },{passive:true});
+  window.addEventListener('scroll',function(){scroll=window.scrollY||0;},{passive:true});
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}
+  });
+  resize();
+  if(!reduced) raf=requestAnimationFrame(draw);
 })();
 </script>
 </body>
