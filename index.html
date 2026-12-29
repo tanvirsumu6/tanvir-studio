@@ -4511,9 +4511,9 @@
 <script>
 (function(){
   var T={
-    bn:{box:"বার্তা পাঠান",close:"বন্ধ করুন",title:"💬 বার্তা পাঠান",intro:"এখানে লিখুন — আপনার ইমেইল বা হোয়াটসঅ্যাপে উত্তর দেবো।",name:"আপনার নাম",contact:"ইমেইল বা হোয়াটসঅ্যাপ নম্বর",message:"বার্তা",ph:"আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…",send:"বার্তা পাঠান",btn:"মেসেজ করুন",wa:"হোয়াটসঅ্যাপ",ms:"মেসেঞ্জারে বার্তা পাঠান",float:"যোগাযোগ করুন",ok:"✅ বার্তা পাঠানো হয়েছে! শীঘ্রই উত্তর দেবো।",err:"এখানে বার্তা পাঠানো যায়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে পাঠান: ",waMsg:"আসসালামু আলাইকুম, আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই।"},
-    en:{box:"Message Promoexa",close:"Close",title:"💬 Message Promoexa",intro:"Write here — we reply to your email or WhatsApp.",name:"Your name",contact:"Email or WhatsApp number",message:"Message",ph:"I want a product promo video for…",send:"Send message",btn:"Message us",wa:"WhatsApp",ms:"Message on Messenger",float:"Contact us",ok:"✅ Message sent! We will reply soon.",err:"Your message could not be sent here. Please use WhatsApp: ",waMsg:"Hello Promoexa, I want a product promo video."},
-    ar:{box:"أرسل رسالة",close:"إغلاق",title:"💬 أرسل رسالة",intro:"اكتب هنا — نرد على بريدك الإلكتروني أو واتساب.",name:"اسمك",contact:"البريد الإلكتروني أو رقم واتساب",message:"الرسالة",ph:"أريد فيديو ترويجيًا لمنتجي…",send:"أرسل الرسالة",btn:"راسلنا",wa:"واتساب",ms:"راسلنا على ماسنجر",float:"تواصل معنا",ok:"✅ تم إرسال الرسالة! سنرد قريبًا.",err:"تعذر إرسال الرسالة هنا. يرجى استخدام واتساب: ",waMsg:"مرحبًا، أريد فيديو ترويجيًا لمنتجي."}
+    bn:{box:"বার্তা পাঠান",close:"বন্ধ করুন",title:"💬 বার্তা পাঠান",intro:"এখানে লিখুন — আপনার ইমেইল বা হোয়াটসঅ্যাপে উত্তর দেবো।",name:"আপনার নাম",contact:"ইমেইল বা হোয়াটসঅ্যাপ নম্বর",message:"বার্তা",ph:"আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই…",send:"বার্তা পাঠান",btn:"মেসেজ করুন",wa:"হোয়াটসঅ্যাপ",ms:"মেসেঞ্জারে বার্তা পাঠান",float:"যোগাযোগ করুন",sending:"পাঠানো হচ্ছে…",ok:"✅ বার্তা পাঠানো হয়েছে! শীঘ্রই উত্তর দেবো।",err:"এখানে বার্তা পাঠানো যায়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে পাঠান: ",waMsg:"আসসালামু আলাইকুম, আমার পণ্যের জন্য একটি প্রচারমূলক ভিডিও চাই।"},
+    en:{box:"Message Promoexa",close:"Close",title:"💬 Message Promoexa",intro:"Write here — we reply to your email or WhatsApp.",name:"Your name",contact:"Email or WhatsApp number",message:"Message",ph:"I want a product promo video for…",send:"Send message",btn:"Message us",wa:"WhatsApp",ms:"Message on Messenger",float:"Contact us",sending:"Sending…",ok:"✅ Message sent! We will reply soon.",err:"Your message could not be sent here. Please use WhatsApp: ",waMsg:"Hello Promoexa, I want a product promo video."},
+    ar:{box:"أرسل رسالة",close:"إغلاق",title:"💬 أرسل رسالة",intro:"اكتب هنا — نرد على بريدك الإلكتروني أو واتساب.",name:"اسمك",contact:"البريد الإلكتروني أو رقم واتساب",message:"الرسالة",ph:"أريد فيديو ترويجيًا لمنتجي…",send:"أرسل الرسالة",btn:"راسلنا",wa:"واتساب",ms:"راسلنا على ماسنجر",float:"تواصل معنا",sending:"جارٍ الإرسال…",ok:"✅ تم إرسال الرسالة! سنرد قريبًا.",err:"تعذر إرسال الرسالة هنا. يرجى استخدام واتساب: ",waMsg:"مرحبًا، أريد فيديو ترويجيًا لمنتجي."}
   };
   function lang(){var l=document.documentElement.lang;return T[l]?l:"en";}
   var box=document.getElementById("promoexaChat"),btn=document.getElementById("promoexaChatBtn"),
@@ -4545,14 +4545,14 @@
   form.addEventListener("submit",function(e){
     e.preventDefault();
     var t=T[lang()];
-    send.disabled=true;status.className="chat-status";status.textContent="";
+    send.disabled=true;status.className="chat-status";status.textContent=t.sending||"Sending…";
     var data={name:document.getElementById("pcName").value.trim(),
       contact:document.getElementById("pcContact").value.trim(),
       email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById("pcContact").value.trim())?document.getElementById("pcContact").value.trim():"",
       message:document.getElementById("pcMessage").value.trim(),
       _honey:(document.querySelector("[name=_honey]")||{}).value||"",_subject:"Promoexa website message / order enquiry",_template:"table",_captcha:"false"};
     var ctrl=("AbortController" in window)?new AbortController():null;
-    var _timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+    var _timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
     fetch("https://formsubmit.co/ajax/md-muse-7831@muse.ai",{method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json();}).then(function(d){
@@ -4736,7 +4736,7 @@
       _subject:"Promoexa customer review ("+rating+"/5) - "+name,
       _template:"table",_captcha:"false"};
     var ctrl=("AbortController" in window)?new AbortController():null;
-    var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
     fetch("https://formsubmit.co/ajax/md-muse-7831@muse.ai",{method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
