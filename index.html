@@ -1689,7 +1689,7 @@
           <a class="btn" href="#services">এই অফারটি নিতে চাই →</a>
         </article>
         <article class="slide slide-5">
-          <span class="s-tag">আমিরাত প্রবাসী · সিভি প্যাকেজ</span>
+          <span class="s-tag" id="workerSlideTag">বাংলাদেশের চাকরিপ্রার্থী · সিভি প্যাকেজ</span>
           <h3>সিভি + কভার বার্তা + সাক্ষাৎকার প্যাকেজ</h3>
           <p class="s-desc">১ পৃষ্ঠার ইংরেজি সিভি, হোয়াটসঅ্যাপ কভার বার্তা আর সাক্ষাৎকারের প্রস্তুতি — আগে খসড়া দেখুন, পছন্দ হলে পেমেন্ট।</p>
           <div class="s-prices">
@@ -1971,7 +1971,7 @@
     <div class="tabs" role="tablist" aria-label="কার জন্য সেবা">
       <button class="tab" role="tab" data-tab="business" aria-selected="true">ছোট ব্যবসা<small>পণ্যের প্রচারমূলক ভিডিও</small></button>
       <button class="tab" role="tab" data-tab="creator" aria-selected="false">ক্রিয়েটর<small>রিলের ভিউ বাড়াতে</small></button>
-      <button class="tab" role="tab" data-tab="worker" aria-selected="false">আমিরাত প্রবাসী<small>চাকরির সিভি ও প্রস্তুতি</small></button>
+      <button class="tab" role="tab" data-tab="worker" aria-selected="false"><span id="workerTabName">বাংলাদেশের চাকরিপ্রার্থী</span><small id="workerTabSub">চাকরির সিভি ও প্রস্তুতি</small></button>
     </div>
 
     <p class="note" style="margin:0 0 22px">নতুন বিকল্প যোগ হয়েছে — উৎসবের প্রচারণা, ফেসবুক পেজ সাজানো, পণ্যের ছবি সম্পাদনা, থাম্বনেইল, সাবটাইটল, পেজ পর্যালোচনা আর সিভি হালনাগাদসহ আরও অনেক কিছু। নিচে ট্যাব বদলে সবগুলো দেখুন।</p>
@@ -3370,6 +3370,30 @@
     });
   }
 
+
+  /* Country tab follows the country clicked: Bangladesh shows
+     Bangladesh job seekers, UAE shows UAE expats, etc. — in the
+     selected language only (no Bangla/English mixing). */
+  var WORKER_LABEL = {
+    bd:{bn:"বাংলাদেশের চাকরিপ্রার্থী",en:"Bangladesh Job Seekers",ar:"الباحثون عن عمل في بنغلاديش"},
+    uae:{bn:"আমিরাত প্রবাসী",en:"UAE Expats",ar:"المقيمون في الإمارات"},
+    us:{bn:"আমেরিকার চাকরিপ্রার্থী",en:"USA Job Seekers",ar:"الباحثون عن عمل في أمريكا"},
+    uk:{bn:"যুক্তরাজ্যের চাকরিপ্রার্থী",en:"UK Job Seekers",ar:"الباحثون عن عمل في بريطانيا"},
+    it:{bn:"ইতালির চাকরিপ্রার্থী",en:"Italy Job Seekers",ar:"الباحثون عن عمل في إيطاليا"},
+    eu:{bn:"ইউরোপের চাকরিপ্রার্থী",en:"Europe Job Seekers",ar:"الباحثون عن عمل في أوروبا"},
+    world:{bn:"সারা বিশ্বের চাকরিপ্রার্থী",en:"Worldwide Job Seekers",ar:"الباحثون عن عمل حول العالم"}
+  };
+  function updateWorkerTab(){
+    var lab = (WORKER_LABEL[REGION] || WORKER_LABEL.world)[LANG] || WORKER_LABEL.world.en;
+    var sub = LANG === "en" ? "Job CV & preparation" : (LANG === "ar" ? "السيرة الذاتية والتحضير للعمل" : "চাকরির সিভি ও প্রস্তুতি");
+    var pack = LANG === "en" ? "CV Pack" : (LANG === "ar" ? "باقة السيرة الذاتية" : "সিভি প্যাকেজ");
+    var n = document.getElementById("workerTabName");
+    var sm = document.getElementById("workerTabSub");
+    var tag = document.getElementById("workerSlideTag");
+    if (n){ n.textContent = lab; if (n.firstChild) n.firstChild.__bn = lab; }
+    if (sm){ sm.textContent = sub; if (sm.firstChild) sm.firstChild.__bn = sub; }
+    if (tag){ tag.textContent = lab + " \u00b7 " + pack; if (tag.firstChild) tag.firstChild.__bn = tag.textContent; }
+  }
   function setLang(lang){
     LANG = lang;
     document.documentElement.lang = lang;
@@ -3402,6 +3426,7 @@
     renderOffers(CURRENT_TAB);
     updateRegionNote();
     translateTree(document.body);
+    updateWorkerTab();
     localizeStaticPrices();
     /* Blog link opens that language's article, not a mixed index. */
     var blogHref = lang === "bn" ? "blog/choto-byabsar-product-promo-video-bangladesh.html"
@@ -3510,6 +3535,7 @@
     regionSelect.value = region;
     buildServiceOptions();
     renderOffers(CURRENT_TAB);
+    updateWorkerTab();
     updateRegionNote();
     updatePreview();
     if (scroll) document.getElementById("services").scrollIntoView({behavior:"smooth"});
