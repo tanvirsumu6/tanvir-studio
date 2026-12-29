@@ -1917,6 +1917,72 @@
     .hero-copy p.lead{font-size:19px}
     .hero-grid{padding:40px 0 56px}
   }
+
+  /* ---------- Pricing tags 3D effect (MD 2026-12-29:
+     "pricing tag gulote 3D effect daw") ----------
+     Extruded price text, gold coin % OFF badge, layered card/price-box
+     depth. CSS only: no price, language, layout or content change. */
+  .offers{perspective:1200px}
+  .offer{
+    transform-style:preserve-3d;
+    box-shadow:6px 6px 0 rgba(255,0,200,.55),12px 12px 0 rgba(0,229,255,.28),
+      0 30px 60px rgba(0,0,0,.60),inset 0 1px 0 rgba(255,255,255,.22);
+    transition:transform .25s ease,box-shadow .25s ease}
+  .offer.featured{
+    box-shadow:7px 7px 0 rgba(255,196,0,.75),14px 14px 0 rgba(255,0,200,.45),
+      0 34px 66px rgba(0,0,0,.62),0 0 42px rgba(255,0,200,.30),
+      inset 0 1px 0 rgba(255,255,255,.26)}
+  @media (hover:hover) and (min-width:901px){
+    .offer:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-2deg);
+      box-shadow:10px 14px 0 rgba(255,0,200,.60),20px 24px 0 rgba(0,229,255,.30),
+        0 44px 76px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.26)}
+  }
+  .price-box,.s-price{
+    background:linear-gradient(155deg,rgba(46,16,110,.96),rgba(8,2,44,.98) 58%,rgba(30,4,70,.97));
+    border:2px solid rgba(0,229,255,.65);border-radius:14px;
+    box-shadow:0 6px 0 rgba(163,0,127,.95),0 14px 30px rgba(0,0,0,.58),
+      inset 0 2px 0 rgba(255,255,255,.35),inset 0 -10px 18px rgba(0,0,0,.45),
+      inset 0 0 24px rgba(0,229,255,.10);
+    transform:translateZ(18px)}
+  .price,.s-price .sp-now{
+    color:#ffffff;-webkit-text-fill-color:#ffffff;
+    text-shadow:1px 1px 0 #00b8d9,2px 2px 0 #0090b8,3px 3px 0 #a3007f,
+      4px 4px 0 #6d0055,6px 7px 14px rgba(0,0,0,.65),0 0 22px rgba(0,229,255,.45)}
+  .price small{-webkit-text-fill-color:#ccd9ff;color:#ccd9ff;text-shadow:none}
+  .save-badge,.s-off{
+    color:#3a1c02;border:3px solid rgba(255,255,255,.92);
+    background:radial-gradient(circle at 32% 24%,#fff3b0,#ffc400 42%,#ff8a00 78%,#d96a00);
+    box-shadow:0 6px 0 #9a4a00,0 16px 32px rgba(0,0,0,.58),
+      inset 0 3px 6px rgba(255,255,255,.85),inset 0 -8px 14px rgba(146,64,0,.55),
+      0 0 28px rgba(255,196,0,.50);
+    transform:rotate(8deg) translateZ(30px)}
+  .save-badge b,.save-badge span,.s-off b,.s-off span{color:#3a1c02;
+    text-shadow:0 1px 0 rgba(255,255,255,.65)}
+  .offer .badge{
+    background:linear-gradient(160deg,#8ff6ff,#00e5ff 55%,#00a8c8);color:#02000f;
+    border:2px solid rgba(255,255,255,.85);border-radius:8px;
+    box-shadow:0 5px 0 #00708a,0 14px 28px rgba(0,0,0,.55),
+      inset 0 2px 0 rgba(255,255,255,.8);
+    transform:rotate(-2deg) translateZ(26px)}
+  .offer-pill{
+    background:linear-gradient(160deg,#ff7ae0,#ff00c8 58%,#c4009b);color:#ffffff;
+    border:1.5px solid rgba(255,255,255,.65);border-radius:9px;
+    box-shadow:0 4px 0 #7d0063,0 12px 24px rgba(0,0,0,.50),
+      inset 0 2px 0 rgba(255,255,255,.55);
+    transform:translateZ(16px)}
+  .offer-banner{
+    box-shadow:0 7px 0 rgba(109,0,85,.95),0 22px 44px rgba(0,0,0,.58),
+      inset 0 2px 0 rgba(255,255,255,.55),0 0 34px rgba(255,0,200,.38)}
+  @media (max-width:900px){
+    .offer{box-shadow:4px 4px 0 rgba(255,0,200,.55),8px 8px 0 rgba(0,229,255,.26),
+      0 24px 48px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.20)}
+    .price{text-shadow:1px 1px 0 #00b8d9,2px 2px 0 #a3007f,
+      3px 4px 10px rgba(0,0,0,.65),0 0 18px rgba(0,229,255,.42)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .offer{transition:none}
+    .offer:hover{transform:none}
+  }
 </style>
 
 <noscript><style>html body{visibility:visible!important}</style></noscript>
