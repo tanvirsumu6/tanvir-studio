@@ -2107,9 +2107,8 @@
     z-index:0;pointer-events:none;display:block}
   body::before{z-index:0}
   .hero,main,footer{position:relative;z-index:1}
-</style>
 
-<noscript><style>html body{visibility:visible!important}
+  /* Bright boxes + reviews: moved OUT of noscript 2026-12-29 (was trapped, never applied) */
   /* ---------- Bright boxes + reviews (MD 2026-12-29: black boxes
      brighter; review/comment option missing) ----------
      Cards/panels lifted from near-black to bright violet-navy with
@@ -2118,7 +2117,7 @@
   .gig-card,.chan,.market,.step,details,.panel,.preview,.slide,
   .fact,.stat,.hero-copy,.sec-head,.note,.pay-number,.offer,
   .review-card,.review-form{
-    background:linear-gradient(160deg,rgba(74,32,160,.94),rgba(28,10,84,.96))!important;
+    background:linear-gradient(160deg,rgba(104,48,208,.95),rgba(40,14,112,.96))!important;
     border:1.5px solid rgba(0,229,255,.65)!important;
     box-shadow:0 0 0 1px rgba(255,0,200,.25),0 14px 38px rgba(0,229,255,.18),
       0 18px 44px rgba(0,0,0,.45)!important;color:#fff}
@@ -2127,7 +2126,7 @@
     border-color:rgba(255,0,200,.65)!important;
     box-shadow:0 0 0 1px rgba(0,229,255,.25),0 14px 38px rgba(255,0,200,.18),
       0 18px 44px rgba(0,0,0,.45)!important}
-  .hero-visual .frame{background:linear-gradient(160deg,rgba(52,20,130,.95),rgba(18,6,66,.97))!important;
+  .hero-visual .frame{background:linear-gradient(160deg,rgba(86,36,186,.96),rgba(28,10,92,.97))!important;
     border:2px solid rgba(0,229,255,.8)!important;
     box-shadow:0 0 34px rgba(0,229,255,.35),0 18px 44px rgba(0,0,0,.5)!important}
   .field input,.field select,.field textarea,.review-form input,
@@ -2147,7 +2146,29 @@
   .review-form button{margin-top:18px;width:100%;justify-content:center}
   .review-status{margin-top:12px;font-weight:700}
   .review-status a{color:#00e5ff}
-</style></noscript>
+
+  /* Bright visual + live review viewer (MD 2026-12-29) */
+  .hero-visual img{filter:brightness(1.24) saturate(1.38) contrast(1.08)!important}
+  .hero-visual .frame{box-shadow:0 0 44px rgba(0,229,255,.55),0 0 90px rgba(255,0,200,.35),0 18px 44px rgba(0,0,0,.5)!important}
+  .hero-caption span{background:linear-gradient(160deg,rgba(104,48,208,.95),rgba(40,14,112,.96))!important;
+    color:#fff!important;border:1.5px solid rgba(0,229,255,.65)!important;
+    box-shadow:0 8px 26px rgba(0,229,255,.28)!important}
+  .review-live-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  #rvLiveBadge{font-weight:900;color:#7CFFB2;letter-spacing:.04em}
+  #rvCount{font-weight:800;color:#bffcff}
+  .review-summary{display:flex;gap:18px;align-items:center;margin:16px 0 6px}
+  .review-avg{font-size:52px;font-weight:900;line-height:1;color:#ffd166;text-shadow:0 0 22px rgba(255,209,102,.45)}
+  .review-summary p{margin:4px 0 0}
+  #reviewList{display:grid;gap:14px;margin-top:16px}
+  .review-item{background:linear-gradient(160deg,rgba(124,62,230,.55),rgba(46,18,128,.72));
+    border:1.5px solid rgba(0,229,255,.5);border-radius:12px;padding:16px 18px;color:#fff}
+  .review-item .review-stars{font-size:18px}
+  .review-item p{margin:8px 0 6px;white-space:pre-wrap;word-break:break-word}
+  .review-meta{font-weight:800;color:#bffcff;font-size:14px}
+  .review-empty{border:1.5px dashed rgba(0,229,255,.55);border-radius:12px;padding:18px;color:#e9f6ff}
+</style>
+
+<noscript><style>html body{visibility:visible!important}</style></noscript>
 </head>
 <body>
 <canvas id="living-3d-bg" aria-hidden="true"></canvas>
@@ -2782,20 +2803,25 @@
 
   <section id="reviews" class="wrap">
     <div class="sec-head">
-      <div class="tag">রিভিউ</div>
-      <h2>ক্রেতার রিভিউ ও মন্তব্য</h2>
-      <p>কাজ পেয়ে কেমন লাগলো, লিখে জানান</p>
+      <div class="tag" id="rvTag">রিভিউ</div>
+      <h2 id="rvTitle">ক্রেতার রিভিউ ও মন্তব্য</h2>
+      <p id="rvSub">কাজ পেয়ে কেমন লাগলো, লিখে জানান</p>
     </div>
     <div class="review-grid">
-      <div class="review-card">
-        <div class="review-stars" aria-hidden="true">☆☆☆☆☆</div>
-        <p>অর্ডার শেষে আপনার সন্তুষ্টি, রেটিং আর মন্তব্য এখানে দিন। রিভিউ যাচাই করে এই পেজেই প্রকাশ করা হবে — ভুয়া রিভিউ বসানো হয় না।</p>
-        <p>এখনো প্রকাশিত রিভিউ নেই — প্রথম রিভিউটা আপনারই হতে পারে।</p>
+      <div class="review-card" id="reviewViewer">
+        <div class="review-live-head"><span id="rvLiveBadge">● সরাসরি রিভিউ</span><span id="rvCount"></span></div>
+        <div class="review-summary">
+          <div class="review-avg" id="rvAvg">—</div>
+          <div><div class="review-stars" id="rvAvgStars" aria-hidden="true">☆☆☆☆☆</div>
+          <p id="rvSummaryText">এখনো প্রকাশিত রিভিউ নেই — প্রথম রিভিউটা আপনারই হতে পারে।</p></div>
+        </div>
+        <div id="reviewList" aria-live="polite"></div>
+        <p id="rvHow">অর্ডার শেষে পাশের ফর্মে রেটিং আর মন্তব্য দিন। যাচাই শেষে রিভিউ এখানেই সবার জন্য প্রকাশ হবে — ভুয়া রিভিউ বসানো হয় না।</p>
       </div>
       <form class="review-form" id="reviewForm">
-        <label for="rvName">আপনার নাম</label>
+        <label for="rvName" id="rvNameLabel">আপনার নাম</label>
         <input id="rvName" name="name" required maxlength="80" autocomplete="name">
-        <label for="rvRating">রেটিং</label>
+        <label for="rvRating" id="rvRatingLabel">রেটিং</label>
         <select id="rvRating" name="rating" required>
           <option value="5">★★★★★ ৫ তারা</option>
           <option value="4">★★★★☆ ৪ তারা</option>
@@ -2803,9 +2829,9 @@
           <option value="2">★★☆☆☆ ২ তারা</option>
           <option value="1">★☆☆☆☆ ১ তারা</option>
         </select>
-        <label for="rvComment">আপনার মন্তব্য</label>
+        <label for="rvComment" id="rvCommentLabel">আপনার মন্তব্য</label>
         <textarea id="rvComment" name="comment" required maxlength="1500" rows="4"></textarea>
-        <button class="btn btn-amber" type="submit">রিভিউ পাঠান</button>
+        <button class="btn btn-amber" type="submit" id="rvSubmit">রিভিউ পাঠান</button>
         <p class="review-status" id="reviewStatus" aria-live="polite"></p>
       </form>
     </div>
@@ -4708,25 +4734,113 @@
 
 <script>
 (function(){
+  "use strict";
+  /* Live review viewer + pure-language review UI (MD 2026-12-29:
+     Bangla in Bangla, English in English, Arabic in Arabic - never
+     mixed; later customers must SEE published reviews here).
+     Published reviews live in reviews.json (moderated: form -> mail
+     -> verified -> added to reviews.json -> every visitor sees it).
+     No fake reviews: empty file shows the honest empty state. */
+  var T={
+    bn:{tag:"রিভিউ",title:"ক্রেতার রিভিউ ও মন্তব্য",sub:"কাজ পেয়ে কেমন লাগলো, লিখে জানান",
+      live:"● সরাসরি রিভিউ",count:function(n){return num(n)+"টি রিভিউ";},
+      empty:"এখনো প্রকাশিত রিভিউ নেই — প্রথম রিভিউটা আপনারই হতে পারে।",
+      summary:function(a,n){return "গড় রেটিং "+num(a)+" — মোট "+num(n)+"টি প্রকাশিত রিভিউ";},
+      how:"অর্ডার শেষে পাশের ফর্মে রেটিং আর মন্তব্য দিন। যাচাই শেষে রিভিউ এখানেই সবার জন্য প্রকাশ হবে — ভুয়া রিভিউ বসানো হয় না।",
+      name:"আপনার নাম",rating:"রেটিং",comment:"আপনার মন্তব্য",send:"রিভিউ পাঠান",
+      stars:["★☆☆☆☆ ১ তারা","★★☆☆☆ ২ তারা","★★★☆☆ ৩ তারা","★★★★☆ ৪ তারা","★★★★★ ৫ তারা"],
+      sending:"পাঠানো হচ্ছে…",ok:"ধন্যবাদ! আপনার রিভিউ পৌঁছেছে — যাচাই করে এখানেই প্রকাশ করা হবে।",
+      fail:"পাঠানো যায়নি। হোয়াটসঅ্যাপে রিভিউটা পাঠান: "},
+    en:{tag:"REVIEWS",title:"Customer reviews & comments",sub:"Tell us how the work felt",
+      live:"● Live reviews",count:function(n){return n+(n===1?" review":" reviews");},
+      empty:"No published reviews yet — yours could be the first.",
+      summary:function(a,n){return "Average rating "+a+" from "+n+(n===1?" published review":" published reviews");},
+      how:"After your order, leave your rating and comment in the form. Once checked, your review is published here for everyone — no fake reviews.",
+      name:"Your name",rating:"Rating",comment:"Your comment",send:"Send review",
+      stars:["★☆☆☆☆ 1 star","★★☆☆☆ 2 stars","★★★☆☆ 3 stars","★★★★☆ 4 stars","★★★★★ 5 stars"],
+      sending:"Sending…",ok:"Thank you! Your review arrived — it will be checked and published here.",
+      fail:"Could not send. Send your review on WhatsApp: "},
+    ar:{tag:"الآراء",title:"آراء العملاء وتعليقاتهم",sub:"أخبرنا كيف كان العمل",
+      live:"● آراء مباشرة",count:function(n){return "عدد الآراء: "+num(n);},
+      empty:"لا آراء منشورة بعد — قد يكون رأيك الأول.",
+      summary:function(a,n){return "متوسط التقييم "+num(a)+" من "+num(n)+" رأي منشور";},
+      how:"بعد طلبك، اترك تقييمك وتعليقك في النموذج. بعد المراجعة يُنشر رأيك هنا للجميع — لا آراء مزيفة.",
+      name:"اسمك",rating:"التقييم",comment:"تعليقك",send:"أرسل الرأي",
+      stars:["★☆☆☆☆ ١ نجمة","★★☆☆☆ ٢ نجمتان","★★★☆☆ ٣ نجوم","★★★★☆ ٤ نجوم","★★★★★ ٥ نجوم"],
+      sending:"جارٍ الإرسال…",ok:"شكرًا! وصل رأيك — سيُراجع ويُنشر هنا.",
+      fail:"تعذر الإرسال. أرسل رأيك عبر واتساب: "}
+  };
+  var BN="০১২৩৪৫৬৭৮৯", AR="٠١٢٣٤٥٦٧٨٩";
+  function lang(){
+    var l=document.documentElement.lang||"bn";
+    if(!T[l]){ try{l=localStorage.getItem("promoexaLang")||"bn";}catch(e){l="bn";} }
+    return T[l]?l:"bn";
+  }
+  function num(v){
+    var l=lang(), s=String(v);
+    if(l==="bn") return s.replace(/[0-9]/g,function(d){return BN[d];}).replace(".", "٫");
+    if(l==="ar") return s.replace(/[0-9]/g,function(d){return AR[d];}).replace(".", "٫");
+    return s;
+  }
+  function starStr(r){
+    r=Math.max(0,Math.min(5,Math.round(r)));
+    return "★★★★★".slice(0,r)+"☆☆☆☆☆".slice(0,5-r);
+  }
+  var reviews=[];
+  function setText(id,txt){var el=document.getElementById(id); if(el) el.textContent=txt;}
+  function render(){
+    var t=T[lang()], list=document.getElementById("reviewList");
+    if(!list) return;
+    setText("rvTag",t.tag); setText("rvTitle",t.title); setText("rvSub",t.sub);
+    setText("rvLiveBadge",t.live); setText("rvHow",t.how);
+    setText("rvNameLabel",t.name); setText("rvRatingLabel",t.rating);
+    setText("rvCommentLabel",t.comment); setText("rvSubmit",t.send);
+    var sel=document.getElementById("rvRating");
+    if(sel) Array.prototype.forEach.call(sel.options,function(o){
+      var v=parseInt(o.value,10); if(v>=1&&v<=5) o.textContent=t.stars[v-1];
+    });
+    setText("rvCount",t.count(reviews.length));
+    list.innerHTML="";
+    if(!reviews.length){
+      setText("rvAvg","—"); setText("rvAvgStars","☆☆☆☆☆");
+      setText("rvSummaryText",t.empty);
+      var d=document.createElement("div"); d.className="review-empty";
+      d.textContent=t.empty; list.appendChild(d); return;
+    }
+    var sum=0; reviews.forEach(function(r){sum+=Number(r.rating)||0;});
+    var avg=(sum/reviews.length).toFixed(1);
+    setText("rvAvg",num(avg)); setText("rvAvgStars",starStr(avg));
+    setText("rvSummaryText",t.summary(avg,reviews.length));
+    reviews.forEach(function(r){
+      var item=document.createElement("article"); item.className="review-item";
+      var st=document.createElement("div"); st.className="review-stars";
+      st.textContent=starStr(Number(r.rating)||0); item.appendChild(st);
+      var p=document.createElement("p"); p.textContent=String(r.comment||""); item.appendChild(p);
+      var meta=document.createElement("div"); meta.className="review-meta";
+      meta.textContent=String(r.name||"")+(r.date?" · "+num(r.date):"");
+      item.appendChild(meta); list.appendChild(item);
+    });
+  }
+  fetch("reviews.json?v="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():{reviews:[]};})
+    .then(function(d){
+      reviews=(d&&Array.isArray(d.reviews))?d.reviews.filter(function(r){
+        return r&&r.name&&r.comment&&Number(r.rating)>=1&&Number(r.rating)<=5;
+      }):[];
+      reviews.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
+      render();
+    }).catch(function(){reviews=[];render();});
+  render();
+  if(window.MutationObserver){
+    new MutationObserver(function(){render();}).observe(document.documentElement,
+      {attributes:true,attributeFilter:["lang"]});
+  }
   var form=document.getElementById("reviewForm");
   if(!form) return;
   var status=document.getElementById("reviewStatus");
-  var MSG={
-    bn:{sending:"পাঠানো হচ্ছে…",ok:"ধন্যবাদ! আপনার রিভিউ পৌঁছেছে — যাচাই করে প্রকাশ করা হবে।",
-        fail:"পাঠানো যায়নি। হোয়াটসঅ্যাপে রিভিউটা পাঠান: "},
-    en:{sending:"Sending…",ok:"Thank you! Your review arrived — it will be checked and published.",
-        fail:"Could not send. Send your review on WhatsApp: "},
-    ar:{sending:"جارٍ الإرسال…",ok:"شكرًا! وصل رأيك — سيُراجع ويُنشر.",
-        fail:"تعذر الإرسال. أرسل رأيك عبر واتساب: "}
-  };
-  function lang(){
-    var l=""; try{l=localStorage.getItem("promoexaLang")||"";}catch(e){}
-    if(["bn","en","ar"].indexOf(l)<0) l=document.documentElement.lang||"bn";
-    return MSG[l]?l:"bn";
-  }
   form.addEventListener("submit",function(ev){
     ev.preventDefault();
-    var t=MSG[lang()];
+    var t=T[lang()];
     var name=document.getElementById("rvName").value.trim();
     var rating=document.getElementById("rvRating").value;
     var comment=document.getElementById("rvComment").value.trim();
@@ -4742,7 +4856,7 @@
       body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json();}).then(function(d){
       if(timer)clearTimeout(timer);
-      if(d&&(d.success===true||d.success==="true")){status.textContent=t.ok;form.reset();}
+      if(d&&(d.success===true||d.success==="true")){status.textContent=t.ok;form.reset();render();}
       else{throw new Error("send failed");}
     }).catch(function(){
       if(timer)clearTimeout(timer);
